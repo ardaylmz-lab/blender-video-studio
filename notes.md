@@ -47,6 +47,12 @@ Learned by looking:
 Still wrong (gate open): wall reads dull beige, background lacks bokeh highlights and colour separation, print disc missing, no dust/foreground variety, hero face is plain, no tests/checks yet for studio/ functions.
 ElevenLabs: reachable through the session proxy (plan quota: ~141k characters left on 2026-12-01). Never store API keys in the repo.
 
+## Valid office as a set (2026-12-01)
+Arda sent two phone videos of the Valid office (`references/office/`, not in git; sheets in `references/frames/office/`). Night, 720p, handheld: layout reference only.
+Seen: white-painted brick walls, pale wood plank floor, tall sash windows, white columns, track lights, white desks with black legs, grey sofa, round marble coffee table, leather sling chair, bicycle,
+black frames with white mats holding classic ads (Lucky Strike "Just one more", TWA San Francisco, Rolls-Royce, Red Bull Stratos, Coca-Cola).
+Plan if approved: rebuild as a code-built set (never footage or photo-wrapping). Third-party ads in the frames must not be reproduced in marketing output: replace with Valid's own art or keep unreadable.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.

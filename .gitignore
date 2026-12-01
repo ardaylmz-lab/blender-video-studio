@@ -11,3 +11,5 @@ references/*.mp4
 references/*.mov
 .cache/
 assets_cache/
+references/office/
+references/**/*.MOV
