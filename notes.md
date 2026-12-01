@@ -30,7 +30,7 @@ Findings (looked at all three images):
 Installed / fetched:
 - `vendor/blender-skills` @ e21818b (28 skills now, not 22). Kept as reference clone; its installer was not run (blocked by the session's permission policy). Arda can install it as a plugin himself: `/plugin marketplace add EL4CTEO/blender-skills`.
 - HyperFrames CLI 0.10.6 as a pinned devDependency (Apache-2.0). Its skills (`npx skills add heygen-com/hyperframes`) not installed yet. Render not yet tested.
-- Pelican trace digest: `docs/pelican-trace-lessons.md`.
+- Pelican trace digest: `docs/pelican-trace-lessons.md` (read before writing `studio/runner.py`; reference only, its code uses deprecated `use_nodes` and `bpy.ops`).
 
 ## Open
 - `references/` is empty: the two reference videos were not in this session. 2.6 frame re-analysis is blocked until Arda uploads them.
