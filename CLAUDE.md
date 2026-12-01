@@ -1,0 +1,54 @@
+# Blender Video Studio
+
+Turns a plain-language brief into a finished 3D animated video rendered entirely from code (Blender 5.2 LTS, headless).
+Owner: Arda (Valid). Full seed brief: `docs/HANDOFF.md`. Decisions and Arda's likes/rejections: `notes.md` (keep it current).
+
+## Hard constraints
+- No AI video generation of any kind (no diffusion video, video-to-video, image-to-video). Every pixel comes from a renderer driven by code. Do not propose it.
+- The human never operates the 3D app. All scene work is scripted.
+- Any paid step (cloud GPU, paid API) needs a price shown first and an explicit yes.
+- AI audio and AI-generated meshes are off unless Arda has said yes for that project.
+- Talk to Arda in Turkish. Code, file names, skills, docs stay English.
+
+## Quality bar
+"A professional motion designer would not be embarrassed by this", not "good for AI". Target look: `docs/HANDOFF.md` section 2.6
+(simple hero geometry, rich textured world, one motivated warm key with patterned shadows, shallow DOF at subject height,
+eased constant camera motion, cuts on a beat grid, readable animated UI screens, restrained type).
+
+## How to work
+- Phases in order (`docs/HANDOFF.md` section 14). Never start a phase while an earlier gate fails. Current phase: see `notes.md`.
+- A script that ran proves nothing about the picture. Look at every render (Read the PNG) before claiming anything about it.
+  Inspect critical regions at 1:1; a single still cannot pass an animation.
+- Fix the largest visible problem first. A failed gate stops everything downstream.
+- Quality comes from the tested `studio/` library plus the review loop, not from fresh bpy each time.
+  Every `studio/` function gets a headless test in `tests/` that renders a tiny frame and asserts something measurable.
+- `timeline.json` is the single source of truth for time; every animated value is a function of frame.
+- Finals: render image sequences, encode with ffmpeg. Time one test frame per shot, quote time/cost, wait for yes.
+
+## Running Blender
+```
+./scripts/setup_env.sh                     # fresh machine: pinned Blender 5.2.5, GL libs, node deps
+./scripts/hello.sh                         # smoke test, all engines, prints timings
+blender --background --factory-startup --python <scene.py> -- <args>
+```
+Arguments execute in order. Pinned build: **Blender 5.2.5 LTS** (sha256 in `scripts/setup_env.sh`).
+
+## Blender 5.2 rules
+- Engines: `BLENDER_EEVEE`, `BLENDER_WORKBENCH`, `CYCLES`. No `BLENDER_EEVEE_NEXT`.
+- Removed: `SceneEEVEE.use_bloom`, `Mesh.use_auto_smooth`, `RenderSettings.tile_x/y`, pre-AgX looks. Looks are strings like `'AgX - High Contrast'`.
+- `Material.use_nodes` / `World.use_nodes` are deprecated (removal in 6.0): new materials already have a node tree; do not set them.
+- Stills: `image_settings.media_type = "IMAGE"` before `file_format`.
+- Use the data API (`bpy.data`, `bmesh`, property writes). Most `bpy.ops` need UI context and fail in background.
+- Never guess an API name: query RNA / `dir()` in a throwaway headless run first.
+- View transform AgX. Workbench ignores lights: form check only.
+- Naming by role: `HERO_`, `ENV_`, `PRP_`, `CAM_`, `LGT_`, `RIG_`. Real scale in metres. Bevel every camera-visible hard edge.
+
+## This machine (cloud container, measured 2026-12-01; details in notes.md)
+- 4 vCPU Xeon, 15 GB RAM, no GPU. Ephemeral: only what is committed and pushed survives.
+- Cycles CPU is the preview engine here (640x360, 16 spp ≈ 3 s). EEVEE runs on software GL and is slower and uglier than Cycles: do not use it for lookdev here.
+- 1080p Cycles finals ≈ 70–80+ s/frame on a trivial scene: anything beyond stills and very short tests goes to a GPU box (cost gate).
+
+## External pieces
+- `vendor/blender-skills` (EL4CTEO, MIT, pinned commit): reference reading for rendering, lighting-lookdev, animation, asset-QA. Not auto-installed.
+- HyperFrames CLI (`npx hyperframes`, pinned in package.json): 2D titles, captions, UI screens, end cards. Never Remotion.
+- Assets: procedural first, then Poly Haven / ambientCG (CC0), cached, with a licence log per project.

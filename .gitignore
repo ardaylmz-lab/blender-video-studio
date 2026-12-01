@@ -1,0 +1,12 @@
+vendor/
+node_modules/
+__pycache__/
+*.blend1
+projects/*/renders/
+projects/*/previews/
+projects/*/out/
+projects/*/cache/
+!projects/_hello/renders/
+references/*.mp4
+references/*.mov
+.cache/
