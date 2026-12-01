@@ -13,3 +13,5 @@ references/*.mov
 assets_cache/
 references/office/
 references/**/*.MOV
+projects/*/previews/*/
+*.tmp.png
