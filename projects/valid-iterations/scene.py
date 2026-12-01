@@ -5,7 +5,7 @@ import argparse, math, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import bpy
-from studio import core, materials as M, props, character, lights, cameras, render, sets
+from studio import core, materials as M, props, character, lights, cameras, render, sets, anim, easing as E
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
@@ -14,6 +14,11 @@ ap.add_argument("--preset", default="preview")
 ap.add_argument("--out", required=True)
 ap.add_argument("--flat", action="store_true", help="flat grey lighting A/B version")
 ap.add_argument("--save", default=None)
+ap.add_argument("--anim", default=None, help="animated test shot name")
+ap.add_argument("--voice", default="jessica")
+ap.add_argument("--fs", type=int, default=None)
+ap.add_argument("--fe", type=int, default=None)
+ap.add_argument("--step", type=int, default=1)
 ap.add_argument("--az", type=float, default=245)
 ap.add_argument("--el", type=float, default=21)
 ap.add_argument("--hdri_rot", type=float, default=120)
@@ -63,8 +68,78 @@ SHOTS = {
 }
 s = SHOTS[a.shot]
 cam = cameras.camera("CAM_" + a.shot, s["loc"], s["look"], s["lens"], 22 if a.flat else s["fstop"], s["focus"])
-scene = render.setup(a.preset, exposure=0.45, look="AgX - Punchy")
+scene = render.setup(a.preset, exposure=0.45, look="AgX - Punchy", motion_blur=bool(a.anim))
 scene.camera = cam
+
+if a.anim == "talk":
+    import json
+    from mathutils import Vector
+    FPS, VO0 = 24, 16                       # voice starts 16 frames in, after the landing
+    mouth_data = json.load(open(os.path.join(HERE, "audio", f"vo_{a.voice}_mouth.json")))
+    end_s = next(w for w in mouth_data["words"] if w[0] == "one.")[2]
+    N = VO0 + int(end_s * FPS) + 10
+    anim.begin(1, N, FPS)
+    mouth = bpy.data.objects["HERO_winner_mouth"]
+    m0 = mouth.location.copy()
+    MH = 0.0035
+    eyes = [bpy.data.objects["HERO_winner_eye_L"], bpy.data.objects["HERO_winner_eye_R"]]
+    focus = bpy.data.objects[cam["focus_empty"]]
+    H = Vector((-0.10, -0.15, Z))
+    BLINKS = (30, 31, 66, 67)
+    w = {x[0]: x for x in mouth_data["words"]}
+    only0 = VO0 + int(w["The"][1] * FPS)
+    prev = None
+    for f in range(1, N + 1):
+        t = (f - 1) / (N - 1)
+        # hero: drop in, squash, settle; then speech bob; then a look left/right on "the only one"
+        land = 9
+        if f <= land:
+            u = (f - 1) / (land - 1)
+            z = 0.075 * (1 - u * u)
+            sq = 1.0 + 0.10 * (1 - u)       # stretched while falling
+        else:
+            u = min(1.0, (f - land) / 14)
+            z = 0.0
+            sq = 1.0 - 0.22 * (2.718 ** (-5 * u)) * __import__("math").cos(u * 2.4 * 2 * 3.14159)
+        vi = f - VO0
+        op = mouth_data["open"][vi] if 0 <= vi < len(mouth_data["open"]) else 0.0
+        sh = mouth_data["shape"][vi] if 0 <= vi < len(mouth_data["shape"]) else 0.0
+        bob = 0.03 * op
+        look = 0.0
+        if f >= only0:
+            k = (f - only0) / max(1, N - only0)
+            look = math.radians(26) * math.sin(k * 2 * math.pi) * E.smooth(min(1, k * 4))
+        lean = math.radians(5) * math.sin(t * 2 * math.pi * 1.5) * (1 if f > land else 0)
+        anim.key(hero, f, loc=(H.x, H.y, H.z + z), rot=(math.radians(-3) * op, lean * 0.4, math.radians(-14) + look),
+                 scale=(1 / (sq + bob) ** 0.5, 1 / (sq + bob) ** 0.5, sq + bob))
+        mz = 1.0 + 2.2 * op
+        anim.key(mouth, f, loc=(m0.x, m0.y, m0.z - MH * (mz - 1) / 2),
+                 scale=(1.0 + 0.25 * sh * (op > 0.05) - 0.18 * op, 1.0, mz))
+        for e in eyes:
+            anim.key(e, f, scale=(1.0, 1.0, 0.12 if f in BLINKS else 1.0 + 0.05 * op))
+        # camera: orbit + push-in + rise, never resting
+        d = E.drift(t, 0.55)
+        ang = math.radians(E.lerp(-30, 16, d))
+        r = E.lerp(0.60, 0.44, d)
+        pos = (H.x + r * math.sin(ang), H.y - r * math.cos(ang), Z + E.lerp(0.035, 0.07, d))
+        tgt = (H.x + 0.02, H.y, Z + 0.06 + z * 0.6)
+        prev = anim.aim(cam, pos, tgt, f, prev=prev)
+        anim.key(focus, f, loc=(H.x, H.y - 0.012, Z + 0.06 + z))
+    fs, fe = a.fs or 1, a.fe or N
+    os.makedirs(a.out, exist_ok=True)
+    print(f"## ANIM frames={N} vo_offset={VO0} render={fs}-{fe} step={a.step}")
+    for f in range(fs, fe + 1, a.step):
+        out = os.path.join(a.out, f"{f:04d}.png")
+        if os.path.exists(out) and os.path.getsize(out) > 1000:
+            continue                                # resume
+        tf = time.time()
+        scene.frame_set(f)
+        scene.render.filepath = out + ".tmp.png"
+        bpy.ops.render.render(write_still=True)
+        os.replace(out + ".tmp.png", out)
+        print(f"## FRAME {f} {time.time()-tf:.1f}s", flush=True)
+    sys.exit(0)
+
 if a.save:
     bpy.ops.wm.save_as_mainfile(filepath=a.save)
 t1 = time.time()

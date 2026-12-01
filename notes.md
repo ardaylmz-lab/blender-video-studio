@@ -60,6 +60,17 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Previews: `previews/office_{room,wide,hero}_v0*.png`. Preview time rose to ~45 s (enclosed room, more bounces).
 - Render farm question: explained RunPod; Higgsfield is already connected to his account. No decision yet.
 
+## Decisions 2026-12-01 (Arda)
+- Render farm: start with Higgsfield (already connected), move to RunPod later.
+- Voice: "you choose." Generated two candidates with ElevenLabs `eleven_v4` + character timestamps: Jessica (playful, bright, warm) and Will (relaxed optimist), ~17 s each, in `projects/valid-iterations/audio/`. Working default: Jessica (my pick, unheard: I cannot listen; Arda should confirm by ear).
+- Higgsfield on 2026-12-01: balance 390.75 credits (plan ultra). L40S 71, RTX PRO 6000 98, H100 120 credits per GPU-hour. No rental made yet.
+
+## Phase 2 start — first moving, talking shot (2026-12-01)
+- `scripts/vo_envelope.py`: mp3 + alignment -> per-frame mouth open/shape + word times. `studio/easing.py`, `studio/anim.py` (per-frame LINEAR keys, continuous camera aim).
+- Test shot `--anim talk` (100 frames): drop-in with squash and settle, 46 degree orbit with push-in and rise (never resting), speech bob, look left/right on "the only one", blinks, mouth driven by the voice.
+- Tiny preview (480x270, 24 spp, motion blur): ~6.8 s/frame here.
+- Learned: scale a mouth from its top edge, not its centre, or it grows into the eyes.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
