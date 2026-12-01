@@ -56,7 +56,7 @@ def _img(path, colorspace):
 
 
 def pbr_texture(name, asset_id, size_m=1.0, res="2k", rotation_z=0.0, tint=None, rough_mul=1.0, coat=0.0,
-                normal_strength=1.0, value=1.0):
+                normal_strength=1.0, value=1.0, saturation=1.0):
     """PBR from a cached Poly Haven texture set, box-projected so it needs no UVs. size_m = real size of one tile."""
     d = os.path.join(ROOT, "assets_cache", "texture", asset_id)
     for f in (f"diff_{res}.jpg", f"rough_{res}.jpg", f"nor_gl_{res}.jpg"):
@@ -85,6 +85,7 @@ def pbr_texture(name, asset_id, size_m=1.0, res="2k", rotation_z=0.0, tint=None,
     diff = tex(f"diff_{res}.jpg", "sRGB")
     hsv = nt.nodes.new("ShaderNodeHueSaturation")
     hsv.inputs["Value"].default_value = value
+    hsv.inputs["Saturation"].default_value = saturation
     nt.links.new(diff.outputs["Color"], hsv.inputs["Color"])
     out = hsv.outputs["Color"]
     if tint is not None:
@@ -127,4 +128,17 @@ def screen_emissive(name, image_path, strength=1.6):
     b.inputs["Roughness"].default_value = 0.12
     nt.links.new(t.outputs["Color"], b.inputs["Emission Color"])
     b.inputs["Emission Strength"].default_value = strength
+    return m
+
+
+def image_flat(name, image_path, rough=0.6):
+    """Printed artwork: image drives base colour only (UV mapped)."""
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree
+    b = _bsdf(m)
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = _img(image_path, "sRGB")
+    t.extension = "EXTEND"
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rough
     return m

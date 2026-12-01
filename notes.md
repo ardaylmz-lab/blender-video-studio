@@ -53,6 +53,13 @@ Seen: white-painted brick walls, pale wood plank floor, tall sash windows, white
 black frames with white mats holding classic ads (Lucky Strike "Just one more", TWA San Francisco, Rolls-Royce, Red Bull Stratos, Coca-Cola).
 Plan if approved: rebuild as a code-built set (never footage or photo-wrapping). Third-party ads in the frames must not be reproduced in marketing output: replace with Valid's own art or keep unreadable.
 
+## Office set + character recolour (2026-12-01)
+- Arda: "no other office footage, try with these." Built `studio/sets.py: valid_office()` from the two phone videos (estimated dimensions): white painted brick (Poly Haven `painted_brick` desaturated, it is blue in the source), pale plank floor, three tall sash windows with roller shades and the exterior diagonal brace, column, beam, track lights, white sit-stand desks, black frames with Valid-owned posters (`projects/valid-iterations/art/`). Real windows now shape the key light (no abstract gobo).
+- Arda: logo is just "Valid." (petrol on cream); the raster he sent is enough for now. Door sign and phone booth in the office videos confirm "Valid.".
+- Arda: "character should be close to Valid colours." Now petrol body (#17323A), cream face screen, petrol eyes/mouth, lime feet as the accent. Posters still show the old lime card: update.
+- Previews: `previews/office_{room,wide,hero}_v0*.png`. Preview time rose to ~45 s (enclosed room, more bounces).
+- Render farm question: explained RunPod; Higgsfield is already connected to his account. No decision yet.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
