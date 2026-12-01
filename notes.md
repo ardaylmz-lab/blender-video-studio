@@ -58,4 +58,4 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
 
 ## Arda — liked / rejected
-(nothing yet)
+- 2026-12-01 (standing rule): "Videos must always be very dynamic and impressive: static scenes in the same place must not run long; there should always be movement and continuity." Now in CLAUDE.md as the Motion rule. My interpretation of the numbers (1.5–2.5 s shots, 3 s hold limit) is mine, not his: confirm on the first preview cut.

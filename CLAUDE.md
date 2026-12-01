@@ -15,6 +15,15 @@ Owner: Arda (Valid). Full seed brief: `docs/HANDOFF.md`. Decisions and Arda's li
 (simple hero geometry, rich textured world, one motivated warm key with patterned shadows, shallow DOF at subject height,
 eased constant camera motion, cuts on a beat grid, readable animated UI screens, restrained type).
 
+## Motion rule (Arda, 2026-12-01 — applies to every video)
+Videos must always feel alive and continuous. No long static scenes.
+- No locked-off shots: the camera is always travelling (push, track, orbit, crane, rack focus counts only alongside a move).
+- Something in the subject or set moves in every shot, from its first frame to its last.
+- Default shot length 1.5–2.5 s. A hold above 3 s needs a story reason written in the shot list, and still has camera drift.
+- Continuity: cut on action, carry screen direction and speed across the cut, let one moving element hand off to the next shot.
+- Never the same framing twice in a row; alternate wide, close, insert.
+- Motion audit (review gate): per shot, measure camera travel and screen-space motion; a shot below threshold fails.
+
 ## How to work
 - Phases in order (`docs/HANDOFF.md` section 14). Never start a phase while an earlier gate fails. Current phase: see `notes.md`.
 - A script that ran proves nothing about the picture. Look at every render (Read the PNG) before claiming anything about it.
