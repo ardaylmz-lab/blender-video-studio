@@ -19,6 +19,7 @@ ap.add_argument("--voice", default="jessica")
 ap.add_argument("--fs", type=int, default=None)
 ap.add_argument("--fe", type=int, default=None)
 ap.add_argument("--step", type=int, default=1)
+ap.add_argument("--device", default="CPU")
 ap.add_argument("--az", type=float, default=245)
 ap.add_argument("--el", type=float, default=21)
 ap.add_argument("--hdri_rot", type=float, default=120)
@@ -68,7 +69,7 @@ SHOTS = {
 }
 s = SHOTS[a.shot]
 cam = cameras.camera("CAM_" + a.shot, s["loc"], s["look"], s["lens"], 22 if a.flat else s["fstop"], s["focus"])
-scene = render.setup(a.preset, exposure=0.45, look="AgX - Punchy", motion_blur=bool(a.anim))
+scene = render.setup(a.preset, exposure=0.45, look="AgX - Punchy", motion_blur=bool(a.anim), device=a.device)
 scene.camera = cam
 
 if a.anim == "talk":

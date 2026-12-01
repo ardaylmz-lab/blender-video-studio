@@ -71,6 +71,12 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Tiny preview (480x270, 24 spp, motion blur): ~6.8 s/frame here.
 - Learned: scale a mouth from its top edge, not its centre, or it grows into the eyes.
 
+## Higgsfield test rental — went over budget (2026-12-01)
+- Approved ceiling: 18 credits (15 min of one L40S). Actual: **43.94 credits**, box ran 37 min (22:40–23:17 UTC) and ended by idle auto-pause. Balance now 346.81.
+- Why: my session's worker restarted several times mid-rental, so minutes passed between commands, and I never called stop. Setup also took longer than planned: download.blender.org returns 403 from the box (mirror.clarkson.edu works), the box has no `xz` (extract with Python `tarfile`), and Blender needs `libxrender1 libxfixes3 libxi6 libxkbcommon0 libsm6 libice6`.
+- State: three test renders were started with nohup (hero look, hero final, 3 animation frames at final). Their log and outputs, if they finished, are in `/workspace/bvs/out/` on the account's persistent storage; unread. Blender tarball is cached at `/workspace/blender/b.tar.xz`, project bundle at `/workspace/bvs/`.
+- Rules from now on for any rental: (1) one self-contained script prepared and tested before renting, started with a single command; (2) `auto_pause_minutes: 5`; (3) the script uploads its own results and log, so nothing depends on my session staying alive; (4) call stop the moment the script reports done; (5) quote the ceiling as wall-clock minutes of the box, not render minutes.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.

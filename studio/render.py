@@ -10,6 +10,25 @@ PRESETS = {
 }
 
 
+def enable_gpu(kinds=("OPTIX", "CUDA", "METAL")):
+    """Enable the first available GPU backend; only devices of that exact type (never the CPU or a second backend).
+    Returns the backend name or None."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in kinds:
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:
+            continue
+        prefs.get_devices()
+        devs = [d for d in prefs.devices if d.type == kind]
+        if devs:
+            for d in prefs.devices:
+                d.use = d.type == kind
+            print("## GPU", kind, [d.name for d in devs])
+            return kind
+    return None
+
+
 def setup(preset="preview", res=(1920, 1080), fps=24, exposure=0.0, motion_blur=False, device="CPU", look=None):
     p = PRESETS[preset]
     s = bpy.context.scene
@@ -27,6 +46,9 @@ def setup(preset="preview", res=(1920, 1080), fps=24, exposure=0.0, motion_blur=
         s.view_settings.look = look  # raises if the name is wrong: never guess silently
     if p["engine"] == "CYCLES":
         c = s.cycles
+        if device == "GPU":
+            if not enable_gpu():
+                raise RuntimeError("GPU requested but no Cycles GPU backend is available")
         c.device = device
         c.samples = p["samples"]
         c.use_adaptive_sampling = True
