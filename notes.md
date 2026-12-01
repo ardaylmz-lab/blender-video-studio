@@ -32,8 +32,10 @@ Installed / fetched:
 - HyperFrames CLI 0.10.6 as a pinned devDependency (Apache-2.0). Its skills (`npx skills add heygen-com/hyperframes`) not installed yet. Render not yet tested.
 - Pelican trace digest: `docs/pelican-trace-lessons.md` (read before writing `studio/runner.py`; reference only, its code uses deprecated `use_nodes` and `bpy.ops`).
 
+## Reference re-analysis (2026-12-01)
+Both files received, frames re-extracted and compared with HANDOFF 2.6: `docs/reference-analysis.md`. 2.6 holds; additions: film cuts sit on a ~150 bpm half-beat grid, screens are shot with shallow DOF (not uniformly sharp), the reel's animation is 16:9 (only the phone recording is 9:16), environments are the real cost.
+
 ## Open
-- `references/` is empty: the two reference videos were not in this session. 2.6 frame re-analysis is blocked until Arda uploads them.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
 
 ## Arda — liked / rejected
