@@ -1,7 +1,7 @@
 # Notes — decisions, measurements, Arda's feedback
 
 ## Status
-- 2026-12-01: Phase 0 done except items under "Open". Phase 1 not started (waiting on Arda's answers to HANDOFF section 16).
+- 2026-12-01: Phase 0 done. Phase 1 (hero still) in progress on the first real job: `projects/valid-iterations` (film style). Gate NOT passed yet.
 
 ## Phase 0 — environment (2026-12-01)
 Machine: Claude Code cloud container. Ubuntu 24.04 x86_64, Intel Xeon 2.1 GHz 4 vCPU, 15 GB RAM, **no GPU**, 61 GB free disk. Ephemeral.
@@ -35,7 +35,20 @@ Installed / fetched:
 ## Reference re-analysis (2026-12-01)
 Both files received, frames re-extracted and compared with HANDOFF 2.6: `docs/reference-analysis.md`. 2.6 holds; additions: film cuts sit on a ~150 bpm half-beat grid, screens are shot with shallow DOF (not uniformly sharp), the reel's animation is 16:9 (only the phone recording is 9:16), environments are the real cost.
 
+## Phase 1 — hero still, Valid Iterations (2026-12-01)
+Arda's direction: film style, subject Valid Iterations, ElevenLabs for voice, talking character with lip sync.
+Built: `studio/` core, materials, props (desk, room, laptop, mug, notebook, pencil, sticky pads, plant, framed print), character (winner), lights (HDRI ambient, window key with real gobo), cameras, render presets; `scripts/fetch_assets.py` (Poly Haven + licence log), `scripts/render_html.js` (HTML to PNG for screens).
+Measured: 960x540 preview 48 spp ~25-30 s; 1920x1080 160 spp hero still 267 s.
+Learned by looking:
+- `american_walnut_veneer` diffuse is near-neutral grey (114,110,105): needs a warm multiply tint or it reads as grey laminate.
+- The window gobo centre (mullion cross, blinds) lands exactly on the target point: shift the gobo (`gobo_shift`) so the hero stands in clear light. (-0.3, 0.3) works for this set.
+- AgX washes a bright lime to pale yellow under a warm key: use a deeper base (#C4EA36), look "AgX - Punchy", exposure ~0.45.
+- Flat-grey A/B (`--flat`) vs lit version: lit wins clearly (previews/hero_flat_v03.png vs hero_v04.png).
+Still wrong (gate open): wall reads dull beige, background lacks bokeh highlights and colour separation, print disc missing, no dust/foreground variety, hero face is plain, no tests/checks yet for studio/ functions.
+ElevenLabs: reachable through the session proxy (plan quota: ~141k characters left on 2026-12-01). Never store API keys in the repo.
+
 ## Open
+- Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
 
 ## Arda — liked / rejected
