@@ -6,8 +6,9 @@ Owner: Arda (Valid). Full seed brief: `docs/HANDOFF.md`. Decisions and Arda's li
 ## Hard constraints
 - No AI video generation of any kind (no diffusion video, video-to-video, image-to-video). Every pixel comes from a renderer driven by code. Do not propose it.
 - The human never operates the 3D app. All scene work is scripted.
-- Any paid step (cloud GPU, paid API) needs a price shown first and an explicit yes.
-- AI audio and AI-generated meshes are off unless Arda has said yes for that project.
+- Paid steps (cloud GPU, paid API): Arda gave standing approval on 2026-12-02 ("don't ask me for approval for anything, I approve everything, continue").
+  Do not stop to ask. Still: keep each spend proportionate, cap box time in the job script, stop boxes the moment work is done, and report what was spent afterwards.
+- AI audio (ElevenLabs) is approved. AI-generated meshes stay off unless Arda asks.
 - Talk to Arda in Turkish. Code, file names, skills, docs stay English.
 
 ## Quality bar
@@ -34,7 +35,7 @@ Videos must always feel alive and continuous. No long static scenes.
 - `timeline.json` is the single source of truth for time; every animated value is a function of frame.
 - Never show Arda the `tiny` preset (480x270, 24 spp): it is for my own motion checks only. Per-frame denoising at that sample count makes the
   blurred background boil from frame to frame. A clip sent for review is at least 960x540 and 96+ spp; say what quality it is.
-- Finals: render image sequences, encode with ffmpeg. Time one test frame per shot, quote time/cost, wait for yes.
+- Finals: render image sequences, encode with ffmpeg. Time one test frame per shot and state the expected time/cost before starting.
 
 ## Running Blender
 ```

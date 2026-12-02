@@ -77,10 +77,16 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - State: three test renders were started with nohup (hero look, hero final, 3 animation frames at final). Their log and outputs, if they finished, are in `/workspace/bvs/out/` on the account's persistent storage; unread. Blender tarball is cached at `/workspace/blender/b.tar.xz`, project bundle at `/workspace/bvs/`.
 - Rules from now on for any rental: (1) one self-contained script prepared and tested before renting, started with a single command; (2) `auto_pause_minutes: 5`; (3) the script uploads its own results and log, so nothing depends on my session staying alive; (4) call stop the moment the script reports done; (5) quote the ceiling as wall-clock minutes of the box, not render minutes.
 
+## L40S timings (measured 2026-12-01 on Higgsfield, office set, 1920x1080, OptiX)
+- Hero still: look (160 spp, 0.02) 8.9 s; final (512 spp, 0.01) 16.4 s.
+- Animation frames with motion blur at final: 16.1–17.1 s/frame. So 100 frames ≈ 27 min ≈ 32 credits at final; a 672-frame film ≈ 3 h ≈ 215 credits on one L40S (or split across GPUs).
+- For comparison this container's CPU: 482 s for one look-quality frame.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
 
 ## Arda — liked / rejected
+- 2026-12-02 (standing): "Don't ask me for approval for anything, I approve everything, continue." Also: "credits don't matter." No more approval stops; report spend after the fact.
 - 2026-12-02 REJECTED: first talking clip (`previews/talk_v01_jessica.mp4`): "quality is very low, looks very bad, background has distortions and shifting." Cause confirmed by comparing consecutive frames: tiny preset (480x270, 24 spp, upscaled 2x) and per-frame denoiser blotches in the defocused brick wall. Same frame at 1080p / 160 spp is clean (`previews/talk_frame45_1080.png`) but takes 482 s on this CPU, so a clean moving clip needs the GPU box.
 - 2026-12-01 (standing rule): "Videos must always be very dynamic and impressive: static scenes in the same place must not run long; there should always be movement and continuity." Now in CLAUDE.md as the Motion rule. My interpretation of the numbers (1.5–2.5 s shots, 3 s hold limit) is mine, not his: confirm on the first preview cut.
