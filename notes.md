@@ -90,7 +90,13 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Gotcha: `pgrep -f run.sh` inside gpu_rental_exec matches the exec shell itself; test for the log file instead.
 - Budget for the full 28 s film on one L40S: 672 frames x 7.2 s ≈ 81 min ≈ 96 credits at look; ≈ 3 h ≈ 215 credits at final.
 
-## Film render, in progress (2026-12-02)
+## Film v1 delivered (2026-12-02)
+- `projects/valid-iterations/out/valid_iterations_film_v1.mp4` (not in git, 23 MB): 1920x1080, 24 fps, 29.9 s, 718 frames, voice + music at -14 LUFS. Contact sheet: `previews/film_v1_sheet.png`.
+- Render: 658 frames, median 10.4 s/frame, 36.7 min on 3x L40S = 148.97 credits. A second 3-GPU box rented to render in reverse was useless and cost 51.24 credits: **/workspace is not live-shared between two running boxes** (each sees a snapshot plus its own writes). Never split one job across boxes through /workspace; use more GPUs in one box.
+- Session spend 2026-12-02: 24.72 + 148.97 + 51.24 = 224.93 credits. Balance about 122.
+- Not verified by me: motion smoothness, lip sync, music fit and mix balance (I cannot watch or listen). No SFX yet. Logo on the end card is cut from a small raster.
+
+## Film render log (2026-12-02)
 - Arda: "make the long version now." `projects/valid-iterations/film.py`: 15 3D shots (658 frames) + 60-frame 2D end card = 29.9 s. Voice segments re-placed per shot from the alignment; music from ElevenLabs Music (`audio/music_v1.mp3`); mix at -14 LUFS (`scripts/assemble_film.py`).
 - Probed 2 frames of every shot locally before renting; fixed four framings (screen shots too tight, look line-up too close, pencil shot blurred: the pencil was yawing instead of spinning on its axis, Euler order).
 - Box: 3x L40S (213 credits/h), one Blender per GPU (`--mod k n`). With 85 character rigs in the scene frames take 11–15 s, not the 7 s measured on the single-character shot: per-frame scene sync and denoise matter. Switched denoising to GPU mid-run (15 s -> 11 s). First job timeout (45 min) would have cut the render; restarted with 90 min, existing frames kept.
