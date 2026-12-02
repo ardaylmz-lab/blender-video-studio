@@ -1,0 +1,212 @@
+[
+ {
+  "film_frame": 48,
+  "sfx": "pop",
+  "gain": 0.5,
+  "shot": "S2"
+ },
+ {
+  "film_frame": 62,
+  "sfx": "pop",
+  "gain": 0.5,
+  "shot": "S2"
+ },
+ {
+  "film_frame": 76,
+  "sfx": "pop",
+  "gain": 0.5,
+  "shot": "S2"
+ },
+ {
+  "film_frame": 90,
+  "sfx": "pop",
+  "gain": 0.5,
+  "shot": "S2"
+ },
+ {
+  "film_frame": 102,
+  "sfx": "whoosh",
+  "gain": 0.35,
+  "shot": "S3"
+ },
+ {
+  "film_frame": 122,
+  "sfx": "thud",
+  "gain": 0.6,
+  "shot": "S3"
+ },
+ {
+  "film_frame": 197,
+  "sfx": "hop",
+  "gain": 0.45,
+  "shot": "S5"
+ },
+ {
+  "film_frame": 208,
+  "sfx": "hop",
+  "gain": 0.45,
+  "shot": "S5"
+ },
+ {
+  "film_frame": 218,
+  "sfx": "hop",
+  "gain": 0.45,
+  "shot": "S5"
+ },
+ {
+  "film_frame": 292,
+  "sfx": "click",
+  "gain": 0.55,
+  "shot": "S7"
+ },
+ {
+  "film_frame": 321,
+  "sfx": "pop",
+  "gain": 0.28,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 333,
+  "sfx": "thud",
+  "gain": 0.5,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 331,
+  "sfx": "pop",
+  "gain": 0.28,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 343,
+  "sfx": "thud",
+  "gain": 0.5,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 340,
+  "sfx": "pop",
+  "gain": 0.28,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 352,
+  "sfx": "thud",
+  "gain": 0.5,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 350,
+  "sfx": "pop",
+  "gain": 0.28,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 362,
+  "sfx": "thud",
+  "gain": 0.5,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 359,
+  "sfx": "pop",
+  "gain": 0.28,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 371,
+  "sfx": "thud",
+  "gain": 0.5,
+  "shot": "S8"
+ },
+ {
+  "film_frame": 403,
+  "sfx": "hop",
+  "gain": 0.45,
+  "shot": "S10"
+ },
+ {
+  "film_frame": 440,
+  "sfx": "click",
+  "gain": 0.5,
+  "shot": "S12"
+ },
+ {
+  "film_frame": 432,
+  "sfx": "swish",
+  "gain": 0.3,
+  "shot": "S12"
+ },
+ {
+  "film_frame": 442,
+  "sfx": "swish",
+  "gain": 0.3,
+  "shot": "S12"
+ },
+ {
+  "film_frame": 451,
+  "sfx": "swish",
+  "gain": 0.3,
+  "shot": "S12"
+ },
+ {
+  "film_frame": 461,
+  "sfx": "swish",
+  "gain": 0.3,
+  "shot": "S12"
+ },
+ {
+  "film_frame": 478,
+  "sfx": "pencil",
+  "gain": 0.45,
+  "shot": "S13"
+ },
+ {
+  "film_frame": 550,
+  "sfx": "burst",
+  "gain": 0.6,
+  "shot": "S14"
+ },
+ {
+  "film_frame": 554,
+  "sfx": "click",
+  "gain": 0.25,
+  "shot": "S14"
+ },
+ {
+  "film_frame": 564,
+  "sfx": "click",
+  "gain": 0.25,
+  "shot": "S14"
+ },
+ {
+  "film_frame": 574,
+  "sfx": "click",
+  "gain": 0.25,
+  "shot": "S14"
+ },
+ {
+  "film_frame": 584,
+  "sfx": "click",
+  "gain": 0.25,
+  "shot": "S14"
+ },
+ {
+  "film_frame": 594,
+  "sfx": "click",
+  "gain": 0.25,
+  "shot": "S14"
+ },
+ {
+  "film_frame": 604,
+  "sfx": "whoosh",
+  "gain": 0.25,
+  "shot": "S15"
+ },
+ {
+  "film_frame": 664,
+  "sfx": "chime",
+  "gain": 0.6,
+  "shot": "END"
+ }
+]

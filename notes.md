@@ -96,6 +96,10 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Session spend 2026-12-02: 24.72 + 148.97 + 51.24 = 224.93 credits. Balance about 122.
 - Not verified by me: motion smoothness, lip sync, music fit and mix balance (I cannot watch or listen). No SFX yet. Logo on the end card is cut from a small raster.
 
+## Film v2: sound effects (2026-12-02)
+- Arda: "add the sound effects." Nine effects from ElevenLabs sound-generation (`audio/sfx/`), 35 events placed on exact film frames from the timeline (`audio/sfx_events.json`): bubble pops, exit whoosh, landing, hops, toggle clicks, copies landing, spins, pencil roll, grid burst, logo chime. Onset silence is trimmed so each starts on its frame. `scripts/assemble_film.py --mux-only` swaps audio without re-encoding picture.
+- Output: `out/valid_iterations_film_v2_sfx.mp4`, mix -14.7 LUFS. Not listened to: levels and whether each generated sound fits are unverified.
+
 ## Film render log (2026-12-02)
 - Arda: "make the long version now." `projects/valid-iterations/film.py`: 15 3D shots (658 frames) + 60-frame 2D end card = 29.9 s. Voice segments re-placed per shot from the alignment; music from ElevenLabs Music (`audio/music_v1.mp3`); mix at -14 LUFS (`scripts/assemble_film.py`).
 - Probed 2 frames of every shot locally before renting; fixed four framings (screen shots too tight, look line-up too close, pencil shot blurred: the pencil was yawing instead of spinning on its axis, Euler order).
