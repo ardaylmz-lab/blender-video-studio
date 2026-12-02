@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block" rel="stylesheet">
+<style>
+:root{--cream:#FAF7EE;--ink:#142426;--lime:#D4F35C;--purple:#705CFF;--lila:#CDB2FF;--mint:#7EDEC8;--grey:#788080}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:1000px;background:var(--cream);font-family:Archivo,sans-serif;color:var(--ink);overflow:hidden;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}.b1{width:520px;height:520px;background:var(--lila);left:-140px;top:-160px}.b2{width:560px;height:560px;background:var(--mint);right:-180px;bottom:-220px}
+.bar{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;padding:0 56px;gap:20px;border-bottom:2px solid #14242614}
+.av{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-weight:900;font-size:26px;font-stretch:118%}
+.bar b{font-weight:800;font-stretch:112%;font-size:30px}.bar span{color:var(--grey);font-size:22px;font-weight:560;margin-left:auto}
+.chat{position:absolute;left:150px;right:150px;top:150px;display:flex;flex-direction:column;gap:30px}
+.m{max-width:68%;padding:30px 44px;border-radius:44px;font-size:54px;font-weight:560;line-height:1.15;box-shadow:0 10px 30px #14242618}
+.c{align-self:flex-end;background:var(--purple);color:#fff;border-bottom-right-radius:12px}.v{align-self:flex-start;background:#fff;border-bottom-left-radius:12px}
+.panel{position:absolute;left:210px;right:210px;top:170px;display:flex;flex-direction:column;gap:26px}
+.row{height:150px;border-radius:40px;background:#fff;box-shadow:0 10px 30px #14242614;display:flex;align-items:center;padding:0 54px;font-weight:900;font-stretch:118%;font-size:66px;text-transform:uppercase}
+.tg{margin-left:auto;width:300px;height:96px;border-radius:48px;background:#1424261a;position:relative;font-size:34px;font-weight:800;letter-spacing:.06em}
+.tg i{position:absolute;top:8px;left:8px;width:150px;height:80px;border-radius:40px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-style:normal}
+.tg.new{background:var(--lime)}.tg.new i{left:142px}
+.big{position:absolute;left:0;right:0;top:210px;text-align:center;font-weight:900;font-stretch:118%;font-size:420px;line-height:1;letter-spacing:-.02em}
+.sub{position:absolute;left:0;right:0;top:680px;text-align:center;font-weight:800;font-stretch:112%;font-size:58px}.sub em{font-style:normal;background:var(--lime);padding:0 18px;border-radius:12px}
+</style></head><body><div class="blob b1"></div><div class="blob b2"></div>
+<div class="bar"><div class="av">V</div><b>Valid</b><span id="hd">today</span></div><div id="root"></div>
+<script>
+const s=new URLSearchParams(location.search).get('s')||'chat4',R=document.getElementById('root');
+const msgs=[['c','we found a winner'],['v','Just one?'],['c','…just the one'],['v','Send it over.']];
+if(s.startsWith('chat')){const n=+s.slice(4);R.innerHTML='<div class="chat">'+msgs.slice(0,n).map(m=>`<div class="m ${m[0]}">${m[1]}</div>`).join('')+'</div>';}
+else if(s.startsWith('panel')){const on={panel0:[],panel1:['FACE'],panel2:['FACE','SETTING'],panel3:['FACE','SETTING','STYLE']}[s];
+ document.getElementById('hd').textContent='Iterations';
+ R.innerHTML='<div class="panel">'+['SCRIPT','FACE','SETTING','STYLE'].map(k=>`<div class="row">${k}<div class="tg ${on.includes(k)?'new':''}"><i>${on.includes(k)?'NEW':'SAME'}</i></div></div>`).join('')+'</div>';}
+else if(s.startsWith('count')){const n=s.slice(5);document.getElementById('hd').textContent='Iterations';
+ R.innerHTML=`<div class="big">${n=='100'?'100+':n}</div><div class="sub">iterations from <em>one</em> winning ad</div>`;}
+</script></body></html>

@@ -15,3 +15,6 @@ references/office/
 references/**/*.MOV
 projects/*/previews/*/
 *.tmp.png
+projects/*/screens/seq/
+projects/*/endcard/frames/
+projects/*/audio/mix.wav

@@ -1,0 +1,158 @@
+{
+ "fps": 24,
+ "film_frames": 658,
+ "shots": [
+  {
+   "name": "S1",
+   "n": 44,
+   "film_start": 0,
+   "scene_start": 3
+  },
+  {
+   "name": "S2",
+   "n": 58,
+   "film_start": 44,
+   "scene_start": 53
+  },
+  {
+   "name": "S3",
+   "n": 30,
+   "film_start": 102,
+   "scene_start": 117
+  },
+  {
+   "name": "S4",
+   "n": 54,
+   "film_start": 132,
+   "scene_start": 153
+  },
+  {
+   "name": "S5",
+   "n": 34,
+   "film_start": 186,
+   "scene_start": 213
+  },
+  {
+   "name": "S6",
+   "n": 52,
+   "film_start": 220,
+   "scene_start": 253
+  },
+  {
+   "name": "S7",
+   "n": 44,
+   "film_start": 272,
+   "scene_start": 311
+  },
+  {
+   "name": "S8",
+   "n": 58,
+   "film_start": 316,
+   "scene_start": 361
+  },
+  {
+   "name": "S9",
+   "n": 18,
+   "film_start": 374,
+   "scene_start": 425
+  },
+  {
+   "name": "S10",
+   "n": 18,
+   "film_start": 392,
+   "scene_start": 449
+  },
+  {
+   "name": "S11",
+   "n": 18,
+   "film_start": 410,
+   "scene_start": 473
+  },
+  {
+   "name": "S12",
+   "n": 50,
+   "film_start": 428,
+   "scene_start": 497
+  },
+  {
+   "name": "S13",
+   "n": 66,
+   "film_start": 478,
+   "scene_start": 553
+  },
+  {
+   "name": "S14",
+   "n": 60,
+   "film_start": 544,
+   "scene_start": 625
+  },
+  {
+   "name": "S15",
+   "n": 54,
+   "film_start": 604,
+   "scene_start": 691
+  }
+ ],
+ "vo": [
+  {
+   "src_start": 0.0,
+   "src_end": 2.0,
+   "film_time": 5.666666666666667,
+   "text": "Hi. I'm a winning ad."
+  },
+  {
+   "src_start": 2.08,
+   "src_end": 3.24,
+   "film_time": 7.875,
+   "text": "The only one."
+  },
+  {
+   "src_start": 3.36,
+   "src_end": 5.4,
+   "film_time": 9.333333333333334,
+   "text": "Valid thought that was a waste."
+  },
+  {
+   "src_start": 5.52,
+   "src_end": 7.32,
+   "film_time": 11.458333333333334,
+   "text": "So they kept my script..."
+  },
+  {
+   "src_start": 7.28,
+   "src_end": 8.92,
+   "film_time": 13.416666666666666,
+   "text": "and gave me a new face."
+  },
+  {
+   "src_start": 9.12,
+   "src_end": 10.28,
+   "film_time": 15.75,
+   "text": "A new world."
+  },
+  {
+   "src_start": 10.32,
+   "src_end": 11.76,
+   "film_time": 18.083333333333332,
+   "text": "A whole new look."
+  },
+  {
+   "src_start": 11.84,
+   "src_end": 14.52,
+   "film_time": 20.083333333333332,
+   "text": "Made by AI. Directed by humans."
+  },
+  {
+   "src_start": 14.72,
+   "src_end": 15.799999999999999,
+   "film_time": 23.0,
+   "text": "One winner in."
+  },
+  {
+   "src_start": 15.84,
+   "src_end": 17.16,
+   "film_time": 25.416666666666668,
+   "text": "A hundred out."
+  }
+ ]
+}
