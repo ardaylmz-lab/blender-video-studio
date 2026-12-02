@@ -50,6 +50,8 @@ def setup(preset="preview", res=(1920, 1080), fps=24, exposure=0.0, motion_blur=
             if not enable_gpu():
                 raise RuntimeError("GPU requested but no Cycles GPU backend is available")
         c.device = device
+        if device == "GPU":
+            c.denoising_use_gpu = True   # CPU denoise was the bottleneck with one Blender per GPU
         c.samples = p["samples"]
         c.use_adaptive_sampling = True
         c.adaptive_threshold = p["threshold"]

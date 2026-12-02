@@ -18,7 +18,7 @@ OUT=/workspace/bvs3/out/film; mkdir -p $OUT
 B="blender -b --factory-startup --python-exit-code 1 --python projects/valid-iterations/film.py --"
 for k in $(seq 0 $((NG-1))); do
   EXTRA=""; [ $k -gt 0 ] && EXTRA="--keep-seq"
-  CUDA_VISIBLE_DEVICES=$k timeout 2700 $B --preset look --device GPU --mod $k $NG --out $OUT $EXTRA > w$k.log 2>&1 &
+  CUDA_VISIBLE_DEVICES=$k timeout 5400 $B --preset look --device GPU --mod $k $NG --out $OUT $EXTRA > w$k.log 2>&1 &
   [ $k -eq 0 ] && sleep 25
 done
 wait

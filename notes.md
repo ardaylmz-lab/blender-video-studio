@@ -90,6 +90,12 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Gotcha: `pgrep -f run.sh` inside gpu_rental_exec matches the exec shell itself; test for the log file instead.
 - Budget for the full 28 s film on one L40S: 672 frames x 7.2 s ≈ 81 min ≈ 96 credits at look; ≈ 3 h ≈ 215 credits at final.
 
+## Film render, in progress (2026-12-02)
+- Arda: "make the long version now." `projects/valid-iterations/film.py`: 15 3D shots (658 frames) + 60-frame 2D end card = 29.9 s. Voice segments re-placed per shot from the alignment; music from ElevenLabs Music (`audio/music_v1.mp3`); mix at -14 LUFS (`scripts/assemble_film.py`).
+- Probed 2 frames of every shot locally before renting; fixed four framings (screen shots too tight, look line-up too close, pencil shot blurred: the pencil was yawing instead of spinning on its axis, Euler order).
+- Box: 3x L40S (213 credits/h), one Blender per GPU (`--mod k n`). With 85 character rigs in the scene frames take 11–15 s, not the 7 s measured on the single-character shot: per-frame scene sync and denoise matter. Switched denoising to GPU mid-run (15 s -> 11 s). First job timeout (45 min) would have cut the render; restarted with 90 min, existing frames kept.
+- Gotcha: `pkill -f run.sh` in gpu_rental_exec kills the exec shell itself (its command line contains the pattern). Use `pkill -x blender` / `pkill -x timeout`.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
