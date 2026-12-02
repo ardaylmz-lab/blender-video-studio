@@ -82,6 +82,14 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Animation frames with motion blur at final: 16.1–17.1 s/frame. So 100 frames ≈ 27 min ≈ 32 credits at final; a 672-frame film ≈ 3 h ≈ 215 credits on one L40S (or split across GPUs).
 - For comparison this container's CPU: 482 s for one look-quality frame.
 
+## First GPU-rendered clip (2026-12-02)
+- `previews/talk_v02_1080_jessica.mp4`: the 100-frame talking shot at 1920x1080, look preset (160 spp, 0.02, motion blur), rendered on one Higgsfield L40S by a self-contained job (`scripts/box/run_talk_job.sh`; the presigned upload URL travels in the bundle, never in git).
+- Measured: 7.2 s/frame median at look; final probe 16 s/frame. Box wall-clock 21 min (56 s setup, 12.3 min render, 5 min idle auto-stop), **24.72 credits**. Balance 322.09.
+- Checked: consecutive frames now show the same background detail (no denoiser boiling). This render predates the whiter brick and the new face details.
+- Job pattern worked across a worker restart: nothing depended on my session. Next improvement: have the job stop the box itself instead of waiting for the 5 min idle timer (~6 credits wasted).
+- Gotcha: `pgrep -f run.sh` inside gpu_rental_exec matches the exec shell itself; test for the log file instead.
+- Budget for the full 28 s film on one L40S: 672 frames x 7.2 s ≈ 81 min ≈ 96 credits at look; ≈ 3 h ≈ 215 credits at final.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
