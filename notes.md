@@ -111,6 +111,7 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
 
 ## Arda — liked / rejected
+- 2026-12-02 REJECTED: end card logo in film v1/v2: "very low resolution, looks like a photo separate from the text, a logo must never be like this." It was cut from a 364 px raster. Fixed in v3 with the official 1180 px cream logo from valid.co. Rule added to CLAUDE.md.
 - 2026-12-02 (standing): "Don't ask me for approval for anything, I approve everything, continue." Also: "credits don't matter." No more approval stops; report spend after the fact.
 - 2026-12-02 REJECTED: first talking clip (`previews/talk_v01_jessica.mp4`): "quality is very low, looks very bad, background has distortions and shifting." Cause confirmed by comparing consecutive frames: tiny preset (480x270, 24 spp, upscaled 2x) and per-frame denoiser blotches in the defocused brick wall. Same frame at 1080p / 160 spp is clean (`previews/talk_frame45_1080.png`) but takes 482 s on this CPU, so a clean moving clip needs the GPU box.
 - 2026-12-01 (standing rule): "Videos must always be very dynamic and impressive: static scenes in the same place must not run long; there should always be movement and continuity." Now in CLAUDE.md as the Motion rule. My interpretation of the numbers (1.5–2.5 s shots, 3 s hold limit) is mine, not his: confirm on the first preview cut.

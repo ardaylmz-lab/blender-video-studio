@@ -25,6 +25,11 @@ Videos must always feel alive and continuous. No long static scenes.
 - Never the same framing twice in a row; alternate wide, close, insert.
 - Motion audit (review gate): per shot, measure camera travel and screen-space motion; a shot below threshold fails.
 
+## Brand marks (Arda, 2026-12-02: "a logo must never look like this")
+- A logo is never upscaled, never cut out of a small raster, never shown soft. Use vector, or a raster at least 2x its on-screen size.
+- If no adequate source is in the project, fetch the official asset (Valid: `https://valid.co/valid-logo-cream.png`, 1180 px, kept in `brand/`) or stop and say so. Do not ship a placeholder.
+- The logo and its tagline are one lockup: same edge quality, aligned, sharing one background.
+
 ## How to work
 - Phases in order (`docs/HANDOFF.md` section 14). Never start a phase while an earlier gate fails. Current phase: see `notes.md`.
 - A script that ran proves nothing about the picture. Look at every render (Read the PNG) before claiming anything about it.
