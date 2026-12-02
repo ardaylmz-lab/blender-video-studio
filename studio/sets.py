@@ -18,7 +18,8 @@ def framed_art(name, loc, image_path, size=(0.50, 0.64), mat_border=0.07, frame_
     core.box(f"PRP_{name}_mat", (w - frame_w, 0.003, h - frame_w), (0, -0.008, 0),
              principled(f"MAT_{name}_mat", "#F6F3EC", 0.9), parent=root)
     aw, ah = w - 2 * frame_w - 2 * mat_border, h - 2 * frame_w - 2 * mat_border
-    art = core.plane(f"PRP_{name}_art", aw, ah, (0, -0.0102, 0), image_flat(f"MAT_{name}_art", image_path), parent=root)
+    art_mat = image_flat(f"MAT_{name}_art", image_path) if image_path else principled(f"MAT_{name}_art_blank", "#D9D4C7", 0.8)
+    art = core.plane(f"PRP_{name}_art", aw, ah, (0, -0.0102, 0), art_mat, parent=root)
     art.rotation_euler.x = math.pi / 2
     return root
 

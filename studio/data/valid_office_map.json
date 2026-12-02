@@ -1,0 +1,905 @@
+{
+ "units": "metres",
+ "origin": "inside south-west corner; X east along the window wall, Y north along the brick wall",
+ "main_room": [
+  0.0,
+  10.0,
+  0.0,
+  11.5
+ ],
+ "entry_nook": [
+  10.0,
+  14.0,
+  0.0,
+  4.2
+ ],
+ "ceiling": 3.5,
+ "accuracy": "estimated from phone video, about +-0.5 m",
+ "tags": {
+  "FRAME_LOUNGE": {
+   "kind": "wall",
+   "pos": [
+    9.25,
+    0.0,
+    1.75
+   ],
+   "desc": "Framed print on the wall, faces N",
+   "size": [
+    0.5,
+    0.64
+   ],
+   "facing": "N"
+  },
+  "FRAME_DOTS": {
+   "kind": "wall",
+   "pos": [
+    3.9,
+    0.0,
+    1.65
+   ],
+   "desc": "Framed print on the wall, faces N",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "facing": "N"
+  },
+  "FRAME_PAIR_L": {
+   "kind": "wall",
+   "pos": [
+    0.0,
+    2.55,
+    1.75
+   ],
+   "desc": "Framed print on the wall, faces E",
+   "size": [
+    0.5,
+    0.64
+   ],
+   "facing": "E"
+  },
+  "FRAME_PAIR_R": {
+   "kind": "wall",
+   "pos": [
+    0.0,
+    3.3,
+    1.75
+   ],
+   "desc": "Framed print on the wall, faces E",
+   "size": [
+    0.5,
+    0.64
+   ],
+   "facing": "E"
+  },
+  "FRAME_TWA": {
+   "kind": "wall",
+   "pos": [
+    0.0,
+    5.9,
+    1.75
+   ],
+   "desc": "Framed print on the wall, faces E",
+   "size": [
+    0.5,
+    0.64
+   ],
+   "facing": "E"
+  },
+  "ENTRY": {
+   "kind": "zone",
+   "pos": [
+    12.8,
+    3.4,
+    0
+   ],
+   "desc": "Entry door (room 510), opens onto the Valid booth and the lounge windows",
+   "cams": [
+    {
+     "pos": [
+      12.8,
+      3.9,
+      1.5
+     ],
+     "look": [
+      12.9,
+      1.0,
+      1.2
+     ],
+     "lens": 28
+    }
+   ]
+  },
+  "BOOTH_VALID": {
+   "kind": "prop",
+   "pos": [
+    12.9,
+    1.15,
+    0
+   ],
+   "desc": "White phone booth with the 'Valid.' header band",
+   "size": [
+    1.0,
+    1.0,
+    2.2
+   ],
+   "facing": "N"
+  },
+  "LOUNGE": {
+   "kind": "zone",
+   "pos": [
+    10.9,
+    1.7,
+    0
+   ],
+   "desc": "Sling chair, marble coffee table, white spindle chair, bicycle, by the windows",
+   "cams": [
+    {
+     "pos": [
+      9.6,
+      3.6,
+      1.3
+     ],
+     "look": [
+      11.2,
+      1.2,
+      0.7
+     ],
+     "lens": 28
+    },
+    {
+     "pos": [
+      12.2,
+      2.9,
+      0.6
+     ],
+     "look": [
+      10.9,
+      1.9,
+      0.45
+     ],
+     "lens": 40
+    }
+   ]
+  },
+  "COFFEE_TABLE": {
+   "kind": "surface",
+   "pos": [
+    10.9,
+    2.0,
+    0.42
+   ],
+   "desc": "Low round marble table top, 0.9 m across",
+   "size": [
+    0.9,
+    0.9
+   ],
+   "surface_z": 0.42
+  },
+  "MEETING": {
+   "kind": "zone",
+   "pos": [
+    6.3,
+    2.3,
+    0
+   ],
+   "desc": "Round white meeting table with five dark chairs, next to the windows",
+   "cams": [
+    {
+     "pos": [
+      8.3,
+      4.2,
+      1.4
+     ],
+     "look": [
+      6.3,
+      2.2,
+      0.8
+     ],
+     "lens": 30
+    },
+    {
+     "pos": [
+      6.9,
+      3.3,
+      0.86
+     ],
+     "look": [
+      6.3,
+      2.3,
+      0.78
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "MEETING_TABLE": {
+   "kind": "surface",
+   "pos": [
+    6.3,
+    2.3,
+    0.74
+   ],
+   "desc": "Round table top, 1.3 m across",
+   "size": [
+    1.3,
+    1.3
+   ],
+   "surface_z": 0.74
+  },
+  "WINDOW_DESK": {
+   "kind": "zone",
+   "pos": [
+    2.3,
+    1.3,
+    0
+   ],
+   "desc": "Single desk under the windows in the south-west corner, two silver displays",
+   "cams": [
+    {
+     "pos": [
+      3.6,
+      2.9,
+      1.2
+     ],
+     "look": [
+      2.2,
+      1.0,
+      0.85
+     ],
+     "lens": 35
+    }
+   ]
+  },
+  "DESK_WINDOW": {
+   "kind": "desk",
+   "pos": [
+    2.3,
+    1.1,
+    0.74
+   ],
+   "desc": "Desk top 1.5 x 0.75 m, user sits on the north side facing the window",
+   "size": [
+    1.5,
+    0.75
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      2.9,
+      1.7,
+      0.8
+     ],
+     "look": [
+      2.3,
+      1.1,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "ARMCHAIRS": {
+   "kind": "zone",
+   "pos": [
+    0.9,
+    3.0,
+    0
+   ],
+   "desc": "Two tufted leather armchairs (black, navy) under the pair of frames, mic stand in front",
+   "cams": [
+    {
+     "pos": [
+      3.4,
+      3.0,
+      1.2
+     ],
+     "look": [
+      0.3,
+      3.0,
+      1.0
+     ],
+     "lens": 35
+    },
+    {
+     "pos": [
+      2.2,
+      2.2,
+      0.7
+     ],
+     "look": [
+      0.6,
+      3.4,
+      0.6
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "GALLERY_WALL": {
+   "kind": "zone",
+   "pos": [
+    0.6,
+    6.6,
+    0
+   ],
+   "desc": "Open stretch of white brick: pier, single frame, glass whiteboard",
+   "cams": [
+    {
+     "pos": [
+      3.8,
+      6.4,
+      1.5
+     ],
+     "look": [
+      0.0,
+      6.6,
+      1.4
+     ],
+     "lens": 30
+    }
+   ]
+  },
+  "GLASSBOARD": {
+   "kind": "wall",
+   "pos": [
+    0.0,
+    7.4,
+    1.45
+   ],
+   "desc": "Frameless glass whiteboard on the brick wall",
+   "size": [
+    1.9,
+    0.95
+   ],
+   "facing": "E"
+  },
+  "DESK_A1": {
+   "kind": "desk",
+   "pos": [
+    1.6,
+    9.0,
+    0.74
+   ],
+   "desc": "Team desk A1, 1.5 x 0.75 m, user faces N",
+   "size": [
+    1.5,
+    0.75
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      2.1,
+      8.15,
+      0.8
+     ],
+     "look": [
+      1.6,
+      9.0,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "DESK_A2": {
+   "kind": "desk",
+   "pos": [
+    3.1,
+    9.0,
+    0.74
+   ],
+   "desc": "Team desk A2, 1.5 x 0.75 m, user faces N",
+   "size": [
+    1.5,
+    0.75
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      3.6,
+      8.15,
+      0.8
+     ],
+     "look": [
+      3.1,
+      9.0,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "DESK_A3": {
+   "kind": "desk",
+   "pos": [
+    1.6,
+    9.78,
+    0.74
+   ],
+   "desc": "Team desk A3, 1.5 x 0.75 m, user faces S",
+   "size": [
+    1.5,
+    0.75
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      2.1,
+      10.629999999999999,
+      0.8
+     ],
+     "look": [
+      1.6,
+      9.78,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "DESK_A4": {
+   "kind": "desk",
+   "pos": [
+    3.1,
+    9.78,
+    0.74
+   ],
+   "desc": "Team desk A4, 1.5 x 0.75 m, user faces S",
+   "size": [
+    1.5,
+    0.75
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      3.6,
+      10.629999999999999,
+      0.8
+     ],
+     "look": [
+      3.1,
+      9.78,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "DESKS_A": {
+   "kind": "zone",
+   "pos": [
+    2.35,
+    9.4,
+    0
+   ],
+   "desc": "Team cluster of four sit-stand desks with monitors in the north-west corner, TV on the brick wall behind",
+   "cams": [
+    {
+     "pos": [
+      4.6,
+      7.2,
+      1.5
+     ],
+     "look": [
+      2.2,
+      9.5,
+      0.9
+     ],
+     "lens": 28
+    },
+    {
+     "pos": [
+      4.3,
+      10.9,
+      1.3
+     ],
+     "look": [
+      2.2,
+      9.2,
+      0.9
+     ],
+     "lens": 30
+    }
+   ]
+  },
+  "KITCHEN": {
+   "kind": "zone",
+   "pos": [
+    3.1,
+    11.2,
+    0
+   ],
+   "desc": "Opening in the north wall to the kitchenette, fridge visible inside",
+   "cams": [
+    {
+     "pos": [
+      3.3,
+      9.0,
+      1.4
+     ],
+     "look": [
+      3.0,
+      12.2,
+      1.1
+     ],
+     "lens": 35
+    }
+   ]
+  },
+  "WHITEBOARD_MAIN": {
+   "kind": "wall",
+   "pos": [
+    5.4,
+    11.5,
+    1.5
+   ],
+   "desc": "Large whiteboard on the north wall",
+   "size": [
+    2.8,
+    1.25
+   ],
+   "facing": "S"
+  },
+  "GLASS_DOOR": {
+   "kind": "wall",
+   "pos": [
+    7.75,
+    11.5,
+    1.05
+   ],
+   "desc": "White door with a full glass lite in the north wall",
+   "size": [
+    0.92,
+    2.1
+   ],
+   "facing": "S"
+  },
+  "MIRROR_CORNER": {
+   "kind": "zone",
+   "pos": [
+    8.7,
+    10.8,
+    0
+   ],
+   "desc": "Leaning mirror, wooden blanket ladder and tan leather pouf beside the glass door",
+   "cams": [
+    {
+     "pos": [
+      7.2,
+      9.0,
+      1.3
+     ],
+     "look": [
+      8.7,
+      11.2,
+      0.8
+     ],
+     "lens": 35
+    }
+   ]
+  },
+  "DESK_D1": {
+   "kind": "desk",
+   "pos": [
+    6.0,
+    9.7,
+    0.74
+   ],
+   "desc": "Empty desk D1 in front of the main whiteboard",
+   "size": [
+    1.5,
+    0.75
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      6.55,
+      8.95,
+      0.8
+     ],
+     "look": [
+      6.0,
+      9.7,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "DESK_D2": {
+   "kind": "desk",
+   "pos": [
+    6.0,
+    10.45,
+    0.74
+   ],
+   "desc": "Empty desk D2 in front of the main whiteboard",
+   "size": [
+    1.5,
+    0.75
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      6.55,
+      9.7,
+      0.8
+     ],
+     "look": [
+      6.0,
+      10.45,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "DESKS_D": {
+   "kind": "zone",
+   "pos": [
+    6.0,
+    10.1,
+    0
+   ],
+   "desc": "Two empty desks pushed together under the main whiteboard",
+   "cams": [
+    {
+     "pos": [
+      7.6,
+      8.2,
+      1.4
+     ],
+     "look": [
+      5.8,
+      10.6,
+      1.0
+     ],
+     "lens": 30
+    }
+   ]
+  },
+  "DESK_C1": {
+   "kind": "desk",
+   "pos": [
+    7.2,
+    6.4,
+    0.74
+   ],
+   "desc": "Empty desk C1 in the middle of the room, long side runs north-south",
+   "size": [
+    0.75,
+    1.5
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      7.0,
+      5.3500000000000005,
+      0.8
+     ],
+     "look": [
+      7.2,
+      6.4,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "DESK_C2": {
+   "kind": "desk",
+   "pos": [
+    7.96,
+    6.4,
+    0.74
+   ],
+   "desc": "Empty desk C2 in the middle of the room, long side runs north-south",
+   "size": [
+    0.75,
+    1.5
+   ],
+   "surface_z": 0.74,
+   "cams": [
+    {
+     "pos": [
+      7.76,
+      5.3500000000000005,
+      0.8
+     ],
+     "look": [
+      7.96,
+      6.4,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "DESKS_C": {
+   "kind": "zone",
+   "pos": [
+    7.58,
+    6.4,
+    0
+   ],
+   "desc": "Two clear white desks side by side, best empty hero surface: brick wall or TV wall as background",
+   "cams": [
+    {
+     "pos": [
+      6.3,
+      4.9,
+      1.3
+     ],
+     "look": [
+      7.7,
+      6.5,
+      0.8
+     ],
+     "lens": 30
+    },
+    {
+     "pos": [
+      7.58,
+      5.2,
+      0.8
+     ],
+     "look": [
+      7.58,
+      6.4,
+      0.8
+     ],
+     "lens": 50
+    }
+   ]
+  },
+  "TV_LOUNGE": {
+   "kind": "zone",
+   "pos": [
+    8.2,
+    7.4,
+    0
+   ],
+   "desc": "Grey sofa facing the sage wall: large TV, white sideboard, floor lamp, snack shelf",
+   "cams": [
+    {
+     "pos": [
+      6.2,
+      5.2,
+      1.4
+     ],
+     "look": [
+      9.6,
+      6.8,
+      1.2
+     ],
+     "lens": 28
+    }
+   ]
+  },
+  "SIDEBOARD": {
+   "kind": "surface",
+   "pos": [
+    9.76,
+    6.3,
+    0.75
+   ],
+   "desc": "White sideboard top under the TV, 1.6 x 0.42 m",
+   "size": [
+    0.42,
+    1.6
+   ],
+   "surface_z": 0.75
+  },
+  "PODS": {
+   "kind": "zone",
+   "pos": [
+    9.35,
+    9.6,
+    0
+   ],
+   "desc": "Two dark charcoal phone pods with glass doors against the east wall",
+   "cams": [
+    {
+     "pos": [
+      6.9,
+      8.6,
+      1.5
+     ],
+     "look": [
+      9.3,
+      9.6,
+      1.2
+     ],
+     "lens": 30
+    }
+   ]
+  },
+  "COLUMN_1": {
+   "kind": "prop",
+   "pos": [
+    5.2,
+    3.9,
+    0
+   ],
+   "desc": "White column with fire extinguisher, between meeting table and desks",
+   "size": [
+    0.4,
+    0.4,
+    3.5
+   ]
+  },
+  "COLUMN_2": {
+   "kind": "prop",
+   "pos": [
+    5.2,
+    8.2,
+    0
+   ],
+   "desc": "White column beside the sofa",
+   "size": [
+    0.4,
+    0.4,
+    3.5
+   ]
+  },
+  "OVERVIEW": {
+   "kind": "zone",
+   "pos": [
+    5.0,
+    5.75,
+    0
+   ],
+   "desc": "Whole room",
+   "cams": [
+    {
+     "pos": [
+      13.2,
+      3.6,
+      1.6
+     ],
+     "look": [
+      4.0,
+      5.0,
+      1.2
+     ],
+     "lens": 22
+    },
+    {
+     "pos": [
+      9.4,
+      0.9,
+      1.6
+     ],
+     "look": [
+      2.0,
+      8.5,
+      1.1
+     ],
+     "lens": 22
+    },
+    {
+     "pos": [
+      0.9,
+      10.9,
+      1.6
+     ],
+     "look": [
+      9.0,
+      2.5,
+      1.0
+     ],
+     "lens": 22
+    }
+   ]
+  }
+ }
+}
