@@ -56,7 +56,7 @@ def _img(path, colorspace):
 
 
 def pbr_texture(name, asset_id, size_m=1.0, res="2k", rotation_z=0.0, tint=None, rough_mul=1.0, coat=0.0,
-                normal_strength=1.0, value=1.0, saturation=1.0):
+                normal_strength=1.0, value=1.0, saturation=1.0, wash=0.0, wash_color="#FFFFFF"):
     """PBR from a cached Poly Haven texture set, box-projected so it needs no UVs. size_m = real size of one tile."""
     d = os.path.join(ROOT, "assets_cache", "texture", asset_id)
     for f in (f"diff_{res}.jpg", f"rough_{res}.jpg", f"nor_gl_{res}.jpg"):
@@ -88,6 +88,13 @@ def pbr_texture(name, asset_id, size_m=1.0, res="2k", rotation_z=0.0, tint=None,
     hsv.inputs["Saturation"].default_value = saturation
     nt.links.new(diff.outputs["Color"], hsv.inputs["Color"])
     out = hsv.outputs["Color"]
+    if wash > 0:   # lift dark detail toward a paint colour: painted brick, whitewashed wood
+        wm = nt.nodes.new("ShaderNodeMix")
+        wm.data_type = "RGBA"
+        wm.inputs["Factor"].default_value = wash
+        wm.inputs["B"].default_value = hex_lin(wash_color)
+        nt.links.new(out, wm.inputs["A"])
+        out = wm.outputs["Result"]
     if tint is not None:
         mix = nt.nodes.new("ShaderNodeMix")
         mix.data_type = "RGBA"

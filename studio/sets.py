@@ -43,8 +43,8 @@ def valid_office(art=(), wall_y=0.42, win_x=-2.4, ceiling=3.4, desk_z=0.74):
     """Corner of the Valid office: white painted brick, pale plank floor, tall sash windows on the left wall,
     white column, white desk against the back wall, black-framed art above it. Desk top centre is at the origin XY."""
     root = core.empty("ENV_office")
-    brick = pbr_texture("MAT_brick_white", "painted_brick", size_m=1.8, saturation=0.0, value=2.6, tint="#FFF8EE",
-                        normal_strength=1.6, rough_mul=1.1)
+    brick = pbr_texture("MAT_brick_white", "painted_brick", size_m=1.8, saturation=0.0, value=2.2, tint="#FFF8EE",
+                        normal_strength=1.1, rough_mul=1.1, wash=0.55, wash_color="#F4EFE6")
     floor = pbr_texture("MAT_floor_planks", "laminate_floor_02", size_m=1.7, value=1.9, saturation=0.8, rough_mul=0.75, coat=0.15)
     white = principled("MAT_trim_white", "#F2EFE8", 0.5, rough_var=0.1, var_scale=30)
     x1 = 4.2
