@@ -82,4 +82,5 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
 
 ## Arda — liked / rejected
+- 2026-12-02 REJECTED: first talking clip (`previews/talk_v01_jessica.mp4`): "quality is very low, looks very bad, background has distortions and shifting." Cause confirmed by comparing consecutive frames: tiny preset (480x270, 24 spp, upscaled 2x) and per-frame denoiser blotches in the defocused brick wall. Same frame at 1080p / 160 spp is clean (`previews/talk_frame45_1080.png`) but takes 482 s on this CPU, so a clean moving clip needs the GPU box.
 - 2026-12-01 (standing rule): "Videos must always be very dynamic and impressive: static scenes in the same place must not run long; there should always be movement and continuity." Now in CLAUDE.md as the Motion rule. My interpretation of the numbers (1.5–2.5 s shots, 3 s hold limit) is mine, not his: confirm on the first preview cut.
