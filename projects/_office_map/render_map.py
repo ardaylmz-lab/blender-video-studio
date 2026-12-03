@@ -51,7 +51,8 @@ if a.what in ("plan", "all"):
 
 if a.what in ("views", "all"):
     tags = scene_for(True)
-    lights.area("LGT_fill_room", (6.0, 6.0, 3.2), (6.0, 6.0, 0), energy=260, size=5.0, color=(1.0, 0.96, 0.9))
+    office_map.export(os.path.join(ROOT, "studio", "data", "valid_office_map.json"))
+    lights.area("LGT_fill_room", (6.0, 6.0, 3.2), (6.0, 6.0, 0), energy=420, size=6.5, color=(1.0, 0.96, 0.9))
     s = render.setup(a.preset, exposure=0.5, look="AgX - Punchy", device=a.device)
     only = a.only.split(",") if a.only else None
     for name, tg in tags.items():

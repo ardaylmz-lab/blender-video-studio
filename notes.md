@@ -106,6 +106,14 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Box: 3x L40S (213 credits/h), one Blender per GPU (`--mod k n`). With 85 character rigs in the scene frames take 11–15 s, not the 7 s measured on the single-character shot: per-frame scene sync and denoise matter. Switched denoising to GPU mid-run (15 s -> 11 s). First job timeout (45 min) would have cut the render; restarted with 90 min, existing frames kept.
 - Gotcha: `pkill -f run.sh` in gpu_rental_exec kills the exec shell itself (its command line contains the pattern). Use `pkill -x blender` / `pkill -x timeout`.
 
+## Valid office map (2026-12-03)
+- Arda sent a 23.6 s daylight walkthrough and asked for the whole room mapped "without changing anything", no people, as one map with tagged zones and desks for reuse in videos.
+- Read all 708 frames at 3 fps (`references/frames/office_walk/`). Built `studio/furniture.py` (24 props) and `studio/office_map.py` (`build()` returns 37 tags: 14 zones, 9 desks, 4 other surfaces, walls/boards, landmarks; each zone has tested cameras). Plan: `docs/valid_office_plan.png`; views: `docs/office_views/`; doc: `docs/valid-office-map.md`; data: `studio/data/valid_office_map.json`.
+- Layout is L-shaped: main room 10 x 11.5 m plus a 4 x 4.2 m entry lounge; windows on the south wall, long white brick wall on the west, plaster north wall (kitchen opening, whiteboard, glass door), sage TV wall and two charcoal pods on the east.
+- Honest limits: no measurements, all sizes by eye (about ±0.5 m); furniture is simple volumes in the right colours and places, not exact models; frames hold Valid posters as placeholders instead of the real third-party ads; desk clutter, whiteboard writing and the two people are left out; the kitchen interior and the area behind the pods are guesses; nothing outside the windows.
+- Zone cameras needed three rounds: several first guesses sat inside furniture. A camera clearance check belongs in `studio/checks.py`.
+- The Iterations film still uses the older small `sets.valid_office()` corner; next film should build on `office_map`.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.

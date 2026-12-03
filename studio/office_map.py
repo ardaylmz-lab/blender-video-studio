@@ -154,7 +154,7 @@ def build(art=None, ceiling=True, lights_on=True):
     F.wire_chair("wire_chair", (10.15, 1.0, 0), FACE["N"] - 0.3)
     F.bicycle("bicycle", (8.05, 0.42, 0), 0.0)
     tag("ENTRY", "zone", (12.8, 3.4, 0), "Entry door (room 510), opens onto the Valid booth and the lounge windows",
-        cams=[((12.8, 3.9, 1.5), (12.9, 1.0, 1.2), 28)])
+        cams=[((12.75, 3.95, 1.55), (12.9, 1.0, 1.3), 20)])
     tag("BOOTH_VALID", "prop", (12.9, 1.15, 0), "White phone booth with the 'Valid.' header band", size=(1.0, 1.0, 2.2), facing="N")
     tag("LOUNGE", "zone", (10.9, 1.7, 0), "Sling chair, marble coffee table, white spindle chair, bicycle, by the windows",
         cams=[((9.6, 3.6, 1.3), (11.2, 1.2, 0.7), 28), ((12.2, 2.9, 0.6), (10.9, 1.9, 0.45), 40)])
@@ -207,14 +207,14 @@ def build(art=None, ceiling=True, lights_on=True):
     # ---- north wall: kitchen opening, big whiteboard, glass door, mirror corner
     F.whiteboard("whiteboard_main", (5.4, y1, 1.5), FACE["S"], size=(2.8, 1.25))
     tag("KITCHEN", "zone", (3.1, 11.2, 0), "Opening in the north wall to the kitchenette, fridge visible inside",
-        cams=[((3.3, 9.0, 1.4), (3.0, 12.2, 1.1), 35)])
+        cams=[((3.25, 11.05, 1.5), (3.0, 13.2, 1.15), 18)])
     tag("WHITEBOARD_MAIN", "wall", (5.4, y1, 1.5), "Large whiteboard on the north wall", size=(2.8, 1.25), facing="S")
     tag("GLASS_DOOR", "wall", (DX, y1, 1.05), "White door with a full glass lite in the north wall", size=(0.92, 2.1), facing="S")
     F.ladder("ladder", (8.3, y1 - 0.45, 0), 0.0)
     F.leaning_mirror("mirror", (8.95, y1 - 0.14, 0), 0.0)
     F.pouf("pouf", (8.65, 10.55, 0))
     tag("MIRROR_CORNER", "zone", (8.7, 10.8, 0), "Leaning mirror, wooden blanket ladder and tan leather pouf beside the glass door",
-        cams=[((7.2, 9.0, 1.3), (8.7, 11.2, 0.8), 35)])
+        cams=[((7.0, 8.0, 1.4), (8.7, 11.0, 0.9), 28)])
 
     # ---- DESKS_D (pair in front of the whiteboard) and DESKS_C (pair in the middle, facing the TV wall)
     for name, (dx, dy) in (("D1", (6.0, 9.7)), ("D2", (6.0, 10.45))):
@@ -243,11 +243,11 @@ def build(art=None, ceiling=True, lights_on=True):
     F.phone_pod("pod_1", (9.35, 10.15, 0), FACE["W"])
     F.phone_pod("pod_2", (9.35, 9.0, 0), FACE["W"])
     tag("PODS", "zone", (9.35, 9.6, 0), "Two dark charcoal phone pods with glass doors against the east wall",
-        cams=[((6.9, 8.6, 1.5), (9.3, 9.6, 1.2), 30)])
+        cams=[((8.1, 6.6, 1.5), (9.2, 9.7, 1.2), 24)])
     tag("COLUMN_1", "prop", (5.2, 3.9, 0), "White column with fire extinguisher, between meeting table and desks", size=(0.4, 0.4, CEIL))
     tag("COLUMN_2", "prop", (5.2, 8.2, 0), "White column beside the sofa", size=(0.4, 0.4, CEIL))
     tag("OVERVIEW", "zone", (5.0, 5.75, 0), "Whole room",
-        cams=[((13.2, 3.6, 1.6), (4.0, 5.0, 1.2), 22), ((9.4, 0.9, 1.6), (2.0, 8.5, 1.1), 22), ((0.9, 10.9, 1.6), (9.0, 2.5, 1.0), 22)])
+        cams=[((13.5, 2.7, 1.6), (3.0, 3.4, 1.2), 22), ((9.4, 0.9, 1.6), (2.0, 8.5, 1.1), 22), ((0.9, 10.9, 1.6), (9.0, 2.5, 1.0), 22)])
     return TAGS
 
 
