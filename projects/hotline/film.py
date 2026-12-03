@@ -14,13 +14,14 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--preset", default="tiny"); ap.add_argument("--device", default="CPU"); ap.add_argument("--out", required=True)
 ap.add_argument("--probe", type=int, default=0); ap.add_argument("--shots", default=None); ap.add_argument("--mod", nargs=2, type=int, default=None)
 ap.add_argument("--keep-seq", action="store_true"); ap.add_argument("--dump", default=None)
+ap.add_argument("--force", action="store_true", help="re-render the selected frames even if they exist")
 a = ap.parse_args(argv)
 t0 = time.time()
 FPS, rad = 24, math.radians
 # (shot, frames, line, local frame where the line (or its continuation) is at `line_t`, line_t seconds)
 SH = [("INTRO", 44, None, 0, 0), ("X1", 96, "L1", 6, 0), ("C1", 78, "L2", 6, 0), ("C2", 36, "L2", 0, 3.0), ("C3", 73, "L2", 0, 4.5),
       ("X2a", 28, "L3", 6, 0), ("X2b", 88, "L3", 0, 22 / 24), ("C4", 40, "L4", 8, 0), ("X3", 48, "L5", 4, 0), ("C5", 56, "L6", 8, 0),
-      ("X4", 96, "L7", 5, 0), ("C6", 38, "L8", 10, 0), ("X5a", 35, "L9", 6, 0), ("X5b", 95, "L9", 0, 29 / 24)]
+      ("X4", 96, "L7", 5, 0), ("C6", 38, "L8", 10, 0), ("X5a", 35, "L9", 6, 0), ("X5b", 91, "L9", 0, 29 / 24)]
 TL = Timeline([(s[0], s[1]) for s in SH], FPS)
 SCRIPT = json.load(open(os.path.join(HERE, "script.json")))
 WHO = {l["id"]: l["who"] for l in SCRIPT["lines"]}
@@ -136,7 +137,7 @@ TO_SCREEN = face(EP, SC)
 def expert(sh, lf, n, film):
     """-> rot_z, lean_x, extra squash"""
     t = lf / max(1, n - 1)
-    look = {"X1": 0.10, "X2a": 0.0, "X2b": E.smooth((t - 0.55) / 0.2), "X3": 0.9, "X4": 0.8 * (1 - E.smooth((t - 0.45) / 0.2)),
+    look = {"X1": 0.10, "X2a": 0.0, "X2b": 0.45 * E.smooth((t - 0.55) / 0.2), "X3": 0.9, "X4": 0.8 * (1 - E.smooth((t - 0.45) / 0.2)),
             "X5a": 0.5, "X5b": 0.5 * (1 - E.smooth(t / 0.25))}.get(sh, 0.3)
     rz = BASE + (TO_SCREEN - BASE) * look
     return rz
@@ -155,7 +156,7 @@ def cam_state(sh, lf, n):
     if sh == "X1":
         return orbit(-30, 8, 0.56, 0.44, 0.04, 0.066), EC + Vector((0.03, 0, 0)), 50, 2.2, EC + Vector((0, -0.012, 0)), 0
     if sh == "C1":      # screen over the expert's shoulder
-        return L((7.38, 5.55, DZ + 0.12), (7.50, 5.80, DZ + 0.125)), L(SC + Vector((-0.03, 0, 0)), SC), 40, 2.8, SC, 2
+        return L((7.02, 5.70, DZ + 0.115), (7.10, 5.86, DZ + 0.12)), L(SC + Vector((-0.06, 0, -0.01)), SC + Vector((-0.03, 0, -0.01))), 35, 2.8, SC, 2
     if sh == "C2":      # insert: the deck on the caller's wall
         tgt = S(0.80, 0.78)
         return L(tgt + NRM * 0.22 + side * 0.05, tgt + NRM * 0.17 + side * 0.01) + Vector((0, 0, 0.0)), tgt, 60, 2.8, tgt, -3
@@ -173,7 +174,7 @@ def cam_state(sh, lf, n):
     if sh == "C5":      # tight, bin fire growing beside the face
         return L(S(0.6, 0.45) + NRM * 0.25 - side * 0.02, S(0.62, 0.45) + NRM * 0.20), S(0.61, 0.45), 60, 2.8, SC, 2
     if sh == "X4":      # the office behind the expert
-        return L((7.78, 5.62, DZ + 0.09), (7.48, 5.60, DZ + 0.07)), L(EC + Vector((0, 0, 0.03)), EC + Vector((0, 0, 0.014))), 35, 2.8, EC, 0
+        return L((7.66, 5.74, DZ + 0.085), (7.44, 5.76, DZ + 0.07)), L(EC + Vector((0, 0, 0.02)), EC + Vector((0, 0, 0.01))), 35, 2.8, EC, 0
     if sh == "C6":      # camera backs away as the caller deflates
         return L(SC + NRM * 0.26, SC + NRM * 0.36 + Vector((0, 0, 0.01))), S(0.5, 0.45), 50, 2.8, SC, 0
     if sh == "X5a":
@@ -199,7 +200,7 @@ for s in TL.shots:
         sway = rad(1.5) * math.sin(film * 0.11)
         v = 1.0 + 0.035 * talk + 0.008 * math.sin(film * 0.2)
         k = 1 / v ** 0.5
-        nod = rad(-9) * math.sin(E.clamp01((cl - 70) / 12) * math.pi) if s.name == "X5b" else 0.0
+        nod = rad(-9) * math.sin(E.clamp01((cl - 60) / 12) * math.pi) if s.name == "X5b" else 0.0
         anim.key(hero, sf, loc=EP, rot=(rad(-3) * talk + nod, sway, rz), scale=(k, k, v))
         mz = 1.0 + 2.2 * talk
         anim.key(mouth, sf, loc=(m0.x, m0.y, m0.z - 0.0035 * (mz - 1) / 2), scale=(1.0 + 0.25 * shp * (talk > 0.05) - 0.18 * talk, 1.0, mz))
@@ -229,10 +230,14 @@ elif keep:
 if a.mod:
     todo = [x for i, x in enumerate(todo) if i % a.mod[1] == a.mod[0]]
 os.makedirs(a.out, exist_ok=True)
+if not a.keep_seq and not a.probe:      # drop frames left over from a longer earlier cut
+    for f in os.listdir(a.out):
+        if f.endswith(".png") and f[:4].isdigit() and int(f[:4]) >= TL.film_frames:
+            os.remove(os.path.join(a.out, f))
 print(f"## RENDER {len(todo)} frames preset={a.preset} device={a.device}", flush=True)
 for ff, sf in todo:
     out = os.path.join(a.out, f"{ff:04d}.png")
-    if os.path.exists(out) and os.path.getsize(out) > 1000:
+    if os.path.exists(out) and os.path.getsize(out) > 1000 and not a.force:
         continue
     tf = time.time()
     scene.frame_set(sf)

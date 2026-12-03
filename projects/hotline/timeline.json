@@ -1,6 +1,6 @@
 {
  "fps": 24,
- "film_frames": 851,
+ "film_frames": 847,
  "shots": [
   {
    "name": "INTRO",
@@ -69,7 +69,7 @@
   },
   {
    "name": "X5b",
-   "n": 95,
+   "n": 91,
    "film_start": 756
   }
  ],
