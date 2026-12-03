@@ -126,6 +126,7 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
 
 ## Arda — liked / rejected
+- 2026-12-03: the Hotline file is context, not a template: "understand the logic, that is enough; we do not have to make an Emergency Hotline; continue the current video, do not cancel it." Distilled into `docs/valid-video-logic.md`.
 - 2026-12-03 REJECTED in the office map: (1) meeting chairs faced away from the table (rotation sign error, fixed); (2) frames held the Iterations posters: "those must not be there, everything must be the same as the real office." Now the default artwork is the real prints cropped from his own videos (`studio/data/office_art/`: Lucky Strike, TWA, Rolls-Royce, Red Bull). His decision, made after I flagged the third-party-ad risk on 2026-12-01. Rule: the office map shows the office as it is; never substitute project artwork into it.
 - 2026-12-02 REJECTED: end card logo in film v1/v2: "very low resolution, looks like a photo separate from the text, a logo must never be like this." It was cut from a 364 px raster. Fixed in v3 with the official 1180 px cream logo from valid.co. Rule added to CLAUDE.md.
 - 2026-12-02 (standing): "Don't ask me for approval for anything, I approve everything, continue." Also: "credits don't matter." No more approval stops; report spend after the fact.
