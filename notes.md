@@ -121,6 +121,14 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Voices (ElevenLabs v4, my picks, unheard): expert Sarah, caller Chris. 9 lines, 28.8 s of speech; film 851 frames (35.5 s) + 2.5 s logo = 38 s, longer than the series' ~30 s.
 - Not asked, decided by me under the standing "don't ask" instruction: the angle, the lines, the voices, the staging. All cheap to change except the render.
 
+## Hotline v1 delivered (2026-12-03)
+- `projects/hotline/out/hotline_the_deck_v1.mp4` (not in git): 1920x1080, 24 fps, 37.96 s. Contact sheet `projects/hotline/sheet_v1.png`.
+- Render: 851 frames, median 6.2 s/frame, 22 min on 4x RTX PRO 6000 = **151.29 credits**; stopped the box myself as soon as the upload appeared. Balance about 3970.
+- Seen on the sheet: all 14 shots present; caller screen states, fire stages, deflated mood and the hard cut to the logo work.
+  Weak: at the end of X2b the expert turns so far toward the laptop that we see its back; in X4 the expert is small in frame; in C1 the expert is not in the foreground as planned.
+- Off-brand, known before delivery: sign and caller UI use Archivo + lime (Iterations system) and the light is warm; Valid's general identity is petrol/cream, Source Serif/Sans, cool light.
+- Not verified: voices, lip sync, music level, ringtone (cannot listen).
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
