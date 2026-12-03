@@ -31,7 +31,8 @@ body{width:1600px;height:1000px;overflow:hidden;font-family:Archivo,sans-serif;p
 </style></head><body><div id="r"></div><script>
 // s = ring<k> | c_<stage>_<mouth>_<blink>_<mood>   stage 1..3 (fire), mouth 0..3, blink 0/1, mood p(anic)/d(eflated)
 const s=new URLSearchParams(location.search).get('s')||'c_1_0_0_p',R=document.getElementById('r');
-if(s.startsWith('ring')){const k=+s.slice(4);R.innerHTML=`<div class="ring"><div class="dot" style="transform:scale(${1+0.12*k});opacity:${1-0.15*k}"></div><h1>Incoming<br>emergency</h1><p>A brand in distress</p></div>`;}
+if(s=='idle'){R.innerHTML=`<div class="ring" style="gap:18px"><div class="dot" style="width:26px;height:26px;opacity:.5"></div><p style="color:#FAF7EE;opacity:.55">No emergencies. Yet.</p></div>`;}
+else if(s.startsWith('ring')){const k=+s.slice(4);R.innerHTML=`<div class="ring"><div class="dot" style="transform:scale(${1+0.12*k});opacity:${1-0.15*k}"></div><h1>Incoming<br>emergency</h1><p>A brand in distress</p></div>`;}
 else{const [_,st,mo,bl,md]=s.split('_');const stage=+st,m=+mo,blink=+bl,defl=md=='d';
  const fh=[0,90,170,270][stage],fw=[0,80,120,170][stage];
  const eh=blink?10:(defl?44:70),et=blink?178:(defl?166:150);

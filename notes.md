@@ -134,6 +134,8 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
 
 ## Arda — liked / rejected
+- 2026-12-03: closing line chosen by Arda: "Oh, honey. That's not a report. That's a bedtime story." He rejected "You're buying slides" (had to ask what the slide was) and called "They're managing you" nonsense. Lesson: do not hang a punchline on jargon the picture never showed.
+- 2026-12-03 (standing): openings must not always be a wide push-in toward the desk; make them more striking. Rule in CLAUDE.md. Hotline intro replaced by a cold open inside the ringing screen.
 - 2026-12-03: the Hotline file is context, not a template: "understand the logic, that is enough; we do not have to make an Emergency Hotline; continue the current video, do not cancel it." Distilled into `docs/valid-video-logic.md`.
 - 2026-12-03 REJECTED in the office map: (1) meeting chairs faced away from the table (rotation sign error, fixed); (2) frames held the Iterations posters: "those must not be there, everything must be the same as the real office." Now the default artwork is the real prints cropped from his own videos (`studio/data/office_art/`: Lucky Strike, TWA, Rolls-Royce, Red Bull). His decision, made after I flagged the third-party-ad risk on 2026-12-01. Rule: the office map shows the office as it is; never substitute project artwork into it.
 - 2026-12-02 REJECTED: end card logo in film v1/v2: "very low resolution, looks like a photo separate from the text, a logo must never be like this." It was cut from a 364 px raster. Fixed in v3 with the official 1180 px cream logo from valid.co. Rule added to CLAUDE.md.

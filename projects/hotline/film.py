@@ -19,7 +19,7 @@ a = ap.parse_args(argv)
 t0 = time.time()
 FPS, rad = 24, math.radians
 # (shot, frames, line, local frame where the line (or its continuation) is at `line_t`, line_t seconds)
-SH = [("INTRO", 44, None, 0, 0), ("X1", 96, "L1", 6, 0), ("C1", 78, "L2", 6, 0), ("C2", 36, "L2", 0, 3.0), ("C3", 73, "L2", 0, 4.5),
+SH = [("I1", 58, None, 0, 0), ("I2", 20, None, 0, 0), ("I3", 46, None, 0, 0), ("X1", 102, "L1", 12, 0), ("C1", 78, "L2", 6, 0), ("C2", 36, "L2", 0, 3.0), ("C3", 73, "L2", 0, 4.5),
       ("X2a", 28, "L3", 6, 0), ("X2b", 88, "L3", 0, 22 / 24), ("C4", 40, "L4", 8, 0), ("X3", 48, "L5", 4, 0), ("C5", 56, "L6", 8, 0),
       ("X4", 96, "L7", 5, 0), ("C6", 38, "L8", 10, 0), ("X5a", 35, "L9", 6, 0), ("X5b", 91, "L9", 0, 29 / 24)]
 TL = Timeline([(s[0], s[1]) for s in SH], FPS)
@@ -42,7 +42,9 @@ def speaking(film):
     return None, 0.0, 0.0
 
 
-SFX = [("INTRO", 2, "ring", 0.55), ("X1", 3, "click", 0.6), ("C2", 0, "whoosh", 0.18), ("C6", 12, "thud", 0.3)]
+RING_AT, ANSWER_AT = ("I1", 34), ("I3", 36)
+SFX = [("I1", 1, "slurp", 0.5), ("I1", 34, "ring_long", 0.55), ("I1", 47, "swish", 0.3), ("I3", 5, "hop", 0.4), ("I3", 19, "thud", 0.16), ("I3", 23, "hop", 0.4),
+       ("I3", 36, "click", 0.7), ("I3", 41, "hop", 0.35), ("X1", 10, "thud", 0.14), ("C2", 0, "whoosh", 0.18), ("C6", 12, "thud", 0.3)]
 if a.dump:
     json.dump({"fps": FPS, "film_frames": TL.film_frames,
                "shots": [{"name": s.name, "n": s.n, "film_start": s.film_start} for s in TL.shots],
@@ -60,7 +62,7 @@ lights.area("LGT_fill_room", (6.0, 6.0, 3.2), (6.0, 6.0, 0), energy=420, size=6.
 DZ = OFFICE["DESK_C1"]["surface_z"]
 EP = Vector((7.30, 6.25, DZ))                      # expert mark
 LP = Vector((7.86, 6.50, DZ))                      # laptop
-lap = props.laptop(tuple(LP), os.path.join(HERE, "screens", "states", "ring0.png"), open_deg=104, rot_z=rad(-20), screen_strength=1.1)
+lap = props.laptop(tuple(LP), os.path.join(HERE, "screens", "states", "idle.png"), open_deg=104, rot_z=rad(-20), screen_strength=1.1)
 props.mug((6.98, 6.62, DZ), color="#FAF7EE").rotation_euler.z = rad(140)
 # tent sign
 sign = core.empty("PRP_sign", (7.02, 6.02, DZ))
@@ -80,17 +82,40 @@ for sx in (-1, 1):
 boom = core.box("HERO_hs_boom", (0.003, 0.034, 0.003), (-0.031, -0.018, 0.058), hs, parent=hero)
 boom.rotation_euler = (rad(-28), 0, rad(-18))
 core.cylinder("HERO_hs_mic", 0.0045, 0.008, (-0.024, -0.034, 0.049), M.principled("MAT_mic", "#C4EA36", 0.4), segments=16, bevel=0.002, parent=hero)
+# the off-duty chair: a human-size task chair pushed back from the desks, a takeaway cup and a straw on its seat
+from studio import furniture as F
+CH = Vector((7.42, 5.06, 0.0)); SEAT = 0.517; Y1 = rad(-28)
+chair = F.task_chair("chair_hotline", tuple(CH), Y1)
+CUP = Vector((0.012, 0.09, SEAT))
+core.cylinder("PRP_cup", 0.019, 0.055, tuple(CUP), M.principled("MAT_cup", "#FAF7EE", 0.5), radius_top=0.027, segments=40, parent=chair, origin_bottom=True)
+core.cylinder("PRP_cup_sleeve", 0.0226, 0.022, tuple(CUP + Vector((0, 0, 0.016))), M.principled("MAT_cup_sleeve", "#17323A", 0.7), radius_top=0.0246, segments=40, parent=chair, origin_bottom=True)
+core.cylinder("PRP_cup_lid", 0.0255, 0.005, tuple(CUP + Vector((0, 0, 0.055))), M.principled("MAT_cup_lid", "#101113", 0.35), segments=40, bevel=0.0015, parent=chair, origin_bottom=True)
+straw_m = M.principled("MAT_straw", "#C4EA36", 0.35)
+ST = CUP + Vector((0, 0, 0.088))                                  # top of the upright part of the straw
+core.cylinder("PRP_straw_up", 0.0024, 0.063, tuple(CUP + Vector((0, 0, 0.025))), straw_m, segments=12, parent=chair, origin_bottom=True)
+straw = core.empty("RIG_straw", tuple(ST), parent=chair)
+SIT, LEAN = Vector((-0.04, 0.125, SEAT + 0.011)), rad(-42)        # sprawled against the backrest
+_m = Vector((0.0, -0.0185, 0.0456)); _m.rotate(__import__("mathutils").Euler((LEAN, 0, 0)))
+_d = (SIT + _m) - ST
+_b = core.cylinder("PRP_straw_bend", 0.0024, _d.length, tuple(_d / 2), straw_m, segments=12, parent=straw)
+_b.rotation_euler = Vector((0, 0, 1)).rotation_difference(_d).to_euler()
 mouth = bpy.data.objects["HERO_winner_mouth"]
 m0 = mouth.location.copy()
 eyes = [bpy.data.objects["HERO_winner_eye_L"], bpy.data.objects["HERO_winner_eye_R"]]
 
 # ---------------------------------------------------------------- caller screen: one state per scene frame
+STAGE1, STAGE2 = ("X1", "C1", "C2"), ("C3", "X2a", "X2b", "C4", "X3")
+F_RING = TL[RING_AT[0]].film_start + RING_AT[1]
+F_ANSWER = TL[ANSWER_AT[0]].film_start + ANSWER_AT[1]
+
+
 def caller_state(sh, lf, film):
-    idx = [s[0] for s in SH].index(sh)
-    if sh == "INTRO" or (sh == "X1" and lf < 6):
-        return f"ring{(max(lf, 0) // 6) % 4}"
-    stage = 1 if idx <= 3 else 2 if idx <= 8 else 3
-    mood = "d" if idx >= 11 and not (sh == "C6" and lf < 10) else "p"
+    if film < F_RING:
+        return "idle"
+    if film < F_ANSWER:
+        return f"ring{((film - F_RING) // 6) % 4}"
+    stage = 1 if sh in STAGE1 or sh.startswith("I") else 2 if sh in STAGE2 else 3
+    mood = "d" if (sh == "C6" and lf >= 10) or sh in ("X5a", "X5b") else "p"
     if mood == "d":
         stage = 3
     who, op, _ = speaking(film)
@@ -130,6 +155,71 @@ def face(p, target):
     return math.atan2(d.x, -d.y)
 
 
+def rz3(v, ang):
+    return Vector((v.x * math.cos(ang) - v.y * math.sin(ang), v.x * math.sin(ang) + v.y * math.cos(ang), v.z))
+
+
+KEY = LP + rz3(Vector((-0.01, -0.012, 0.0125)), rad(-20))          # on the space bar
+EDGE = Vector((7.52, 5.80, DZ))                                    # first landing on the desk
+J1, J2, J3, JN = 5, 23, 41, 15                                     # I3 local frames where the three hops start; J3 lasts JN and lands in X1
+
+
+def chair_state(sh, cl):
+    """-> chair location, yaw. Sways while the expert lounges, whips round to the desk on the ring, recoils on the push-off."""
+    if sh == "I1":
+        return CH, Y1 + rad(6) * math.sin(cl * 0.10) + rad(80) * E.ease_in(E.clamp01((cl - 49) / 9), 2)
+    if sh == "I2":
+        return CH, math.pi
+    if sh == "I3":
+        k = E.ease_out(E.clamp01((cl - J1) / 16), 2)
+        return CH + Vector((0.02 * k, -0.16 * k, 0)), math.pi - rad(55) * (1 - E.ease_out(E.clamp01(cl / 7), 2)) + rad(24) * k
+    return CH + Vector((0.02, -0.16, 0)), math.pi + rad(24)
+
+
+def arc(A, B, u, h):
+    p = A.lerp(B, u); p.z += h * 4 * u * (1 - u)
+    return p
+
+
+def hero_pose(sh, cl, n, film):
+    """-> loc, lean_x, rot_z, squash v (z scale), eye z scale or None, sipping 0..1"""
+    cpos, yaw = chair_state(sh, cl)
+    if sh == "I1":
+        e = E.clamp01((cl - 46) / 8); up = E.overshoot(e) if e > 0 else 0.0
+        p = SIT.lerp(Vector((-0.02, -0.06, SEAT)), E.smooth(e))
+        p.z += 0.03 * math.sin(math.pi * E.clamp01((cl - 46) / 7))
+        sip = 1.0 if cl < 35 else 0.0
+        v = 1.0 - 0.045 * sip * math.sin(cl * 0.45) ** 2 + (0.09 * math.sin(math.pi * E.clamp01((cl - 34) / 5)) if cl >= 34 else 0)
+        eye = 0.5 if cl < 34 else 1.38 if cl < 47 else 1.12
+        return cpos + rz3(p, yaw), LEAN * (1 - up), yaw, v, eye, 1.0 if cl < 46 else 0.0
+    if sh == "I2":
+        return cpos + rz3(Vector((0, -0.15, SEAT)), yaw), 0.0, yaw, 1.0, None, 0.0
+    A0 = CH + Vector((0, 0.15, SEAT))
+    if sh == "I3":
+        if cl < J1:
+            p0, yw = chair_state("I3", cl)
+            return p0 + rz3(Vector((0, -0.15, SEAT)), yw), rad(8) * cl / J1, yw, 1.0 - 0.24 * math.sin(math.pi / 2 * cl / J1), 1.15, 0.0
+        if cl < 19:
+            u = (cl - J1) / 14
+            return arc(A0, EDGE, u, 0.16), rad(10) * (1 - 2 * u), math.pi + (face(EDGE, KEY) - math.pi) * u * 0 , 1.10, 1.15, 0.0
+        if cl < J2:
+            q = (cl - 19) / 4
+            return EDGE.copy(), 0.0, math.pi + (face(EDGE, KEY) - math.pi) * q, 1.0 - 0.26 * math.sin(math.pi * (0.5 + q / 2)) - 0.1 * q, 1.0, 0.0
+        if cl < 36:
+            u = (cl - J2) / 13
+            return arc(EDGE, KEY, u, 0.11), rad(8) * (1 - 2 * u), face(EDGE, KEY) + (math.pi - rad(20) - face(EDGE, KEY)) * E.smooth(u), 1.10, 1.1, 0.0
+        if cl < J3:
+            q = (cl - 36) / 5
+            return KEY.copy(), 0.0, math.pi - rad(20), 1.0 - 0.3 * math.sin(math.pi * (0.5 + q / 2)) - 0.12 * q, 1.0, 0.0
+        u = (cl - J3) / JN
+    elif sh == "X1" and cl < JN - (46 - J3):
+        u = (cl + 46 - J3) / JN
+    else:
+        return None
+    back = math.pi - rad(20) - 2 * math.pi                         # turn the short way round, through west
+    return arc(KEY, EP, u, 0.12), rad(6) * (1 - 2 * u), back + (expert("X1", 0, 10, film) - back) * E.smooth(u), 1.08, 1.1, 0.0
+
+
 BASE = rad(12)                               # resting heading: toward camera, a little toward the laptop
 TO_SCREEN = face(EP, SC)
 
@@ -151,8 +241,20 @@ def cam_state(sh, lf, n):
     def orbit(a0, a1, r0, r1, z0, z1):
         ang = rad(E.lerp(a0, a1, d)); r = E.lerp(r0, r1, d)
         return Vector((EP.x + r * math.sin(ang), EP.y - r * math.cos(ang), DZ + E.lerp(z0, z1, d)))
-    if sh == "INTRO":
-        return L((6.1, 3.3, 1.55), (6.95, 4.75, 1.12)), L((7.5, 6.3, 0.95), (7.55, 6.35, 0.84)), 28, 4.0, SC, 0
+    if sh == "I1":      # macro on the sip, pull back until the chair dwarfs the expert
+        e = 0.8 * E.smooth(E.clamp01(t / 0.8)) + 0.2 * t
+        hp = CH + rz3(SIT, Y1) + Vector((0, 0, 0.045))
+        f = Vector((math.sin(Y1), -math.cos(Y1), 0)); sd = Vector((f.y, -f.x, 0))
+        pos = hp + f * E.lerp(0.19, 0.60, e) + sd * E.lerp(0.12, -0.04, e) + Vector((0, 0, E.lerp(0.02, 0.10, e)))
+        return pos, hp + Vector((0, 0, E.lerp(0.0, 0.10, e))), E.lerp(42, 32, e), E.lerp(4.0, 2.8, e), hp, E.lerp(-5, 0, e)
+    if sh == "I2":      # the ringing screen, fast push
+        e = E.ease_out(E.clamp01(t), 2.0) if 0 <= t <= 1 else t
+        return SC + NRM * E.lerp(0.46, 0.30, e) + side * E.lerp(0.10, 0.03, e) + Vector((0, 0, 0.01)), SC, 40, 2.8, SC, E.lerp(-5, -1, e)
+    if sh == "I3":      # chase the hops from the chair to the keyboard
+        hp = hero_pose("I3", min(max(lf, 0), n - 1), n, 0)[0]
+        hq = hero_pose("I3", min(max(lf - 5, 0), n - 1), n, 0)[0]
+        look = hq.lerp(hp, 0.5) + Vector((0.05, 0.05, 0.03))
+        return L((6.72, 4.62, 0.90), (7.24, 5.50, 0.92)), look, 28, 2.8, hp, E.lerp(3, 0, d)
     if sh == "X1":
         return orbit(-30, 8, 0.56, 0.44, 0.04, 0.066), EC + Vector((0.03, 0, 0)), 50, 2.2, EC + Vector((0, -0.012, 0)), 0
     if sh == "C1":      # screen over the expert's shoulder
@@ -201,13 +303,23 @@ for s in TL.shots:
         v = 1.0 + 0.035 * talk + 0.008 * math.sin(film * 0.2)
         k = 1 / v ** 0.5
         nod = rad(-9) * math.sin(E.clamp01((cl - 60) / 12) * math.pi) if s.name == "X5b" else 0.0
-        anim.key(hero, sf, loc=EP, rot=(rad(-3) * talk + nod, sway, rz), scale=(k, k, v))
-        mz = 1.0 + 2.2 * talk
-        anim.key(mouth, sf, loc=(m0.x, m0.y, m0.z - 0.0035 * (mz - 1) / 2), scale=(1.0 + 0.25 * shp * (talk > 0.05) - 0.18 * talk, 1.0, mz))
+        hp = hero_pose(s.name, cl, s.n, film)
+        eye_z, sip = None, 0.0
+        if hp:
+            hloc, lean, hrz, v, eye_z, sip = hp
+            k = 1 / v ** 0.5
+            anim.key(hero, sf, loc=hloc, rot=(lean, 0.0, hrz), scale=(k, k, v))
+        else:
+            anim.key(hero, sf, loc=EP, rot=(rad(-3) * talk + nod, sway, rz), scale=(k, k, v))
+        cpos, cyaw = chair_state(s.name, cl)
+        anim.key(chair, sf, loc=cpos, rot=(0, 0, cyaw))
+        anim.key(straw, sf, rot=(0, 0, rad(75) * E.overshoot(E.clamp01((cl - 46) / 10)) if s.name == "I1" and cl > 46 else rad(75) if s.name != "I1" else 0.0))
+        mz = 1.0 + 2.2 * talk + 1.9 * sip
+        anim.key(mouth, sf, loc=(m0.x, m0.y, m0.z - 0.0035 * (mz - 1) / 2), scale=(1.0 + 0.25 * shp * (talk > 0.05) - 0.18 * talk - 0.45 * sip, 1.0, mz))
         slow = s.name == "X2a" and 8 <= cl <= 13                       # one slow deadpan blink on "Mm."
-        blink = slow or (talk < 0.05 and film % 83 in (0, 1))
+        blink = slow or (talk < 0.05 and film % 83 in (0, 1) and not hp)
         for e in eyes:
-            anim.key(e, sf, scale=(1.0, 1.0, 0.12 if blink else 1.0 + 0.05 * talk))
+            anim.key(e, sf, scale=(1.0, 1.0, 0.12 if blink else eye_z if eye_z else 1.0 + 0.05 * talk))
         pos, look, lens, fstop, fpt, roll = cam_state(s.name, lf, s.n)
         prev = anim.aim(cam, pos, look, sf, roll=rad(roll), prev=prev)
         cd.lens = lens; cd.keyframe_insert("lens", frame=sf)

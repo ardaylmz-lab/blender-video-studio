@@ -33,6 +33,12 @@ Before writing any Valid video, read `docs/valid-video-logic.md`: the argument V
 - If no adequate source is in the project, fetch the official asset (Valid: `https://valid.co/valid-logo-cream.png`, 1180 px, kept in `brand/`) or stop and say so. Do not ship a placeholder.
 - The logo and its tagline are one lockup: same edge quality, aligned, sharing one background.
 
+## Openings (Arda, 2026-12-03)
+"The start does not always have to be a push-in from far away toward the desk; make a more impressive opening."
+- Never default to the wide establishing push. The first frame must already be the hook: a readable claim, the conflict, or the strangest image of the film.
+- Vary the opening per video (cold open inside a screen, macro detail, mid-action, match cut from the logo...). Do not reuse the previous film's opening move.
+- Establish the location later, in passing, once the viewer cares.
+
 ## How to work
 - Phases in order (`docs/HANDOFF.md` section 14). Never start a phase while an earlier gate fails. Current phase: see `notes.md`.
 - A script that ran proves nothing about the picture. Look at every render (Read the PNG) before claiming anything about it.
