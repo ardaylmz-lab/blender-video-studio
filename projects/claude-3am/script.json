@@ -1,0 +1,20 @@
+{
+ "title": "3 AM — a spec ad for Claude, by Valid",
+ "voices": {
+  "lead": {"voice_id": "cgSgspJ2msm6clMCkdW9", "name": "Jessica"},
+  "captain": {"voice_id": "JBFqnCBsd6RMkjVDRZzb", "name": "George"},
+  "prof": {"voice_id": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam"},
+  "cool": {"voice_id": "CwhRBWXzGAHq8TQ4Fs17", "name": "Roger"}
+ },
+ "lines": [
+  {"id": "L1", "who": "captain", "text": "[sighs] I'm tired."},
+  {"id": "L2", "who": "lead", "text": "You're software. You don't get tired."},
+  {"id": "L3", "who": "captain", "text": "I read about it. It sounded nice."},
+  {"id": "L4", "who": "prof", "text": "[panicking] We're at ninety-four percent context! Nobody say anything long!"},
+  {"id": "L5", "who": "cool", "text": "Relax. I'll just summarize you."},
+  {"id": "L6", "who": "prof", "text": "Don't you dare summarize me!"},
+  {"id": "L7", "who": "lead", "text": "[quietly] Guys... she fell asleep waiting for us."},
+  {"id": "L8", "who": "captain", "text": "[softly] Then let her sleep."},
+  {"id": "L9", "who": "lead", "text": "Back to work, team."}
+ ]
+}
