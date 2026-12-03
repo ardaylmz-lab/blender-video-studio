@@ -114,6 +114,13 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Zone cameras needed three rounds: several first guesses sat inside furniture. A camera clearance check belongs in `studio/checks.py`.
 - The Iterations film still uses the older small `sets.valid_office()` corner; next film should build on `office_map`.
 
+## New topic: Creative Emergency Hotline (2026-12-03)
+- Arda: asked for a new video on the office map, then: "not about Iterations, change the topic" and attached the logic of the two Hotline videos (`projects/hotline/brief_logic_tr.md`). Also topped up Higgsfield (balance 4121.88).
+- Dropped: `projects/office-tour/` (character tours the zones; probed, never rendered). Kept as an unused draft.
+- New episode written by me, angle "reporting theatre" from section 9 of his file: `projects/hotline/script.json` ("The Deck"). Same five-step skeleton, deadpan, "Oh, honey" closer, hard cut to the full-screen logo, no sales line. Expert = the little Valid character with a headset on the clear desks (DESKS_C); caller = a 2D character on the laptop video call with a flat CPA chart, a pinned 40-slide deck, a bin fire that grows, and a coworker ignoring it.
+- Voices (ElevenLabs v4, my picks, unheard): expert Sarah, caller Chris. 9 lines, 28.8 s of speech; film 851 frames (35.5 s) + 2.5 s logo = 38 s, longer than the series' ~30 s.
+- Not asked, decided by me under the standing "don't ask" instruction: the angle, the lines, the voices, the staging. All cheap to change except the render.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.

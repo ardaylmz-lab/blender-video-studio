@@ -1,0 +1,13 @@
+{"title": "Creative Emergency Hotline — The Deck",
+ "voices": {"expert": {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Sarah"}, "caller": {"voice_id": "iP95p4xoKVk53GoZ742B", "name": "Chris"}},
+ "lines": [
+  {"id": "L1", "who": "expert", "text": "Creative Emergency Hotline. What's the emergency?"},
+  {"id": "L2", "who": "caller", "text": "Our agency's monthly report is gorgeous. Forty slides. Our CPA hasn't moved in six months."},
+  {"id": "L3", "who": "expert", "text": "Mm. Does the deck have a slide called... learnings?"},
+  {"id": "L4", "who": "caller", "text": "...Every month."},
+  {"id": "L5", "who": "expert", "text": "And what did they learn?"},
+  {"id": "L6", "who": "caller", "text": "...That we should keep testing."},
+  {"id": "L7", "who": "expert", "text": "They get paid to make the deck. Not to move the number."},
+  {"id": "L8", "who": "caller", "text": "...Yeah."},
+  {"id": "L9", "who": "expert", "text": "Oh, honey. You're not buying performance. You're buying slides."}
+ ]}

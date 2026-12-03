@@ -5,6 +5,7 @@ PRESETS = {
     "form":    dict(engine="BLENDER_WORKBENCH", scale=0.5, samples=1),
     "tiny":    dict(engine="CYCLES", scale=0.25, samples=24, threshold=0.1),
     "preview": dict(engine="CYCLES", scale=0.5, samples=48, threshold=0.05),
+    "fast":    dict(engine="CYCLES", scale=1.0, samples=96, threshold=0.03),
     "look":    dict(engine="CYCLES", scale=1.0, samples=160, threshold=0.02),
     "final":   dict(engine="CYCLES", scale=1.0, samples=512, threshold=0.01),
 }

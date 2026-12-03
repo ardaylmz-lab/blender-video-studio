@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:1000px;overflow:hidden;font-family:Archivo,sans-serif;position:relative;background:#D9D2C4}
+.wall{position:absolute;inset:0 0 230px 0;background:linear-gradient(#E4DDCF,#D3CBBB)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(#B79C7E,#A58868)}
+.chart{position:absolute;left:90px;top:150px;width:430px;height:330px;background:#FBFAF6;border:10px solid #2B2B2B;border-radius:6px}
+.chart b{position:absolute;left:18px;top:12px;font-weight:900;font-stretch:118%;font-size:44px;color:#142426}
+.chart svg{position:absolute;left:-10px;top:-170px;overflow:visible}
+.deck{position:absolute;right:120px;top:140px;width:330px}
+.slide{position:absolute;width:300px;height:190px;background:#fff;border-radius:8px;box-shadow:0 6px 14px #0003;padding:18px;font-weight:800;font-stretch:112%;color:#142426;font-size:26px;line-height:1.1}
+.slide small{display:block;font-weight:560;font-size:17px;color:#788080;margin-top:8px}.slide i{display:block;height:10px;background:#CDB2FF;border-radius:5px;margin-top:10px}
+.co{position:absolute;left:600px;top:330px;width:120px;height:200px;border-radius:26px;background:#5E6B73;opacity:.9}
+.co .f{position:absolute;inset:16px 18px;border-radius:12px;background:#E9E4D8}.co .e{position:absolute;top:60px;width:14px;height:8px;background:#2a2a2a;border-radius:4px}.co .cup{position:absolute;right:-34px;top:86px;width:34px;height:40px;background:#fff;border-radius:4px 4px 10px 10px}
+.bin{position:absolute;right:250px;bottom:150px;width:120px;height:130px;background:#3A3F45;border-radius:6px 6px 16px 16px}
+.flame{position:absolute;bottom:120px;left:50%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:translateX(-50%)}
+.me{position:absolute;left:50%;bottom:-40px;width:400px;height:600px;transform:translateX(-50%);border-radius:86px;background:#8E79E8;box-shadow:0 20px 40px #0004}
+.me .f{position:absolute;inset:44px 52px 120px;border-radius:30px;background:#FAF7EE}
+.eye{position:absolute;top:150px;width:54px;background:#142426;border-radius:14px}.eye.l{left:66px}.eye.r{right:66px}
+.eye u{position:absolute;left:8px;top:10px;width:16px;height:20px;background:#FAF7EE;border-radius:6px}
+.brow{position:absolute;top:104px;width:70px;height:12px;background:#142426;border-radius:6px}
+.mouth{position:absolute;left:50%;top:300px;background:#142426;border-radius:14px;transform:translateX(-50%)}
+.sweat{position:absolute;right:26px;top:70px;width:26px;height:38px;background:#7EC8F2;border-radius:50% 50% 50% 50%/65% 65% 35% 35%}
+.bar{position:absolute;left:0;right:0;top:0;height:84px;background:#142426;color:#FAF7EE;display:flex;align-items:center;padding:0 34px;gap:18px;font-weight:800;font-stretch:112%;font-size:30px;letter-spacing:.04em}
+.live{width:20px;height:20px;border-radius:50%;background:#FF4B3E}.bar span{margin-left:auto;font-weight:560;font-size:24px;opacity:.8}
+.tag{position:absolute;left:34px;bottom:30px;background:#142426;color:#FAF7EE;border-radius:12px;padding:10px 20px;font-weight:700;font-size:26px}
+.ring{position:absolute;inset:0;background:#142426;color:#FAF7EE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.ring h1{font-weight:900;font-stretch:118%;font-size:86px;text-transform:uppercase;text-align:center;line-height:.95}.ring p{font-weight:560;font-size:38px;color:#D4F35C}
+.ring .dot{width:150px;height:150px;border-radius:50%;background:#D4F35C}
+</style></head><body><div id="r"></div><script>
+// s = ring<k> | c_<stage>_<mouth>_<blink>_<mood>   stage 1..3 (fire), mouth 0..3, blink 0/1, mood p(anic)/d(eflated)
+const s=new URLSearchParams(location.search).get('s')||'c_1_0_0_p',R=document.getElementById('r');
+if(s.startsWith('ring')){const k=+s.slice(4);R.innerHTML=`<div class="ring"><div class="dot" style="transform:scale(${1+0.12*k});opacity:${1-0.15*k}"></div><h1>Incoming<br>emergency</h1><p>A brand in distress</p></div>`;}
+else{const [_,st,mo,bl,md]=s.split('_');const stage=+st,m=+mo,blink=+bl,defl=md=='d';
+ const fh=[0,90,170,270][stage],fw=[0,80,120,170][stage];
+ const eh=blink?10:(defl?44:70),et=blink?178:(defl?166:150);
+ const mh=[14,34,62,92][m],mw=[86,74,82,70][m];
+ R.innerHTML=`<div class="wall"></div><div class="floor"></div>
+ <div class="chart"><b>CPA</b><svg width="450" height="540"><polyline points="30,330 90,322 150,334 210,324 270,332 330,322 400,330" fill="none" stroke="#E0392B" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><text x="30" y="470" font-family="Archivo" font-weight="700" font-size="22" fill="#788080">6 MONTHS. SAME NUMBER.</text></svg></div>
+ <div class="deck"><div class="slide" style="left:26px;top:150px;transform:rotate(5deg)">Learnings<small>keep testing</small><i></i><i style="width:60%"></i></div><div class="slide" style="left:0;top:0;transform:rotate(-4deg)">Monthly report<small>slide 1 of 40</small><i></i><i style="width:70%"></i><i style="width:40%"></i></div></div>
+ <div class="co"><div class="f"></div><div class="e" style="left:36px"></div><div class="e" style="right:36px"></div><div class="cup"></div></div>
+ <div class="bin"></div>
+ <div class="flame" style="right:${250+60-fw/2}px;left:auto;transform:none;bottom:270px;width:${fw}px;height:${fh}px;background:#F2772B"></div>
+ <div class="flame" style="right:${250+60-fw*0.3}px;left:auto;transform:none;bottom:270px;width:${fw*0.6}px;height:${fh*0.62}px;background:#F9C440"></div>
+ <div class="me" style="${defl?'bottom:-80px;transform:translateX(-50%) rotate(-3deg)':''}"><div class="f">
+  <div class="brow" style="left:52px;transform:rotate(${defl?-4:-14}deg)"></div><div class="brow" style="right:52px;transform:rotate(${defl?4:14}deg)"></div>
+  <div class="eye l" style="height:${eh}px;top:${et}px">${blink?'':'<u></u>'}</div><div class="eye r" style="height:${eh}px;top:${et}px">${blink?'':'<u></u>'}</div>
+  <div class="mouth" style="width:${mw}px;height:${mh}px;${defl&&m==0?'top:310px;width:70px;height:12px':''}"></div>
+ </div>${defl?'':'<div class="sweat"></div>'}</div>
+ <div class="bar"><div class="live"></div>CREATIVE EMERGENCY HOTLINE<span>LIVE</span></div><div class="tag">Caller: a brand in distress</div>`;}
+</script></body></html>
