@@ -6,7 +6,8 @@ Plan with tags: `docs/valid_office_plan.png`. Machine-readable tags: `studio/dat
 ## Source and accuracy
 Built from three phone videos of the office (`references/office/`: two at night, one daylight walkthrough of 23.6 s, 708 frames; contact sheets in `references/frames/office_walk/`).
 No measurements were available, so every dimension is estimated by eye: expect about ±0.5 m on positions and room size. The layout order along each wall follows the video.
-Not reproduced on purpose: the third-party advertising posters in the frames (frames are in the right places and take any artwork through `art={tag: image}`), whiteboard handwriting, desk clutter, people.
+Wall art: the four framed prints are the real ones, cropped from Arda's close-up video frames (`studio/data/office_art/`, 450-500 px wide, some glare and a faint reflection of the person filming). The small dots print by the window has no usable close-up and is blank. Override any frame with `art={tag: image}`.
+Not reproduced on purpose: whiteboard handwriting, desk clutter, people.
 Not visible in the videos, so guessed or absent: the north-east corner behind the pods, the kitchen interior beyond the fridge, the room behind the glass door, exact ceiling height.
 
 ## Coordinates

@@ -53,7 +53,11 @@ def _window(root, cx, white, brace=True):
 def build(art=None, ceiling=True, lights_on=True):
     """Build the whole office. art: {frame tag: image path} to fill the wall frames. Returns TAGS."""
     TAGS.clear()
-    art = art or {}
+    F._M.clear()        # cached materials die with reset_scene(); never reuse them across builds
+    # default artwork = the prints that hang in the real office, cropped from Arda's own videos
+    real = {"FRAME_LOUNGE": "lucky.png", "FRAME_PAIR_L": "redbull.png", "FRAME_PAIR_R": "rolls.png", "FRAME_TWA": "twa.png"}
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "office_art")
+    art = {**{k: os.path.join(here, v) for k, v in real.items()}, **(art or {})}
     root = core.empty("ENV_valid_office")
     brick = pbr_texture("MAT_brick_white", "painted_brick", size_m=1.8, saturation=0.0, value=2.2, tint="#FFF8EE",
                         normal_strength=1.1, rough_mul=1.1, wash=0.55, wash_color="#F4EFE6")
@@ -164,7 +168,8 @@ def build(art=None, ceiling=True, lights_on=True):
     F.round_table("meeting_table", (6.3, 2.3, 0), radius=0.65, height=0.74)
     for k in range(5):
         a = 2 * PI * k / 5 + 0.4
-        F.side_chair(f"meeting_chair_{k + 1}", (6.3 + 1.0 * math.cos(a), 2.3 + 1.0 * math.sin(a), 0), a + PI / 2)
+        # a chair's front is -Y: rotating by (a - 90 deg) points it at the table centre
+        F.side_chair(f"meeting_chair_{k + 1}", (6.3 + 1.0 * math.cos(a), 2.3 + 1.0 * math.sin(a), 0), a - PI / 2)
     tag("MEETING", "zone", (6.3, 2.3, 0), "Round white meeting table with five dark chairs, next to the windows",
         cams=[((8.3, 4.2, 1.4), (6.3, 2.2, 0.8), 30), ((6.9, 3.3, 0.86), (6.3, 2.3, 0.78), 50)])
     tag("MEETING_TABLE", "surface", (6.3, 2.3, 0.74), "Round table top, 1.3 m across", surface_z=0.74, size=(1.3, 1.3))

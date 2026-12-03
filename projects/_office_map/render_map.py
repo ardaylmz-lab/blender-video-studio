@@ -18,8 +18,7 @@ ap.add_argument("--device", default="CPU")
 ap.add_argument("--first", action="store_true", help="only the first camera of each zone")
 a = ap.parse_args(argv)
 OUT = os.path.join(HERE, "out")
-ART = {k: os.path.join(ROOT, "projects", "valid-iterations", "art", f) for k, f in
-       (("FRAME_LOUNGE", "poster1.png"), ("FRAME_PAIR_L", "poster2.png"), ("FRAME_PAIR_R", "poster1.png"), ("FRAME_TWA", "poster2.png"))}
+ART = None   # office_map uses the real office prints by default
 
 
 def scene_for(ceiling):
