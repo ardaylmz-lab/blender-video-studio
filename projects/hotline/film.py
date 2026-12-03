@@ -86,18 +86,22 @@ core.cylinder("HERO_hs_mic", 0.0045, 0.008, (-0.024, -0.034, 0.049), M.principle
 from studio import furniture as F
 CH = Vector((7.42, 5.06, 0.0)); SEAT = 0.517; Y1 = rad(-28)
 chair = F.task_chair("chair_hotline", tuple(CH), Y1)
-CUP = Vector((0.012, 0.09, SEAT))
-core.cylinder("PRP_cup", 0.019, 0.055, tuple(CUP), M.principled("MAT_cup", "#FAF7EE", 0.5), radius_top=0.027, segments=40, parent=chair, origin_bottom=True)
-core.cylinder("PRP_cup_sleeve", 0.0226, 0.022, tuple(CUP + Vector((0, 0, 0.016))), M.principled("MAT_cup_sleeve", "#17323A", 0.7), radius_top=0.0246, segments=40, parent=chair, origin_bottom=True)
-core.cylinder("PRP_cup_lid", 0.0255, 0.005, tuple(CUP + Vector((0, 0, 0.055))), M.principled("MAT_cup_lid", "#101113", 0.35), segments=40, bevel=0.0015, parent=chair, origin_bottom=True)
-straw_m = M.principled("MAT_straw", "#C4EA36", 0.35)
-ST = CUP + Vector((0, 0, 0.088))                                  # top of the upright part of the straw
-core.cylinder("PRP_straw_up", 0.0024, 0.063, tuple(CUP + Vector((0, 0, 0.025))), straw_m, segments=12, parent=chair, origin_bottom=True)
-straw = core.empty("RIG_straw", tuple(ST), parent=chair)
 SIT, LEAN = Vector((-0.04, 0.125, SEAT + 0.011)), rad(-42)        # sprawled against the backrest
 _m = Vector((0.0, -0.0185, 0.0456)); _m.rotate(__import__("mathutils").Euler((LEAN, 0, 0)))
-_d = (SIT + _m) - ST
-_b = core.cylinder("PRP_straw_bend", 0.0024, _d.length, tuple(_d / 2), straw_m, segments=12, parent=straw)
+MOUTH_L = SIT + _m                                                 # the mouth, in chair space, while lounging
+# a cup to the character's scale, right under its chin; a bendy straw: upright stem, elbow, short spout into the mouth
+CUP = Vector((MOUTH_L.x + 0.030, MOUTH_L.y - 0.030, SEAT))
+core.cylinder("PRP_cup", 0.0115, 0.034, tuple(CUP), M.principled("MAT_cup", "#FAF7EE", 0.5), radius_top=0.015, segments=40, parent=chair, origin_bottom=True)
+core.cylinder("PRP_cup_sleeve", 0.0132, 0.014, tuple(CUP + Vector((0, 0, 0.010))), M.principled("MAT_cup_sleeve", "#17323A", 0.7), radius_top=0.0147, segments=40, parent=chair, origin_bottom=True)
+core.cylinder("PRP_cup_lid", 0.0158, 0.004, tuple(CUP + Vector((0, 0, 0.034))), M.principled("MAT_cup_lid", "#101113", 0.35), segments=40, bevel=0.001, parent=chair, origin_bottom=True)
+straw_m = M.principled("MAT_straw", "#C4EA36", 0.35)
+SR = 0.0030
+ST = Vector((CUP.x, CUP.y, MOUTH_L.z + 0.007))                    # the elbow
+core.cylinder("PRP_straw_up", SR, ST.z - SEAT - 0.008, tuple(CUP + Vector((0, 0, 0.008))), straw_m, segments=16, parent=chair, origin_bottom=True)
+straw = core.empty("RIG_straw", tuple(ST), parent=chair)
+core.cylinder("PRP_straw_elbow", SR * 1.3, 0.007, (0, 0, -0.001), straw_m, segments=16, bevel=0.002, parent=straw)
+_d = MOUTH_L - ST
+_b = core.cylinder("PRP_straw_bend", SR, _d.length, tuple(_d / 2), straw_m, segments=16, parent=straw)
 _b.rotation_euler = Vector((0, 0, 1)).rotation_difference(_d).to_euler()
 mouth = bpy.data.objects["HERO_winner_mouth"]
 m0 = mouth.location.copy()

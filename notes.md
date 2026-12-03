@@ -129,6 +129,14 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Off-brand, known before delivery: sign and caller UI use Archivo + lime (Iterations system) and the light is warm; Valid's general identity is petrol/cream, Source Serif/Sans, cool light.
 - Not verified: voices, lip sync, music level, ringtone (cannot listen).
 
+## Hotline v2 (2026-12-03)
+- `projects/hotline/out/hotline_the_deck_v2.mp4` (not in git): 41.4 s, 933 film frames + logo. New closing line (L9 bedtime story), fixes to C1/X2b/X4.
+- New opening from Arda's idea: I1 the expert sprawled on a human-size task chair sipping through a straw (macro, pull back), I2 ringing screen insert, I3 hops seat -> desk -> space bar and answers, lands on its mark in X1.
+- REJECTED by Arda mid-way: first straw ("what kind of straw is that"): it was a long thin rod from a cup as big as the character. Now a cup at the character's scale under its chin with a short bendy straw (stem, elbow, spout). Lesson: props the character uses are built to the character's scale and checked in a close frame before any box time.
+- Spend: 75.09 (re-render of 5 shots; its encode step failed, frames reused from /workspace/bvs4) + 11.85 (box started, stopped when the straw was rejected) + the opening render (226 frames, median 5.9 s, box auto-stopped on idle; about 100, not read back).
+- Old frames reused by renumbering (+86) instead of re-rendering: `/workspace/bvs5/out/film` holds the full v2 sequence.
+- Not verified: sound (slurp, long ring, hops, click), lip sync, motion in the hops (stills only).
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.

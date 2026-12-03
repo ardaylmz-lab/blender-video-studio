@@ -1,143 +1,188 @@
 {
  "fps": 24,
- "film_frames": 847,
+ "film_frames": 933,
  "shots": [
   {
-   "name": "INTRO",
-   "n": 44,
+   "name": "I1",
+   "n": 58,
    "film_start": 0
   },
   {
+   "name": "I2",
+   "n": 20,
+   "film_start": 58
+  },
+  {
+   "name": "I3",
+   "n": 46,
+   "film_start": 78
+  },
+  {
    "name": "X1",
-   "n": 96,
-   "film_start": 44
+   "n": 102,
+   "film_start": 124
   },
   {
    "name": "C1",
    "n": 78,
-   "film_start": 140
+   "film_start": 226
   },
   {
    "name": "C2",
    "n": 36,
-   "film_start": 218
+   "film_start": 304
   },
   {
    "name": "C3",
    "n": 73,
-   "film_start": 254
+   "film_start": 340
   },
   {
    "name": "X2a",
    "n": 28,
-   "film_start": 327
+   "film_start": 413
   },
   {
    "name": "X2b",
    "n": 88,
-   "film_start": 355
+   "film_start": 441
   },
   {
    "name": "C4",
    "n": 40,
-   "film_start": 443
+   "film_start": 529
   },
   {
    "name": "X3",
    "n": 48,
-   "film_start": 483
+   "film_start": 569
   },
   {
    "name": "C5",
    "n": 56,
-   "film_start": 531
+   "film_start": 617
   },
   {
    "name": "X4",
    "n": 96,
-   "film_start": 587
+   "film_start": 673
   },
   {
    "name": "C6",
    "n": 38,
-   "film_start": 683
+   "film_start": 769
   },
   {
    "name": "X5a",
    "n": 35,
-   "film_start": 721
+   "film_start": 807
   },
   {
    "name": "X5b",
    "n": 91,
-   "film_start": 756
+   "film_start": 842
   }
  ],
  "lines": [
   {
    "id": "L1",
    "who": "expert",
-   "film_time": 2.0833333333333335
+   "film_time": 5.666666666666667
   },
   {
    "id": "L2",
    "who": "caller",
-   "film_time": 6.083333333333333
+   "film_time": 9.666666666666666
   },
   {
    "id": "L3",
    "who": "expert",
-   "film_time": 13.875
+   "film_time": 17.458333333333332
   },
   {
    "id": "L4",
    "who": "caller",
-   "film_time": 18.791666666666668
+   "film_time": 22.375
   },
   {
    "id": "L5",
    "who": "expert",
-   "film_time": 20.291666666666668
+   "film_time": 23.875
   },
   {
    "id": "L6",
    "who": "caller",
-   "film_time": 22.458333333333332
+   "film_time": 26.041666666666668
   },
   {
    "id": "L7",
    "who": "expert",
-   "film_time": 24.666666666666668
+   "film_time": 28.25
   },
   {
    "id": "L8",
    "who": "caller",
-   "film_time": 28.875
+   "film_time": 32.458333333333336
   },
   {
    "id": "L9",
    "who": "expert",
-   "film_time": 30.291666666666668
+   "film_time": 33.875
   }
  ],
  "sfx": [
   {
-   "film_frame": 2,
-   "sfx": "ring",
+   "film_frame": 1,
+   "sfx": "slurp",
+   "gain": 0.5
+  },
+  {
+   "film_frame": 34,
+   "sfx": "ring_long",
    "gain": 0.55
   },
   {
    "film_frame": 47,
-   "sfx": "click",
-   "gain": 0.6
+   "sfx": "swish",
+   "gain": 0.3
   },
   {
-   "film_frame": 218,
+   "film_frame": 83,
+   "sfx": "hop",
+   "gain": 0.4
+  },
+  {
+   "film_frame": 97,
+   "sfx": "thud",
+   "gain": 0.16
+  },
+  {
+   "film_frame": 101,
+   "sfx": "hop",
+   "gain": 0.4
+  },
+  {
+   "film_frame": 114,
+   "sfx": "click",
+   "gain": 0.7
+  },
+  {
+   "film_frame": 119,
+   "sfx": "hop",
+   "gain": 0.35
+  },
+  {
+   "film_frame": 134,
+   "sfx": "thud",
+   "gain": 0.14
+  },
+  {
+   "film_frame": 304,
    "sfx": "whoosh",
    "gain": 0.18
   },
   {
-   "film_frame": 695,
+   "film_frame": 781,
    "sfx": "thud",
    "gain": 0.3
   }
