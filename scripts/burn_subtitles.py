@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Burn dialogue subtitles into a finished film: two or three words at a time, bottom centre, no animation.
-Usage: scripts/burn_subtitles.py <project_dir> <in.mp4> <out.mp4> --font <file.ttf> [--size 40] [--margin 64] [--words 3]
+Usage: scripts/burn_subtitles.py <project_dir> <in.mp4> <out.mp4> --font <file.ttf> [--size 56] [--margin 72] [--words 3]
 Word times come from audio/lines/<id>_mouth.json, line starts from timeline.json (written by film.py --dump).
 """
 import argparse, json, os, re, subprocess
 ap = argparse.ArgumentParser()
 ap.add_argument("project"); ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--font", required=True)
-ap.add_argument("--size", type=int, default=40); ap.add_argument("--margin", type=int, default=64); ap.add_argument("--words", type=int, default=3)
+ap.add_argument("--size", type=int, default=56); ap.add_argument("--margin", type=int, default=72); ap.add_argument("--words", type=int, default=3)
 a = ap.parse_args()
 P = os.path.abspath(a.project)
 T = json.load(open(os.path.join(P, "timeline.json")))

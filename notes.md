@@ -170,7 +170,7 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 
 ## Claude spec ad v4: subtitles (2026-12-04)
 - Arda: "add subtitles at the bottom centre, not big, two or three words entering together, Source Serif 4, no animation."
-- `scripts/burn_subtitles.py`: cues from the TTS word timings, each sentence split into even chunks of at most 3 words, 40 px at 1080p, 64 px from the bottom, cream with a thin dark edge, hard on/off. Output `out/claude_whatever_it_takes_v4.mp4` (v3 picture and sound, re-encoded once).
+- `scripts/burn_subtitles.py`: cues from the TTS word timings, each sentence split into even chunks of at most 3 words, 56 px at 1080p, 72 px from the bottom (40 px was "too small" for Arda; v5), cream with a thin dark edge, hard on/off. Output `out/claude_whatever_it_takes_v4.mp4` (v3 picture and sound, re-encoded once).
 - Font: Source Serif 4 Regular (OFL), fetched from Google Fonts into `projects/claude-3am/art/fonts/` (GitHub is not reachable from this session).
 
 ## Open
