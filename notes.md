@@ -168,6 +168,11 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Whole-film scan for one-frame spikes away from cuts: two left, both intended (the captain turning into glowing blocks at S13 lf 10; the "Done" state appearing at S14 lf 30).
 - Spend this round: 73.02 (discarded pass) + 74.09 = 147.11. Film total about 555 credits.
 
+## Claude spec ad v4: subtitles (2026-12-04)
+- Arda: "add subtitles at the bottom centre, not big, two or three words entering together, Source Serif 4, no animation."
+- `scripts/burn_subtitles.py`: cues from the TTS word timings, each sentence split into even chunks of at most 3 words, 40 px at 1080p, 64 px from the bottom, cream with a thin dark edge, hard on/off. Output `out/claude_whatever_it_takes_v4.mp4` (v3 picture and sound, re-encoded once).
+- Font: Source Serif 4 Regular (OFL), fetched from Google Fonts into `projects/claude-3am/art/fonts/` (GitHub is not reachable from this session).
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
