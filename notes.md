@@ -160,6 +160,14 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Check used: mean frame-to-frame difference inside one close-up, old cut 1.5/6.5 alternating, new cut 0.9-2.8. A measure, not a viewing.
 - Spend: 136.33 (full re-render, median 3.3 s/frame). Film total about 408 credits.
 
+## Claude spec ad v3 (2026-12-04)
+- `projects/claude-3am/out/claude_whatever_it_takes_v3.mp4`: 52.1 s. Arda on v2: "at second 32 something like a filter comes in and goes out; in the first scene the message is not smooth, a slight slip there too; fix these two, nothing else."
+- Second 32 (S10, orbit): the camera's Z euler wrapped from -178 to +180 degrees between two frames, so the camera spun 358 degrees in one frame and motion blur smeared the picture. Same wrap on the last frame of S6b. Fixed by unwrapping each euler axis against the previous frame in the keying loop. The film script now prints `CAMERA_JUMPS` (must be empty).
+- First scene: S0 had a sideways drift and a roll, and S1 started from a different position with a 3 degree roll, so the cut slipped. Now S0 is a straight push and S1 starts on S0's last frame (measured change across the cut 0.0).
+- My mistake on the way: a slice-and-replace edit found its end marker earlier in the file than its start, duplicated 350 lines, left the old camera function in force and built a second cast. One render pass (73.02 credits) was thrown away. Caught because the cut measured identical to v2. Rule for edits by script: assert that each anchor occurs exactly once and that start < end; the film script prints `RIGS`/`DUPES`.
+- Whole-film scan for one-frame spikes away from cuts: two left, both intended (the captain turning into glowing blocks at S13 lf 10; the "Done" state appearing at S14 lf 30).
+- Spend this round: 73.02 (discarded pass) + 74.09 = 147.11. Film total about 555 credits.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.

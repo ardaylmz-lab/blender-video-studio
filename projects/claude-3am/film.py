@@ -423,13 +423,13 @@ def cam_state(sh, lf, n):
     L = lambda p, q: Vector(p).lerp(Vector(q), d)
     fp = lambda nm, h=0.047: MARK[nm] + Vector((0, 0, h))
     z = lambda x, y, h: Vector((x, y, DZ + h))
-    if sh == "S0":      # the order, long enough to read
-        return S(950 + 14 * d, 452, E.lerp(0.205, 0.175, d)), S(950 + 10 * d, 452), 55, 8.0, S(950, 452), E.lerp(-1.5, 0, d)
-    if sh == "S1":      # cold open on her message; pull back as the first agent squeezes out of the glass
+    if sh == "S0":      # the order, long enough to read: a straight slow push and nothing else
+        return S(950, 452, E.lerp(0.205, 0.175, t)), S(950, 452), 55, 8.0, S(950, 452), 0
+    if sh == "S1":      # same frame as the end of S0, then pull back as the first agent squeezes out of the glass
         e = E.smooth(E.clamp01((t - 0.04) / 0.96))
-        pos = Vector(S(964, 452, 0.175)).lerp(z(-0.02, -0.56, 0.20), e)
+        pos = Vector(S(950, 452, 0.175)).lerp(z(-0.02, -0.56, 0.20), e)
         look = Vector(S(950, 452)).lerp(z(-0.06, -0.02, 0.13), e)
-        return pos, look, E.lerp(55, 40, e), 4.0, Vector(S(950, 452)).lerp(MARK["lead"] + Vector((0, 0.1, 0.1)), e), E.lerp(-3, 0, e)
+        return pos, look, E.lerp(55, 40, e), E.lerp(8.0, 4.0, e), Vector(S(950, 452)).lerp(MARK["lead"] + Vector((0, 0.1, 0.1)), e), 0
     if sh == "S2":      # low and from the side: three more tumble down
         return L(z(-0.52, -0.34, 0.055), z(-0.44, -0.43, 0.075)), L(z(0.02, -0.08, 0.12), z(0.03, -0.17, 0.05)), 32, 2.8, G, 2
     if sh == "S3a":     # over their shoulders: the order on the screen
@@ -549,12 +549,27 @@ for s in TL.shots:
         dawn.data.energy = 2600 * dn; dawn.data.keyframe_insert("energy", frame=sf)
         top.data.energy = E.lerp(26, 18, dn); top.data.keyframe_insert("energy", frame=sf)
         pos, look, lens, fstop, fpt, roll = cam_state(s.name, lf, s.n)
-        prev = anim.aim(cam, pos, look, sf, roll=rad(roll), prev=prev)
+        anim.aim(cam, pos, look, sf, roll=rad(roll))
+        if prev is not None:                              # unwrap each euler axis against the previous frame: a +180/-180 flip is a full spin in one frame
+            for ax in range(3):
+                while cam.rotation_euler[ax] - prev[ax] > PI:
+                    cam.rotation_euler[ax] -= 2 * PI
+                while cam.rotation_euler[ax] - prev[ax] < -PI:
+                    cam.rotation_euler[ax] += 2 * PI
+            cam.keyframe_insert("rotation_euler", frame=sf)
+        prev = tuple(cam.rotation_euler)
         cd.lens = lens; cd.keyframe_insert("lens", frame=sf)
         cd.dof.aperture_fstop = fstop; cd.dof.keyframe_insert("aperture_fstop", frame=sf)
         anim.key(focus, sf, loc=fpt)
 print(f"## KEYED {time.time() - t0:.1f}s film_frames={TL.film_frames} ({TL.film_frames / FPS:.1f}s) lines={ {k: round(v / FPS, 2) for k, v in LINE_START.items()} }")
 print("## MISSING", checks.missing_images())
+bad = []
+for s in TL.shots:                                        # scripted checks: no camera spin between two frames of a shot; one cast only
+    for lf, sf in s.scene_frames(pad=True)[1:]:
+        scene.frame_set(sf - 1); r0 = tuple(cam.rotation_euler); scene.frame_set(sf); r1 = tuple(cam.rotation_euler)
+        if max(abs(x - y) for x, y in zip(r0, r1)) > rad(20):
+            bad.append((s.name, lf))
+print("## CAMERA_JUMPS", bad, "RIGS", len([o for o in bpy.data.objects if o.name.startswith("RIG_") and o.name.count("_") == 1 and "." not in o.name]), "DUPES", len([o for o in bpy.data.objects if o.name.startswith(("RIG_", "HERO_")) and o.name[-4:-3] == "." and "body" in o.name]))
 
 todo = TL.render_list()
 keep = set(a.shots.split(",")) if a.shots else None
