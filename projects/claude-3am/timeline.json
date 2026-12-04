@@ -1,33 +1,37 @@
 {
  "fps": 24,
- "film_frames": 1099,
+ "film_frames": 1143,
  "states": [
   "ui_0_0_97_0_0",
   "ui_0_1_97_0_0",
   "ui_0_2_97_0_0",
   "ui_0_3_97_0_0",
-  "ui_12_3_97_0_0",
+  "ui_12_1_97_0_0",
+  "ui_12_2_97_0_0",
   "ui_13_0_97_0_0",
   "ui_13_1_97_0_0",
   "ui_13_2_97_0_0",
   "ui_13_3_97_0_0",
   "ui_15_0_97_0_0",
   "ui_15_1_97_0_0",
-  "ui_1_0_97_0_0",
-  "ui_1_3_97_0_0",
+  "ui_15_2_97_0_0",
+  "ui_15_3_97_0_0",
+  "ui_1_1_97_0_0",
+  "ui_1_2_97_0_0",
   "ui_5_0_97_0_0",
   "ui_5_1_97_0_0",
   "ui_5_2_97_0_0",
+  "ui_5_3_97_0_0",
   "ui_7_0_74_0_0",
-  "ui_7_0_75_0_0",
-  "ui_7_0_76_0_0",
-  "ui_7_0_77_0_0",
-  "ui_7_0_78_0_0",
-  "ui_7_0_79_0_0",
-  "ui_7_0_95_0_0",
-  "ui_7_0_96_0_0",
+  "ui_7_0_84_0_0",
+  "ui_7_0_85_0_0",
+  "ui_7_0_86_0_0",
+  "ui_7_0_87_0_0",
+  "ui_7_0_88_0_0",
+  "ui_7_0_89_0_0",
+  "ui_7_0_90_0_0",
+  "ui_7_0_91_0_0",
   "ui_7_0_97_0_0",
-  "ui_7_0_98_0_0",
   "ui_7_0_99_1_1",
   "ui_7_0_99_1_2",
   "ui_7_0_99_1_3",
@@ -36,7 +40,6 @@
   "ui_7_0_99_1_6",
   "ui_7_0_99_1_7",
   "ui_7_1_74_0_0",
-  "ui_7_1_80_0_0",
   "ui_7_1_81_0_0",
   "ui_7_1_82_0_0",
   "ui_7_1_83_0_0",
@@ -47,6 +50,7 @@
   "ui_7_1_92_0_0",
   "ui_7_1_93_0_0",
   "ui_7_1_94_0_0",
+  "ui_7_1_95_0_0",
   "ui_7_1_97_0_0",
   "ui_7_1_99_1_1",
   "ui_7_1_99_1_2",
@@ -56,15 +60,15 @@
   "ui_7_1_99_1_6",
   "ui_7_1_99_1_7",
   "ui_7_2_74_0_0",
-  "ui_7_2_84_0_0",
-  "ui_7_2_85_0_0",
-  "ui_7_2_86_0_0",
-  "ui_7_2_87_0_0",
-  "ui_7_2_88_0_0",
-  "ui_7_2_89_0_0",
-  "ui_7_2_90_0_0",
-  "ui_7_2_91_0_0",
+  "ui_7_2_75_0_0",
+  "ui_7_2_76_0_0",
+  "ui_7_2_77_0_0",
+  "ui_7_2_78_0_0",
+  "ui_7_2_79_0_0",
+  "ui_7_2_80_0_0",
+  "ui_7_2_96_0_0",
   "ui_7_2_97_0_0",
+  "ui_7_2_98_0_0",
   "ui_7_2_99_1_1",
   "ui_7_2_99_1_2",
   "ui_7_2_99_1_3",
@@ -79,6 +83,7 @@
   "ui_7_3_82_0_0",
   "ui_7_3_83_0_0",
   "ui_7_3_84_0_0",
+  "ui_7_3_91_0_0",
   "ui_7_3_92_0_0",
   "ui_7_3_93_0_0",
   "ui_7_3_94_0_0",
@@ -92,235 +97,236 @@
   "ui_7_3_99_1_5",
   "ui_7_3_99_1_6",
   "ui_7_3_99_1_7",
-  "ui_8_0_97_0_0"
+  "ui_8_2_97_0_0",
+  "ui_8_3_97_0_0"
  ],
  "shots": [
   {
+   "name": "S0",
+   "n": 44,
+   "film_start": 0
+  },
+  {
    "name": "S1",
    "n": 50,
-   "film_start": 0
+   "film_start": 44
   },
   {
    "name": "S2",
    "n": 36,
-   "film_start": 50
+   "film_start": 94
   },
   {
    "name": "S3a",
    "n": 33,
-   "film_start": 86
+   "film_start": 130
   },
   {
    "name": "S3b",
    "n": 55,
-   "film_start": 119
+   "film_start": 163
   },
   {
    "name": "S4a",
    "n": 31,
-   "film_start": 174
+   "film_start": 218
   },
   {
    "name": "S4b",
    "n": 94,
-   "film_start": 205
+   "film_start": 249
   },
   {
    "name": "S5",
    "n": 39,
-   "film_start": 299
+   "film_start": 343
   },
   {
    "name": "S6a",
    "n": 43,
-   "film_start": 338
+   "film_start": 382
   },
   {
    "name": "S6b",
    "n": 60,
-   "film_start": 381
+   "film_start": 425
   },
   {
    "name": "S7",
    "n": 38,
-   "film_start": 441
+   "film_start": 485
   },
   {
    "name": "S8",
    "n": 78,
-   "film_start": 479
+   "film_start": 523
   },
   {
    "name": "S9a",
    "n": 97,
-   "film_start": 557
+   "film_start": 601
   },
   {
    "name": "S9b",
    "n": 60,
-   "film_start": 654
+   "film_start": 698
   },
   {
    "name": "S10",
    "n": 30,
-   "film_start": 714
+   "film_start": 758
   },
   {
    "name": "S11a",
    "n": 45,
-   "film_start": 744
+   "film_start": 788
   },
   {
    "name": "S11b",
    "n": 56,
-   "film_start": 789
+   "film_start": 833
   },
   {
    "name": "S12",
    "n": 44,
-   "film_start": 845
+   "film_start": 889
   },
   {
    "name": "S13",
    "n": 62,
-   "film_start": 889
+   "film_start": 933
   },
   {
    "name": "S14",
    "n": 92,
-   "film_start": 951
+   "film_start": 995
   },
   {
    "name": "S15",
    "n": 56,
-   "film_start": 1043
+   "film_start": 1087
   }
  ],
  "lines": [
   {
    "id": "L1",
    "who": "cool",
-   "film_time": 3.75
+   "film_time": 5.583333333333333
   },
   {
    "id": "L2",
    "who": "prof",
-   "film_time": 7.5
+   "film_time": 9.333333333333334
   },
   {
    "id": "L3",
    "who": "lead",
-   "film_time": 12.625
+   "film_time": 14.458333333333334
   },
   {
    "id": "L4",
    "who": "prof",
-   "film_time": 14.333333333333334
+   "film_time": 16.166666666666668
   },
   {
    "id": "L5",
    "who": "captain",
-   "film_time": 18.708333333333332
+   "film_time": 20.541666666666668
   },
   {
    "id": "L6",
    "who": "lead",
-   "film_time": 20.125
+   "film_time": 21.958333333333332
   },
   {
    "id": "L7",
    "who": "captain",
-   "film_time": 23.375
+   "film_time": 25.208333333333332
   },
   {
    "id": "L8",
    "who": "captain",
-   "film_time": 31.166666666666668
+   "film_time": 33.0
   }
  ],
  "sfx": [
   {
-   "film_frame": 12,
+   "film_frame": 56,
    "sfx": "pop",
    "gain": 0.5
   },
   {
-   "film_frame": 44,
+   "film_frame": 88,
    "sfx": "thud",
    "gain": 0.2
   },
   {
-   "film_frame": 50,
+   "film_frame": 94,
    "sfx": "pop",
    "gain": 0.4
   },
   {
-   "film_frame": 56,
+   "film_frame": 100,
    "sfx": "pop",
    "gain": 0.4
   },
   {
-   "film_frame": 62,
+   "film_frame": 106,
    "sfx": "pop",
    "gain": 0.4
   },
   {
-   "film_frame": 76,
+   "film_frame": 120,
    "sfx": "thud",
    "gain": 0.3
   },
   {
-   "film_frame": 176,
+   "film_frame": 220,
    "sfx": "alarm",
    "gain": 0.3
   },
   {
-   "film_frame": 487,
+   "film_frame": 531,
    "sfx": "scamper",
    "gain": 0.4
   },
   {
-   "film_frame": 666,
-   "sfx": "hug",
-   "gain": 0.4
-  },
-  {
-   "film_frame": 718,
+   "film_frame": 762,
    "sfx": "sniff",
    "gain": 0.4
   },
   {
-   "film_frame": 793,
+   "film_frame": 837,
    "sfx": "whoosh",
    "gain": 0.3
   },
   {
-   "film_frame": 799,
+   "film_frame": 843,
    "sfx": "whoosh",
    "gain": 0.3
   },
   {
-   "film_frame": 817,
+   "film_frame": 861,
    "sfx": "whoosh",
    "gain": 0.35
   },
   {
-   "film_frame": 899,
+   "film_frame": 943,
    "sfx": "dissolve",
    "gain": 0.5
   },
   {
-   "film_frame": 935,
+   "film_frame": 979,
    "sfx": "captap",
    "gain": 0.5
   },
   {
-   "film_frame": 981,
+   "film_frame": 1025,
    "sfx": "chime",
    "gain": 0.45
   },
   {
-   "film_frame": 1073,
+   "film_frame": 1117,
    "sfx": "birds",
    "gain": 0.25
   }

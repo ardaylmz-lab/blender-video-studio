@@ -150,6 +150,16 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Longer than asked: 50 s against 30-40 s. The sacrifice story plus 26 s of speech did not fit; shortening means cutting lines.
 - Not verified: voices, mix, music fit, motion (stills only). Spec work using Anthropic's mascot and logo: label it as spec when shared.
 
+## Claude spec ad v2 (2026-12-04)
+- `projects/claude-3am/out/claude_whatever_it_takes_v2.mp4`: 52.1 s, 1143 film frames.
+- REJECTED in v1 (Arda): "the characters always look like they are shaking, or the camera is; no smooth animation"; "the message at the start is on screen far too briefly, unreadable"; "the hug looks bad, they look merged into each other: no hug".
+- Cause of the shake, found in the code: per-agent phases used Python `hash(name)`, which is randomised per process. Four Blender workers rendered interleaved frames, so breathing, blinks, tears and one yaw term jumped on every frame. Fixed with a constant table `PH`. Rule: never use `hash()` (or any unseeded randomness) in a film script; workers must agree frame for frame.
+- Also: speech envelope averaged over 5 frames and its body bob reduced; crying shake slowed from ~5-frame to ~15-frame periods.
+- Opening: new shot S0, 44 frames held on the message with a slow push, before the first agent comes out.
+- Hug removed: the lead stops beside the captain, head down, crying; nobody touches. Characters built from boxes cannot hug without intersecting.
+- Check used: mean frame-to-frame difference inside one close-up, old cut 1.5/6.5 alternating, new cut 0.9-2.8. A measure, not a viewing.
+- Spend: 136.33 (full re-render, median 3.3 s/frame). Film total about 408 credits.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.

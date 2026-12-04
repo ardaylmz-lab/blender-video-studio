@@ -47,6 +47,7 @@ Before writing any Valid video, read `docs/valid-video-logic.md`: the argument V
 - Quality comes from the tested `studio/` library plus the review loop, not from fresh bpy each time.
   Every `studio/` function gets a headless test in `tests/` that renders a tiny frame and asserts something measurable.
 - `timeline.json` is the single source of truth for time; every animated value is a function of frame.
+- Film scripts are rendered by several Blender processes at once: never use `hash()` or unseeded randomness for per-object phases (it differs per process and makes every frame jump). Use fixed tables or `random.Random(seed)`.
 - Never show Arda the `tiny` preset (480x270, 24 spp): it is for my own motion checks only. Per-frame denoising at that sample count makes the
   blurred background boil from frame to frame. A clip sent for review is at least 960x540 and 96+ spp; say what quality it is.
 - Finals: render image sequences, encode with ffmpeg. Time one test frame per shot and state the expected time/cost before starting.

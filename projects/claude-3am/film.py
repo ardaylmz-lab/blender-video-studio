@@ -35,7 +35,7 @@ def ll(line):
 
 c1, c2, c4, c7, c8 = wf("L1", "Great"), wf("L2", "We're"), wf("L4", "One", 1), wf("L7", "Let"), wf("L8", "No")
 # (shot, frames, line, local frame where the line (or its continuation) is at `line_t`, line_t seconds)
-SH = [("S1", 50, None, 0, 0), ("S2", 36, None, 0, 0),
+SH = [("S0", 44, None, 0, 0), ("S1", 50, None, 0, 0), ("S2", 36, None, 0, 0),
       ("S3a", 4 + c1 - 2, "L1", 4, 0), ("S3b", ll("L1") - c1 + 6, "L1", 0, (c1 - 2) / FPS),
       ("S4a", 6 + c2 - 2, "L2", 6, 0), ("S4b", ll("L2") - c2 + 6, "L2", 0, (c2 - 2) / FPS),
       ("S5", ll("L3") + 8, "L3", 4, 0),
@@ -52,6 +52,10 @@ for name, n, line, off, lt in SH:
         LINE_START[line] = TL[name].film_start + off - lt * FPS
 
 
+for _d in MOUTH.values():                                    # 5-frame average: speech drives the body, it must not rattle it
+    o = _d["open"]; _d["open"] = [sum(o[max(0, k - 2):k + 3]) / len(o[max(0, k - 2):k + 3]) for k in range(len(o))]
+
+
 def speaking(film):
     for line, st in LINE_START.items():
         i = int(film - st); d = MOUTH[line]
@@ -63,7 +67,9 @@ def speaking(film):
 def ui_state(sh, cl, film):
     """Screen state: icons on the chat box (bit 1 prof, 2 lead, 4 cool, 8 captain), spinner, usage %, done, tear phase."""
     i, spin, pct, done, tear = IDX[sh], (film // 7) % 4, 97, 0, 0
-    if sh == "S1":
+    if sh == "S0":
+        mask = 15
+    elif sh == "S1":
         mask = 15 if cl < 12 else 13
     elif sh == "S2":
         mask = 12 if cl < 6 else 8 if cl < 12 else 0
@@ -91,7 +97,7 @@ for s in TL.shots:
         cl = min(max(lf, 0), s.n - 1)
         state_for[max(1, sf)] = ui_state(s.name, cl, s.film_start + cl)
 SFX = [("S1", 12, "pop", 0.5), ("S1", 44, "thud", 0.2), ("S2", 0, "pop", 0.4), ("S2", 6, "pop", 0.4), ("S2", 12, "pop", 0.4), ("S2", 26, "thud", 0.3),
-       ("S4a", 2, "alarm", 0.3), ("S8", 8, "scamper", 0.4), ("S9b", 12, "hug", 0.4), ("S10", 4, "sniff", 0.4),
+       ("S4a", 2, "alarm", 0.3), ("S8", 8, "scamper", 0.4), ("S10", 4, "sniff", 0.4),
        ("S11b", 4, "whoosh", 0.3), ("S11b", 10, "whoosh", 0.3), ("S11b", 28, "whoosh", 0.35), ("S13", 10, "dissolve", 0.5), ("S13", 46, "captap", 0.5),
        ("S14", 30, "chime", 0.45), ("S15", 30, "birds", 0.25)]
 if a.dump:
@@ -178,6 +184,7 @@ bg.inputs[0].default_value = (0.012, 0.02, 0.05, 1); bg.inputs[1].default_value 
 
 # ---------------------------------------------------------------- cast
 KINDS = {"lead": "plain", "prof": "prof", "cool": "cool", "captain": "captain"}
+PH = {"lead": 0, "prof": 3, "cool": 5, "captain": 8}        # fixed per-agent phase; never hash(): it changes per process
 A = {k: mascot.agent(k, (0, 0, DZ), v) for k, v in KINDS.items()}
 BODY = {k: bpy.data.objects[r["body"]] for k, r in A.items()}
 LEGS = {k: [bpy.data.objects[n] for n in r["legs"]] for k, r in A.items()}
@@ -191,8 +198,8 @@ for k in ("lead", "prof", "cool"):
 Z = lambda x, y: Vector((x, y, DZ))
 MARK = {"prof": Z(-0.17, -0.17), "lead": Z(-0.05, -0.225), "captain": Z(0.085, -0.20), "cool": Z(0.205, -0.15)}
 C = MARK["captain"]
-LH, LG = C + Vector((-0.10, 0.0, 0)), C + Vector((-0.064, 0.0, 0))          # lead: beside the captain, then pressed against him
-P3, K3 = C + Vector((-0.045, -0.088, 0)), C + Vector((0.09, -0.012, 0))     # prof and cool join the huddle
+LH, LG = C + Vector((-0.125, 0.0, 0)), C + Vector((-0.118, 0.0, 0))          # lead: beside the captain, then pressed against him
+P3, K3 = C + Vector((-0.07, -0.125, 0)), C + Vector((0.125, -0.02, 0))     # prof and cool join the huddle
 EXIT = {"prof": S(535, 690), "lead": S(587, 690), "cool": S(639, 690), "captain": S(691, 690)}
 G = Vector((0.02, -0.19, DZ + 0.04))
 HATR = C + Vector((0.01, 0.0, 0.0))
@@ -254,6 +261,8 @@ def pose(nm, sh, cl, n, film):
     who, op, _ = speaking(film)
     sp = MARK.get(who, G) if who else G
     # ---- where
+    if sh == "S0":
+        d["s"] = 0.0; return d
     if sh == "S1":
         if nm != "lead":
             d["s"] = 0.0; return d
@@ -334,7 +343,7 @@ def pose(nm, sh, cl, n, film):
         if nm == "prof" and sh == "S6a":
             d["lean"] = rad(7)
     elif sh == "S6b":
-        d["yaw"] = mix(PI, face(p, G), 0.45) + rad(10) * math.sin(cl * 0.12 + hash(nm) % 5)
+        d["yaw"] = mix(PI, face(p, G), 0.45) + rad(10) * math.sin(cl * 0.12 + PH[nm] % 5)
         d["lean"] = rad(9) * E.smooth((cl - 26) / 16)
     elif sh == "S7":
         d["yaw"] = PI if nm == "captain" else mix(PI, face(p, C), 0.7)
@@ -344,12 +353,12 @@ def pose(nm, sh, cl, n, film):
             if sh == "S8":
                 d["yaw"] = mix(PI, mix(face(LH, C), PI, CHEAT), E.smooth((cl - 4) / 12)) + rad(13) * math.sin(cl * 0.8) * (26 < cl < 60)
             hug = (E.ease_out((cl - 10) / 6, 2) if sh == "S9b" else 1.0 if sh == "S10" else 1 - E.smooth((cl - 12) / 12) if sh == "S11a" else 0.0)
-            d["lean"], d["roll"] = tilt(d["yaw"], 1, 0, rad(14) * hug + rad(2.2) * math.sin(film * 1.25) * hug)
+            d["lean"], d["roll"] = rad(9) * hug + rad(1.4) * math.sin(film * 0.4) * hug, 0.0     # head down, crying; no contact
             d["cry"] = sh in ("S10", "S11a") or (sh == "S9b" and cl > 14)
         elif nm == "captain":
             d["yaw"] = mix(face(p, LH), PI, CHEAT) if sh != "S8" else mix(PI, mix(face(p, LH), PI, CHEAT), E.smooth((cl - 14) / 14))
             hug = (E.ease_out((cl - 12) / 8, 2) if sh == "S9b" else 1.0 if sh == "S10" else 1 - E.smooth(cl / 10) if sh == "S11a" else 0.0)
-            d["lean"], d["roll"] = tilt(d["yaw"], -1, 0, rad(8) * hug)
+            d["lean"], d["roll"] = rad(5) * hug, 0.0
             if sh == "S11a":
                 d["yaw"] = mix(d["yaw"], PI, 0.5 * E.smooth((cl - 6) / 14))
         else:
@@ -369,11 +378,11 @@ def pose(nm, sh, cl, n, film):
     elif sh == "S13":
         d["yaw"] = 0.0; d["lean"] = rad(10) * math.sin(PI * E.clamp01((cl - 1) / 9))
     # ---- alive: breathing, speech
-    d["v"] *= 1.0 + 0.012 * math.sin(film * 0.21 + (hash(nm) % 7))
+    d["v"] *= 1.0 + 0.012 * math.sin(film * 0.21 + (PH[nm] % 7))
     if who == nm:
-        d["v"] *= 1.0 + 0.075 * op; d["loc"].z += 0.004 * op
+        d["v"] *= 1.0 + 0.05 * op; d["loc"].z += 0.003 * op
     if d["cry"]:
-        d["v"] *= 1.0 + 0.02 * math.sin(film * 1.3 + hash(nm) % 3)
+        d["v"] *= 1.0 + 0.014 * math.sin(film * 0.42 + PH[nm])
     return d
 
 
@@ -414,9 +423,11 @@ def cam_state(sh, lf, n):
     L = lambda p, q: Vector(p).lerp(Vector(q), d)
     fp = lambda nm, h=0.047: MARK[nm] + Vector((0, 0, h))
     z = lambda x, y, h: Vector((x, y, DZ + h))
+    if sh == "S0":      # the order, long enough to read
+        return S(950 + 14 * d, 452, E.lerp(0.205, 0.175, d)), S(950 + 10 * d, 452), 55, 8.0, S(950, 452), E.lerp(-1.5, 0, d)
     if sh == "S1":      # cold open on her message; pull back as the first agent squeezes out of the glass
-        e = E.smooth(E.clamp01((t - 0.12) / 0.88))
-        pos = Vector(S(950, 452, 0.21 - 0.015 * E.clamp01(t / 0.12))).lerp(z(-0.02, -0.56, 0.20), e)
+        e = E.smooth(E.clamp01((t - 0.04) / 0.96))
+        pos = Vector(S(964, 452, 0.175)).lerp(z(-0.02, -0.56, 0.20), e)
         look = Vector(S(950, 452)).lerp(z(-0.06, -0.02, 0.13), e)
         return pos, look, E.lerp(55, 40, e), 4.0, Vector(S(950, 452)).lerp(MARK["lead"] + Vector((0, 0.1, 0.1)), e), E.lerp(-3, 0, e)
     if sh == "S2":      # low and from the side: three more tumble down
@@ -488,7 +499,7 @@ for s in TL.shots:
             for j, (lg, l0) in enumerate(zip(LEGS[nm], LEG0[nm])):
                 anim.key(lg, sf, loc=(l0.x, l0.y, l0.z + 0.007 * d["run"] * max(0.0, math.sin(film * 1.6 + j * PI / 2))))
             talk = op if who == nm else 0.0
-            blink = film % (71 + 7 * (hash(nm) % 5)) in (0, 1) and talk < 0.05
+            blink = film % (71 + 7 * (PH[nm] % 5)) in (0, 1) and talk < 0.05
             ez = 0.12 if blink else (d["eye"] or 1.0 + 0.06 * talk)
             for e in EYES[nm]:
                 anim.key(e, sf, scale=(1, 1, ez))
@@ -496,7 +507,7 @@ for s in TL.shots:
                 anim.key(MOU[nm], sf, scale=(1.0 + 0.12 * shp * (talk > 0.05), 1, 1.0 + 0.9 * talk))
             if nm in TEARS:
                 for j, tr in enumerate(TEARS[nm]):
-                    ph = ((film * 0.0019 + j * 0.011 + (hash(nm) % 9) * 0.003) % 0.026)
+                    ph = ((film * 0.0019 + j * 0.011 + (PH[nm] % 9) * 0.003) % 0.026)
                     anim.key(tr, sf, loc=(tr.location.x, tr.location.y, LEG_ + H_ * 0.60 - 0.011 - ph), scale=(1, 1, 1) if d["cry"] else (0, 0, 0))
         # the captain comes apart in S13
         in13, after13 = s.name == "S13", IDX[s.name] > IDX["S13"]
