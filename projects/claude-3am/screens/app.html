@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;background:#1A1918;font-family:"Noto Sans","Liberation Sans",sans-serif;color:#E9E6DE;font-size:13px}
+.side{position:absolute;left:0;top:0;bottom:0;width:216px;background:#201F1E;border-right:1px solid #2E2D2B;padding:12px 14px}
+.side h2{font-family:"Noto Serif","Liberation Serif",serif;font-size:17px;font-weight:600;margin-bottom:22px;display:flex;gap:8px;align-items:center}
+.nav div{margin:13px 0;display:flex;gap:10px;align-items:center;font-size:12.5px}.nav b{width:12px;height:12px;border:1.5px solid #B9B5AB;border-radius:3px;display:block}
+.sec{color:#8F8B82;font-size:11px;margin:26px 0 8px}.it{margin:0;padding:7px 8px;border-radius:7px;white-space:nowrap;overflow:hidden;font-size:12.5px}.it.on{background:#33312F}
+.me{position:absolute;left:14px;bottom:12px;display:flex;gap:9px;align-items:center;font-size:12.5px}.me i{width:22px;height:22px;border-radius:50%;background:#7B5CD6;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px}
+.top{position:absolute;left:216px;right:0;top:0;height:34px;border-bottom:1px solid #2A2927;display:flex;align-items:center;padding:0 14px;font-size:12.5px}
+.top span{margin-left:auto;color:#A8A49B}
+.col{position:absolute;left:500px;width:580px}
+.bub{position:absolute;right:0;top:0;background:#2E2D2B;border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.5;white-space:nowrap}
+.stat{display:flex;align-items:center;gap:9px;color:#A8A49B;font-size:13px}
+.reply{font-family:"Noto Serif","Liberation Serif",serif;font-size:19px;color:#F2EFE7;font-weight:600}
+.reply small{display:block;font-family:"Noto Sans",sans-serif;font-weight:400;font-size:12.5px;color:#A8A49B;margin-top:5px}
+.box{position:absolute;left:500px;width:580px;top:716px;height:104px;background:#262524;border:1px solid #3B3936;border-radius:16px;padding:14px 16px;color:#77736B;font-size:13.5px}
+.under{position:absolute;left:500px;width:580px;top:828px;display:flex;justify-content:flex-end;align-items:center;gap:13px;color:#A8A49B;font-size:12px}
+.under b{color:#E9E6DE;font-weight:500}
+.tip{position:absolute;left:1010px;top:852px;background:#3A1D18;border:1px solid #7A2E22;color:#FF8D7A;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:600}
+.crew{position:absolute;left:512px;top:668px;display:flex;gap:6px;align-items:flex-end;height:50px}
+</style></head><body><div id="r"></div><script>
+// s = ui_<icons bitmask: 1 prof, 2 lead, 4 cool, 8 captain>_<spin 0..3>_<pct>_<done 0|1>_<tear 0..7>
+const P=(new URLSearchParams(location.search).get('s')||'ui_15_0_97_0_0').split('_'),R=document.getElementById('r');
+const mask=+P[1],spin=+P[2],pct=+P[3],done=+P[4],tear=+P[5];
+function agent(kind,tr){const O='#E8672A',K='#141413',W='#FAF9F5';let f='';
+ const eye=x=>`<rect x="${x-9}" y="62" width="18" height="46" rx="2" fill="${K}"/>`;
+ if(kind=='lead')f=eye(80)+eye(170);
+ if(kind=='prof')f=[80,170].map(x=>`<circle cx="${x}" cy="84" r="33" fill="${K}"/><circle cx="${x}" cy="84" r="23" fill="${W}"/><circle cx="${x}" cy="84" r="9" fill="${K}"/>`).join('')+`<rect x="108" y="78" width="34" height="9" fill="${K}"/><rect x="74" y="126" width="102" height="36" rx="5" fill="${K}"/>`+[0,1,2,3,4].map(i=>`<rect x="${82+i*18}" y="133" width="13" height="22" fill="${W}"/>`).join('')+`<rect x="60" y="2" width="130" height="12" fill="${K}" transform="rotate(-4 125 8)"/><rect x="95" y="10" width="60" height="16" fill="${K}"/>`;
+ if(kind=='cool')f=`<rect x="14" y="60" width="222" height="11" fill="${K}"/>`+[80,170].map(x=>`<rect x="${x-34}" y="66" width="68" height="36" fill="${K}"/><rect x="${x-18}" y="74" width="9" height="9" fill="${W}"/><rect x="${x-6}" y="84" width="9" height="9" fill="${W}"/>`).join('')+`<rect x="90" y="128" width="70" height="30" rx="14" fill="${K}"/><rect x="100" y="142" width="50" height="12" rx="6" fill="${W}"/><rect x="62" y="-34" width="126" height="60" rx="4" fill="#5A5A5F"/><rect x="62" y="6" width="126" height="16" fill="${W}"/><rect x="36" y="20" width="178" height="10" rx="4" fill="#5A5A5F"/>`;
+ if(kind=='captain')f=`<rect x="14" y="60" width="222" height="11" fill="${K}"/>`+[80,170].map(x=>`<rect x="${x-34}" y="66" width="68" height="36" rx="12" fill="${K}"/>`).join('')+`<path d="M78 150 q47 -44 94 0 l-10 8 q-37 -28 -74 0z" fill="${K}"/><rect x="66" y="6" width="130" height="18" fill="${W}"/><rect x="48" y="-16" width="166" height="24" rx="10" fill="#5A5A5F"/>`;
+ const t=tr>0?[80,170].map((x,i)=>{const y=112+((tr*17+i*40)%100);return `<path d="M${x} ${y} q-11 20 0 28 q11 -8 0 -28z" fill="#8CC2F2"/><rect x="${x-3.5}" y="108" width="7" height="${Math.min(y-104,46)}" rx="3" fill="#8CC2F2" opacity=".6"/>`}).join(''):'';
+ return `<svg width="46" height="50" viewBox="0 -40 250 262" style="overflow:visible"><rect x="0" y="66" width="250" height="50" rx="6" fill="${O}"/><rect x="24" y="24" width="202" height="150" rx="9" fill="${O}"/>${[38,76,150,188].map(x=>`<rect x="${x}" y="168" width="26" height="54" rx="4" fill="${O}"/>`).join('')}${f}${t}</svg>`;}
+const cap=`<svg width="40" height="14" viewBox="0 0 166 58" style="margin-left:6px"><rect x="18" y="30" width="130" height="24" rx="3" fill="#FAF9F5"/><rect x="0" y="6" width="166" height="26" rx="11" fill="#5A5A5F"/></svg>`;
+const slot=(bit,kind,i)=> mask&bit?agent(kind,tear?tear+i*2:0):`<span style="display:block;width:46px;height:50px"></span>`;
+const crew=slot(1,'prof',0)+slot(2,'lead',1)+slot(4,'cool',2)+(mask&8?agent('captain',0):(done?cap:`<span style="display:block;width:46px"></span>`));
+const red=pct>=90,C=2*Math.PI*6.2,ringCol=red?'#F0503A':'#5B8DEF';
+const ring=`<svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="6.2" fill="none" stroke="#3B3936" stroke-width="2.6"/><circle cx="8.5" cy="8.5" r="6.2" fill="none" stroke="${ringCol}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 8.5 8.5)"/></svg>`;
+R.innerHTML=`<div class="side"><h2><span style="width:13px;height:11px;border:1.5px solid #B9B5AB;border-radius:3px;display:block"></span>Code</h2>
+<div class="nav"><div><b></b>New</div><div><b></b>Search</div><div><b></b>Artifacts</div><div><b></b>Plugins</div></div>
+<div class="sec">Recents</div><div class="it on">Earthquake early-warning app</div><div class="it">Demo script, 9 AM</div><div class="it">Fix login bug</div><div class="it">Pitch deck notes</div><div class="it">Budget v4 (final)</div><div class="it">Onboarding flow</div>
+<div class="me"><i>M</i>Maya · Max</div></div>
+<div class="top">Earthquake early-warning app<span>${done?'6:42 AM':'3:07 AM'}</span></div>
+<div class="col" style="top:${done?470:430}px;height:60px"><div class="bub">finish the app. no mistakes. demo at 9.</div></div>
+<div class="col" style="top:${done?548:520}px">${done?`<div class="reply">Done. No mistakes.<small>All 47 tests passing. The warning goes out 11 seconds early.</small></div>`:`<div class="stat"><img src="../art/claude_symbol.svg" width="15" height="15" style="transform:rotate(${spin*24}deg)">${['Thinking','Working','Wrangling','Working'][spin]}…</div>`}</div>
+<div class="crew">${crew}</div>
+<div class="box">${done?'Reply…':'Reply…'}</div>
+<div class="under"><b>Fable 5.2</b><span>Medium</span><span>Auto</span>${ring}</div>
+${red&&!done?`<div class="tip">${pct}% of usage limit</div>`:''}`;
+</script></body></html>
