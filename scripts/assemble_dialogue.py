@@ -7,6 +7,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("project"); ap.add_argument("picture"); ap.add_argument("out")
 ap.add_argument("--music", default="music_v1.mp3"); ap.add_argument("--music-gain", type=float, default=0.20)
 ap.add_argument("--end-sfx", default="chime"); ap.add_argument("--audio-only", action="store_true")
+ap.add_argument("--music-through", action="store_true", help="keep the music under the end card and fade it out, instead of cutting it dead")
 a = ap.parse_args()
 P = os.path.abspath(a.project)
 tl = os.path.join(P, "timeline.json")
@@ -30,8 +31,10 @@ for e in events:
     parts.append(f"[{k}:a]silenceremove=start_periods=1:start_threshold=-40dB,volume={e['gain']},adelay={d}|{d}[s{k}]"); fx.append(f"[s{k}]")
 m = add(os.path.join(P, "audio", a.music))
 cut = T["film_frames"] / fps                      # hard cut to the logo: music stops dead with the picture
+if a.music_through:
+    cut = total
 fc = ";".join(parts) + f";{''.join(vox)}amix=inputs={len(vox)}:normalize=0,apad,atrim=0:{total:.3f},asplit[vox][key];" \
-     f"[{m}:a]atrim=0:{cut:.3f},volume={a.music_gain},afade=t=in:d=0.5,afade=t=out:st={cut - 0.06:.3f}:d=0.06,apad,atrim=0:{total:.3f}[mus];" \
+     f"[{m}:a]atrim=0:{cut:.3f},volume={a.music_gain},afade=t=in:d=0.5,afade=t=out:st={cut - (1.6 if a.music_through else 0.06):.3f}:d={1.6 if a.music_through else 0.06},apad,atrim=0:{total:.3f}[mus];" \
      f"[mus][key]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=400[duck];" \
      f"{''.join(fx)}amix=inputs={len(fx)}:normalize=0,apad,atrim=0:{total:.3f}[fxb];" \
      f"[vox][duck][fxb]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"

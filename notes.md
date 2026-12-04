@@ -137,6 +137,19 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Old frames reused by renumbering (+86) instead of re-rendering: `/workspace/bvs5/out/film` holds the full v2 sequence.
 - Not verified: sound (slurp, long ring, hops, click), lip sync, motion in the hops (stills only).
 
+## Claude spec ad "Whatever It Takes" (2026-12-03/04)
+- `projects/claude-3am/out/claude_whatever_it_takes_v1.mp4` (not in git): 50.3 s, 1099 film frames + end cards (Claude logo + "Whatever it takes.", then "A spec ad by" Valid).
+- Brief (Arda): spec ad for Claude, a user's home at 3 AM, the orange block mascots as agents coming out of the screen, fun but moving, 30-40 s. No approvals while he sleeps.
+- REJECTED scenarios: (1) "3 AM" banter draft: "tells nothing, no logic, no topic, they do nothing". (2) pitch-deck night shift: superseded. (3) "No Mistakes" (bigger text for dad): superseded by his own idea.
+- His story, used: the last user message on screen ("finish the app. no mistakes. demo at 9."), usage at 97%, one agent must stay behind so the work can finish; the others cry and hug, he pushes them back into the screen and dissolves in blocks; inside the Claude interface the three stand still like icons with tears; final card Claude logo + an epic line.
+- His corrections: the plain agent is the lead and female, four agents in total; a voice per type (lead Jessica, captain George, prof Liam, cool Roger); the screen must look like the real Claude app (dark, his screenshot), the small usage ring red and nearly full with a close-up, the three agents small on top of the chat box at the left, then a close-up on them; use the Claude spark he sent (official vector used); the app must matter more than "dad's pill reminder" (now an earthquake early-warning app).
+- Research on Claude's own advertising ("Keep thinking", "A Time and a Place") is in the conversation, not in the repo; the film does not use Anthropic's taglines.
+- New library: `studio/mascot.py` (five agent types), `scripts/tts_lines.py`, `scripts/prep_states.sh`, `SCALE` in `render_states.js`, `--music-through` in `assemble_dialogue.py`.
+- Lessons: a box character facing sideways has no face; two characters talking are cheated about half-way toward the camera (`CHEAT`), and angles are mixed the short way round (`mix`). Screens the camera goes close to are rendered at 4x.
+- Spend: one box ended idle before the job started (session restart, about 33 credits, not read back), 156.31 for the full render (1077 frames, median 3.9 s; the upload URL from the day before had expired, a fresh one was used), 82.13 for the second pass (S3b, S4b, longer S14, S15).
+- Longer than asked: 50 s against 30-40 s. The sacrifice story plus 26 s of speech did not fit; shortening means cutting lines.
+- Not verified: voices, mix, music fit, motion (stills only). Spec work using Anthropic's mascot and logo: label it as spec when shared.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.

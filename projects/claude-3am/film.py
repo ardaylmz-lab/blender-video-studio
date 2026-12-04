@@ -43,7 +43,7 @@ SH = [("S1", 50, None, 0, 0), ("S2", 36, None, 0, 0),
       ("S7", ll("L5") + 14, "L5", 8, 0), ("S8", ll("L6") + 8, "L6", 4, 0),
       ("S9a", 4 + c7 - 3, "L7", 4, 0), ("S9b", max(60, ll("L7") - c7 + 34), "L7", 0, (c7 - 3) / FPS),
       ("S10", 30, None, 0, 0), ("S11a", 4 + c8 - 3, "L8", 4, 0), ("S11b", 56, "L8", 0, (c8 - 3) / FPS),
-      ("S12", 44, None, 0, 0), ("S13", 62, None, 0, 0), ("S14", 70, None, 0, 0), ("S15", 56, None, 0, 0)]
+      ("S12", 44, None, 0, 0), ("S13", 62, None, 0, 0), ("S14", 92, None, 0, 0), ("S15", 56, None, 0, 0)]
 TL = Timeline([(s[0], s[1]) for s in SH], FPS)
 IDX = {s[0]: i for i, s in enumerate(SH)}
 LINE_START = {}
@@ -326,9 +326,9 @@ def pose(nm, sh, cl, n, film):
     if i <= IDX["S4a"]:
         d["yaw"] = PI
         if sh == "S3b":
-            d["yaw"] = mix(PI, face(p, MARK["lead"]), 0.55 * E.smooth((cl - 8) / 10)) if nm == "cool" else mix(PI, face(p, MARK["cool"]), 0.7)
+            d["yaw"] = mix(PI, face(p, MARK["lead"]), 0.2 * E.smooth((cl - 8) / 10)) if nm == "cool" else mix(PI, face(p, MARK["cool"]), 0.7)
     elif sh == "S4b":
-        d["yaw"] = mix(PI, face(p, G), 0.5 * E.smooth((cl - 34) / 10)) if nm == "prof" else mix(PI, face(p, MARK["prof"]), 0.75)
+        d["yaw"] = mix(PI, face(p, G), 0.18 * E.smooth((cl - 34) / 10)) + rad(7) * math.sin(cl * 0.35) * (cl > 40) if nm == "prof" else mix(PI, face(p, MARK["prof"]), 0.75)
     elif sh in ("S5", "S6a"):
         d["yaw"] = mix(PI, face(p, MARK["prof"]), 0.5 if nm == "lead" else 0.8) if nm != "prof" else mix(PI, face(p, MARK["lead"]), 0.4)
         if nm == "prof" and sh == "S6a":
@@ -456,9 +456,11 @@ def cam_state(sh, lf, n):
         return L(z(0.21, 0.03, 0.10), z(0.19, -0.01, 0.092)), L(C + Vector((-0.06, -0.2, 0.06)), Vector((-0.75, -2.9, 0.72))), 50, 2.0, (C + Vector((0, 0, 0.05))).lerp(SLP, r_), 0
     if sh == "S13":     # he comes apart
         return L(z(0.03, -0.52, 0.05), z(0.07, -0.46, 0.065)), L(C + Vector((0, 0, 0.05)), C + Vector((0, 0, 0.072))), 55, 2.8, C + Vector((0, 0, 0.05)), 0
-    if sh == "S14":     # inside the interface: three left
-        e = E.smooth(E.clamp01(t / 0.85))
-        return Vector(S(790, 610, 0.50)).lerp(S(668, 650, 0.215), e) + Vector((0.01 * (1 - e), 0, 0)), Vector(S(790, 610)).lerp(S(668, 650), e), 50, 5.6, S(660, 650), E.lerp(2, 0, e)
+    if sh == "S14":     # inside the interface: the answer, then close on the three who are left
+        e1, e2 = E.smooth(E.clamp01(t / 0.32)), E.smooth(E.clamp01((t - 0.56) / 0.40))
+        pos = Vector(S(790, 610, 0.50)).lerp(S(668, 650, 0.215), e1).lerp(S(628, 690, 0.105), e2) + Vector((0.01 * (1 - e1), 0, 0))
+        look = Vector(S(790, 610)).lerp(S(668, 650), e1).lerp(S(628, 692), e2)
+        return pos, look, 50, 5.6, S(640, 680), E.lerp(2, 0, e1)
     if sh == "S15":     # morning on the cap; she stirs
         r_ = E.smooth(E.clamp01((t - 0.5) / 0.3))
         return L(z(-0.02, 0.10, 0.045), z(0.05, 0.07, 0.04)), L(HATR + Vector((0, -0.1, 0.03)), HATR + Vector((-0.02, -0.3, 0.04))), 40, 2.0, (HATR + Vector((0, 0, 0.01))).lerp(SLP, r_), 0

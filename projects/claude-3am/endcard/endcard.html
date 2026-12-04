@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{margin:0}body{width:1920px;height:1080px;overflow:hidden;position:relative;font-family:"Noto Serif","Liberation Serif",serif}
+#a,#b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#a{background:#E5DDCD}#a img{width:660px}#a p{font-size:58px;color:#1F1E1D;margin-top:58px;letter-spacing:-.5px}
+#b{background:#142426}#b img{width:520px}#b p{font-family:"Noto Sans","Liberation Sans",sans-serif;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:#FAF7EE;opacity:.7;margin-bottom:34px}
+</style></head><body><div id="a"><img id="cl" src="../art/claude_logo.svg"><p id="ln">Whatever it takes.</p></div><div id="b"><p>A spec ad by</p><img src="../art/valid_logo_cream.png"></div>
+<script>const f=+(new URLSearchParams(location.search).get('s')||0),A=72,c=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=c(x);return x*x*(3-2*x)};
+const a=document.getElementById('a'),b=document.getElementById('b');
+if(f<A){b.style.display='none';const t=f/(A-1);document.getElementById('cl').style.opacity=sm(f/10);document.getElementById('cl').style.transform=`scale(${0.97+0.05*t})`;
+ const l=document.getElementById('ln');l.style.opacity=sm((f-22)/12);l.style.transform=`translateY(${14*(1-sm((f-22)/12))}px)`;}
+else{a.style.display='none';b.style.transform=`scale(${1+0.03*(f-A)/35})`;}
+</script></body></html>
