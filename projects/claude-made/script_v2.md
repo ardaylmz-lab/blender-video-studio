@@ -8,11 +8,11 @@ faces like ours, more fun and more meaningful.
 Format: vertical 9:16 (1080x1920), about 75 s, English dialogue, bold word-by-word captions (like the reference).
 Set: a desk at 3 AM (lamp, monitor, mug, sticky notes). Everything rendered in Blender from code, no video model.
 
-## Cast (all in the Claude Code mascot's toy language: block body, four legs, flat features; Arda 2026-12-07)
-- **CLAUDE**: the Claude Code mascot itself, the orange block. Small, calm, polite, dry. Voice: Sarah. No separate Claude spark.
-- **BLENDER**: a Blender-blue block whose face is the Blender logo (one big orange ring eye, three prongs). An old craftsman: proud, gruff, secretly sentimental. Voice: George.
-- **CHATGPT**: a cream-white block with the OpenAI knot standing on its head. Smooth and eager, always offering a shortcut. Voice: Chris.
-- **GROK**: a black block with white eyes, angry brows and a hard white slash across its face. Loud, "edgy", breaks things. Voice: Liam.
+## Cast (Arda 2026-12-07: Claude is the Claude Code mascot; the others keep their own logo shapes, built to the reference's finish)
+- **CLAUDE**: the Claude Code mascot itself, the orange block. Calm, polite, dry. Voice: Sarah. No separate Claude spark.
+- **BLENDER**: the Blender logo in glossy orange; its circle is one big eyeball with a blue iris. An old craftsman: proud, gruff, secretly sentimental. Voice: George.
+- **CHATGPT**: the OpenAI knot in glossy white, big eyes in the middle, little arms and feet. Smooth and eager, always offering a shortcut. Voice: Chris.
+- **GROK**: a glossy black orb inside a broken metal ring, a white blade through it, angry white eyes. Loud, "edgy", breaks things. Voice: Liam.
 - **THE CREW**: Claude's sub-agents, four half-size copies of Claude. One word each. Voice: Lily.
 
 ## Script

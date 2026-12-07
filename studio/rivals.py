@@ -1,64 +1,119 @@
-"""The other AI characters, built in the Claude Code mascot's toy language (block body, four legs, side nubs, flat features),
-each told apart by its brand colour and its logo worked into the body. Same scale and pivot as `mascot.agent`.
+"""The other AI characters: their real logo shapes turned into glossy toy characters with big cartoon eyes, little arms
+and feet (the standard set by the "Made by Claude in Blender" reference). Claude itself is the Claude Code mascot
+(`mascot.agent(..., "plain")`), not built here. Root origin on the ground between the feet; faces -Y.
 """
 import math, os
-import bpy
-from . import core, mascot, logo_chars as LC
+import bmesh, bpy
+from mathutils import Vector
+from . import core, logo_chars as LC, toon as T
 from .materials import principled
 
 LOGOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "projects", "claude-made", "art", "logos")
-TOP = mascot.LEG + mascot.H
-FRONT = -mascot.D / 2 - 0.0009
 
 
-def _body(root):
-    return bpy.data.objects[root["body"]]
+def islands(mesh):
+    """-> [(centre Vector, size Vector, n_verts)] for each loose part of a mesh, largest first."""
+    bm = bmesh.new(); bm.from_mesh(mesh); bm.verts.ensure_lookup_table()
+    seen, out = set(), []
+    for v in bm.verts:
+        if v.index in seen:
+            continue
+        stack, part = [v], []
+        seen.add(v.index)
+        while stack:
+            a = stack.pop(); part.append(a.co.copy())
+            for e in a.link_edges:
+                b = e.other_vert(a)
+                if b.index not in seen:
+                    seen.add(b.index); stack.append(b)
+        lo = Vector((min(p.x for p in part), min(p.y for p in part), min(p.z for p in part)))
+        hi = Vector((max(p.x for p in part), max(p.y for p in part), max(p.z for p in part)))
+        out.append(((lo + hi) / 2, hi - lo, len(part)))
+    bm.free()
+    return sorted(out, key=lambda t: -t[1].x * t[1].z)
+
+
+def _limbs(root, body, name, mat, half_w, z_arm, foot_gap=0.026, foot_r=0.0075):
+    feet = [T.capsule(f"HERO_{name}_foot_{s}", foot_r, 0.008, (sx * foot_gap / 2, -0.004, foot_r), mat, root, rot=(math.pi / 2, 0, 0))
+            for sx, s in ((-1, "L"), (1, "R"))]
+    arms = []
+    for sx, s in ((-1, "L"), (1, "R")):
+        sh = core.empty(f"RIG_{name}_arm_{s}", (sx * half_w, 0, z_arm), parent=body)
+        T.capsule(f"HERO_{name}_arm_{s}", 0.0045, 0.014, (sx * 0.009, 0, -0.006), mat, sh, rot=(0, sx * math.radians(55), 0))
+        arms.append(sh)
+    return feet, arms
+
+
+def _rig(name, loc):
+    r = core.empty(f"RIG_{name}", loc)
+    body = core.empty(f"RIG_{name}_body", (0, 0, 0.011), parent=r)
+    return r, body
 
 
 def chatgpt(name, loc):
-    """Cream-white block; the OpenAI knot stands on its head like a crest."""
-    r = mascot.agent(name, loc, "plain", color="#EEEBE4")
-    knot, _ = LC.logo_body(os.path.join(LOGOS, "openai.svg"), f"HERO_{name}_knot", 0.042, 0.010, principled("MAT_knot", "#141414", 0.3, coat=0.5), bevel=0.0012)
-    knot.parent = _body(r); knot.location = (0, 0.004, TOP - 0.002)
-    r["kind"] = "chatgpt"
-    return r
-
-
-def grok(name, loc):
-    """Black block with white eyes, a hard slash across its face and angry brows."""
-    r = mascot.agent(name, loc, "plain", color="#17171B")
-    white = principled("MAT_grok_white", "#F2F2F2", 0.35, emission="#FFFFFF", emission_strength=0.15)
-    for n in r["eyes"]:
-        o = bpy.data.objects[n]; o.data.materials.clear(); o.data.materials.append(white)
-    body = _body(r)
-    s = core.box(f"HERO_{name}_slash", (0.0055, 0.004, 0.118), (0.002, FRONT - 0.002, mascot.LEG + mascot.H * 0.52), white, bevel=0.0016, parent=body)
-    s.rotation_euler.y = math.radians(-48)
-    for sx in (-1, 1):                                     # brows angled down toward the middle
-        b = core.box(f"HERO_{name}_brow", (0.016, 0.003, 0.0035), (sx * 0.0175, FRONT - 0.0015, mascot.LEG + mascot.H * 0.86), white, bevel=0.001, parent=body)
-        b.rotation_euler.y = math.radians(18) * sx
-    r["kind"] = "grok"
+    """The OpenAI knot in glossy white, standing on two little feet, big eyes in the middle."""
+    r, body = _rig(name, loc)
+    white = T.plastic("MAT_openai_white", "#F3F2EE")
+    knot, w = LC.logo_body(os.path.join(LOGOS, "openai.svg"), f"HERO_{name}_knot", 0.090, 0.030, white, bevel=0.0035)
+    knot.parent = body
+    eyes = [T.eye(f"{name}_eye_{s}", (sx * 0.0145, -0.020, 0.047), 0.0125, body) for sx, s in ((-1, "L"), (1, "R"))]
+    _limbs(r, body, name, white, w / 2 - 0.004, 0.040)
+    r["kind"], r["body"], r["eyes"] = "chatgpt", body.name, [e.name for e in eyes]
     return r
 
 
 def blender(name, loc):
-    """Blender-blue block whose face is the Blender logo: one big orange ring eye with a blue pupil, three orange prongs."""
-    r = mascot.agent(name, loc, "plain", color="#1B4470")
-    for n in r["eyes"]:                                    # replace the two bar eyes with the logo eye
-        bpy.data.objects[n].hide_render = True; bpy.data.objects[n].hide_viewport = True
-    body = _body(r)
-    org = principled("MAT_blender_orange", "#E06400", 0.35, coat=0.3)
-    wht = principled("MAT_blender_white", "#F4F2EE", 0.4)
-    blu = principled("MAT_blender_blue", "#163C66", 0.3, coat=0.6)
-    zc = mascot.LEG + mascot.H * 0.55
-    eye = core.empty(f"RIG_{name}_eye", (0.006, FRONT, zc), parent=body)
-    for nm, rad_, m, dy in (("ring", 0.0205, org, 0.0), ("white", 0.0145, wht, -0.0012), ("pupil", 0.0085, blu, -0.0024)):
-        c = core.cylinder(f"HERO_{name}_{nm}", rad_, 0.003, (0, dy, 0), m, segments=48, bevel=0.0008, parent=eye)
-        c.rotation_euler.x = math.pi / 2
-    for k, (ang, ln) in enumerate(((158, 0.030), (180, 0.036), (202, 0.026))):   # prongs out to the left, like the logo
-        a = math.radians(ang)
-        p = core.box(f"HERO_{name}_prong{k}", (ln, 0.0032, 0.0062), (0.006 + math.cos(a) * (0.019 + ln / 2), FRONT - 0.0006, zc + math.sin(a) * (0.019 + ln / 2)),
-                     org, bevel=0.0024, segments=3, parent=body)
-        p.rotation_euler.y = -a
-    r["eyes"] = [eye.name]
-    r["kind"] = "blender"
+    """The Blender logo in orange; its eye is the logo's circle: a big glossy eyeball with a blue iris."""
+    r, body = _rig(name, loc)
+    org = T.plastic("MAT_blender_orange", "#E87D0D")
+    logo, w = LC.logo_body(os.path.join(LOGOS, "blender.svg"), f"HERO_{name}_logo", 0.080, 0.028, org, bevel=0.003)
+    logo.parent = body
+    parts = islands(logo.data)
+    dot = min(parts, key=lambda p: p[1].x * p[1].z)                     # the logo's inner dot: where the eye goes
+    c = dot[0]
+    eye = T.eye(f"{name}_eye", (c.x, -0.017, c.z), dot[1].x * 0.82, body, iris="#2C6FB7")
+    logo.data.materials.append(T.plastic("MAT_blender_white", "#F4F2EE"))
+    _limbs(r, body, name, org, w / 2 - 0.012, 0.030, foot_gap=0.03)
+    r["kind"], r["body"], r["eyes"] = "blender", body.name, [eye.name]
+    return r
+
+
+def grok(name, loc):
+    """Grok: a glossy black orb inside a broken ring, cut by a white blade; white angry eyes."""
+    r, body = _rig(name, loc)
+    black = T.plastic("MAT_grok_black", "#121214", rough=0.18, coat=1.0)
+    ring_m = principled("MAT_grok_ring", "#2A2B30", 0.25, metallic=0.9)
+    blade_m = T.plastic("MAT_grok_blade", "#F5F5F5", rough=0.15)
+    zc = 0.045
+    T.sphere(f"HERO_{name}_orb", 0.033, (0, 0, zc), black, body, scale=(1, 0.8, 1))
+    bm = bmesh.new()                                                     # the broken ring, thick and bevelled
+    R, rr, N = 0.044, 0.0055, 96
+    gaps = ((0.08, 0.17), (0.58, 0.67))
+    for i in range(N):
+        u0, u1 = i / N, (i + 1) / N
+        if any(a <= (u0 + u1) / 2 <= b for a, b in gaps):
+            continue
+        for u in (u0,):
+            pass
+        ring = []
+        for u in (u0, u1):
+            a = 2 * math.pi * u
+            cx, cz = R * math.cos(a), R * math.sin(a)
+            ring.append([bm.verts.new((cx + rr * math.cos(b) * math.cos(a), rr * math.sin(b), cz + rr * math.cos(b) * math.sin(a)))
+                         for b in [2 * math.pi * k / 12 for k in range(12)]])
+        for k in range(12):
+            bm.faces.new((ring[0][k], ring[0][(k + 1) % 12], ring[1][(k + 1) % 12], ring[1][k]))
+    ringo = core._finish(f"HERO_{name}_ring", bm, ring_m, True, body, (0, 0, zc))
+    ringo.rotation_euler.y = math.radians(-20)
+    blade = T.capsule(f"HERO_{name}_blade", 0.0042, 0.12, (0.012, -0.024, zc - 0.012), blade_m, body, rot=(0, math.radians(-45), 0))
+    blade.scale = (1.0, 0.45, 1.0)
+    eyes = [T.eye(f"{name}_eye_{s}", (sx * 0.0125, -0.026, zc + 0.006), 0.0095, body, angry=1.0) for sx, s in ((-1, "L"), (1, "R"))]
+    for e in eyes:                                                       # angry: top lids half closed, slanted inward
+        T.lid_meshes(e, 0.0095, black)
+        top = bpy.data.objects[f"{e.name}_lidT"]            # the lid empty: scale z = how far the lid comes down
+        top.scale = (1, 1, 1.0)
+        top.location.z = 0.0042
+        top.rotation_euler.y = math.radians(22) * (1 if "_L" in e.name else -1)
+    _limbs(r, body, name, black, 0.04, 0.038)
+    r["kind"], r["body"], r["eyes"] = "grok", body.name, [e.name for e in eyes]
     return r
