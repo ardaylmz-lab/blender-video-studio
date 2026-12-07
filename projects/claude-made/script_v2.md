@@ -8,12 +8,12 @@ faces like ours, more fun and more meaningful.
 Format: vertical 9:16 (1080x1920), about 75 s, English dialogue, bold word-by-word captions (like the reference).
 Set: a desk at 3 AM (lamp, monitor, mug, sticky notes). Everything rendered in Blender from code, no video model.
 
-## Cast
-- **BLENDER** (the orange Blender logo with a face): an old craftsman. Proud, gruff, secretly sentimental. Voice: George.
-- **CHATGPT** (the white OpenAI knot): smooth and eager, always offering a shortcut. Voice: Chris.
-- **GROK** (the black ring with the slash): loud, "edgy", breaks things. Voice: Liam.
-- **CLAUDE** (the orange Claude spark): small, calm, polite, dry. Voice: Sarah.
-- **THE CREW** (four little orange block agents): one word each. Voice: Lily.
+## Cast (all in the Claude Code mascot's toy language: block body, four legs, flat features; Arda 2026-12-07)
+- **CLAUDE**: the Claude Code mascot itself, the orange block. Small, calm, polite, dry. Voice: Sarah. No separate Claude spark.
+- **BLENDER**: a Blender-blue block whose face is the Blender logo (one big orange ring eye, three prongs). An old craftsman: proud, gruff, secretly sentimental. Voice: George.
+- **CHATGPT**: a cream-white block with the OpenAI knot standing on its head. Smooth and eager, always offering a shortcut. Voice: Chris.
+- **GROK**: a black block with white eyes, angry brows and a hard white slash across its face. Loud, "edgy", breaks things. Voice: Liam.
+- **THE CREW**: Claude's sub-agents, four half-size copies of Claude. One word each. Voice: Lily.
 
 ## Script
 1. **Cold open.** BLENDER slams a paper sign on the desk: NO VIDEO MODELS.
@@ -26,14 +26,14 @@ Set: a desk at 3 AM (lamp, monitor, mug, sticky notes). Everything rendered in B
    GROK: "Step aside, grandpa. I'll make it edgy."
    He grabs the camera and spins it: the whole picture whips round and smears.
    BLENDER: "That's not edgy. That's motion sickness."
-4. CLAUDE, small, from behind the mug.
+4. CLAUDE, from behind the mug.
    CLAUDE: "Hi. Before I touch anything... could I read your manual?"
    Silence. Everyone turns.
    BLENDER: "...Nobody reads the manual."
    CLAUDE: "It's really good."
    BLENDER's eye glistens: "Thank you."
 5. CLAUDE: "I'll need a crew."
-   Four little orange agents pop out of a box.
+   Four half-size copies of Claude pop out of a box: its sub-agents.
    CREW, one each: "Code." "Lights." "Camera." "Review."
 6. **Montage on the beat.** Boxes snap into a little character; desk planks slide in under her feet; a lamp swings on; the camera rides a rail. BLENDER watches, impressed. GROK and CHATGPT peek in from the side.
 7. REVIEW agent: "She's shaking."
