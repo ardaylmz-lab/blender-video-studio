@@ -136,21 +136,21 @@ def grok(name, loc):
     black = T.plastic("MAT_grok_black", "#0B0B0D", rough=0.12, coat=1.0)
     ring_m = T.plastic("MAT_grok_ring", "#2B2E36", rough=0.22, coat=0.8)
     glow = principled("MAT_grok_glow", "#FFFFFF", 0.3, emission="#FFFFFF", emission_strength=5.0)
-    zc = 0.036
+    zc = 0.038
     logo = core.empty(f"RIG_{name}_logo", (0, 0, zc), parent=body)
     eye = core.empty(f"RIG_{name}_eye", (0, 0, 0), parent=logo)
     T.sphere(f"HERO_{name}_orb", 0.024, (0, 0, 0), black, eye, segs=48)
     pupil = core.empty(f"RIG_{name}_pupil", (0, -0.0225, 0.001), parent=eye)
     T.sphere(f"HERO_{name}_iris", 0.0062, (0, 0, 0), glow, pupil, scale=(0.75, 0.3, 1.35), segs=24)
     R = 0.034
-    _tapered_arc(f"HERO_{name}_ringA", R, 0.0052, 47, 217, ring_m, logo, (0, 0, 0), taper0=0.45, taper1=0.25)   # upper-left: opens at the top right
-    _tapered_arc(f"HERO_{name}_ringB", R, 0.0052, 227, 397, ring_m, logo, (0, 0, 0), taper0=0.25, taper1=0.45)  # lower-right
-    for ang, tip, nm in ((42, (0.062, 0, 0.060), "up"), (222, (-0.057, 0, -0.041), "down")):   # the two points grow out of the ring, as in the logo
-        a = math.radians(ang)
-        _spike(f"HERO_{name}_{nm}", (R * math.cos(a) * 0.96, 0, R * math.sin(a) * 0.96), tip, 0.0062, ring_m, logo)
-        T.sphere(f"HERO_{name}_{nm}_joint", 0.0060, (R * math.cos(a), 0, R * math.sin(a)), ring_m, logo, segs=24)
+    _tapered_arc(f"HERO_{name}_ringA", R, 0.0052, 53, 217, ring_m, logo, (0, 0, 0))        # a full circle, broken only where the slash crosses it
+    _tapered_arc(f"HERO_{name}_ringB", R, 0.0052, 233, 397, ring_m, logo, (0, 0, 0))
+    lo, hi = Vector((-0.044, 0, -0.044)), Vector((0.064, 0, 0.064))        # the slash: ONE straight blade through the middle, sharp at both ends
+    mid = Vector((0.0, 0.006, 0.0))                                          # passes just behind the sphere
+    for nm, tip in (("down", lo), ("up", hi)):
+        _spike(f"HERO_{name}_slash_{nm}", (0, 0, 0), tuple(tip), 0.0058, ring_m, core.empty(f"RIG_{name}_slash_{nm}", tuple(mid), parent=logo))
     for sx, s_ in ((-1, "L"), (1, "R")):
-        T.capsule(f"HERO_{name}_foot_{s_}", 0.0078, 0.010, (sx * 0.013, -0.004, 0.0078), black, r, rot=(math.pi / 2, 0, 0))
+        T.capsule(f"HERO_{name}_foot_{s_}", 0.0085, 0.010, (sx * 0.013, -0.004, 0.0085), black, r, rot=(math.pi / 2, 0, 0))
         sh = core.empty(f"RIG_{name}_arm_{s_}", (sx * 0.036, -0.002, zc - 0.004), parent=body)
         T.capsule(f"HERO_{name}_arm_{s_}", 0.0045, 0.012, (sx * 0.008, -0.002, -0.005), black, sh, rot=(0, sx * math.radians(55), 0))
     r["kind"], r["body"], r["eyes"], r["pupil"] = "grok", body.name, [eye.name], pupil.name
