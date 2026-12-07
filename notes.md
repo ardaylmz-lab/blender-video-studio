@@ -173,6 +173,13 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - `scripts/burn_subtitles.py`: cues from the TTS word timings, each sentence split into even chunks of at most 3 words, 56 px at 1080p, 72 px from the bottom (40 px was "too small" for Arda; v5), cream with a thin dark edge, hard on/off. Output `out/claude_whatever_it_takes_v4.mp4` (v3 picture and sound, re-encoded once).
 - Font: Source Serif 4 Regular (OFL), fetched from Google Fonts into `projects/claude-3am/art/fonts/` (GitHub is not reachable from this session).
 
+## New Claude spec ad direction: "Being Made" (2026-12-07)
+- Stakeholders rejected "Whatever It Takes": an ad meant to praise Claude spent its story on Claude running out of tokens.
+- Arda's new angle: the film is the proof (made with no AI video model; Claude drove Blender). Asked for deep research, 3-4 agents, a debate on hook/body/structure/CTA, then a script. No flattery; a story that ends in "wait, Claude can do this?"
+- Four lanes (tech/AI ad craft, audience and honest claims, demonstration/reveal story craft, copywriter concepts), then one debate round. All four chose "Being Made" (`projects/claude-made/script.md`); research and debate brief in `projects/claude-made/research/`.
+- Findings worth keeping: code-made Claude films are a crowded genre by Dec 2026, so "no video model" alone is not news; sceptics believe real logs, counts and before/after fixes; Blender community reacts badly to "replaces artists"; Blender logo only as a small credit; never reuse Anthropic's "Keep thinking" on a spec; label "Not commissioned by Anthropic".
+- My error, corrected: the research brief said Claude found the shaking and the camera spin itself; Arda saw both, Claude found the causes. Three agents built on the wrong fact; the script uses the true version.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
