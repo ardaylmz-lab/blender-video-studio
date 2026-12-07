@@ -96,47 +96,61 @@ def _arc(name, R, rr, a0, a1, mat, parent, loc, n=64, taper=0.0):
     return core._finish(name, bm, mat, True, parent, loc)
 
 
+def _rounded_box(name, size, radius, mat, parent, loc, seg=8):
+    o = core.box(name, size, loc, mat, bevel=radius, segments=seg, parent=parent)
+    return o
+
+
+def _tapered_arc(name, R, rr, a0, a1, mat, parent, loc, taper0=0.0, taper1=0.0, n=48):
+    """A flattened white ribbon bent into an arc (XZ plane, facing -Y); its ends taper to points like the Grok mark."""
+    bm = bmesh.new()
+    rings = []
+    for i in range(n + 1):
+        u = i / n
+        a = math.radians(a0 + (a1 - a0) * u)
+        w = rr * (1 - taper0 * max(0.0, 1 - u / 0.35)) * (1 - taper1 * max(0.0, (u - 0.65) / 0.35))
+        w = max(w, rr * 0.06)
+        cx, cz = R * math.cos(a), R * math.sin(a)
+        rings.append([bm.verts.new((cx + w * math.cos(b) * math.cos(a), 0.45 * rr * math.sin(b), cz + w * math.cos(b) * math.sin(a)))
+                      for b in [2 * math.pi * k / 12 for k in range(12)]])
+    for i in range(n):
+        for k in range(12):
+            bm.faces.new((rings[i][k], rings[i][(k + 1) % 12], rings[i + 1][(k + 1) % 12], rings[i + 1][k]))
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
+    return core._finish(name, bm, mat, True, parent, loc)
+
+
 def grok(name, loc):
-    """Grok, after the reference: a chunky glossy black orb with a glowing smile, a thick slate crescent hooding it,
-    a big flat blade out of its upper right, a cream 'x' sparkle, round black mitts and feet."""
+    """Grok as its app icon, per Arda: a closed, thick, glossy black rounded square; on its face the white Grok mark
+    (an open ring with hooked, tapering ends and a sharp diagonal slash); in the ring's centre a sphere holding one eye.
+    Little black feet and arms like the others."""
     r, body = _rig(name, loc)
-    black = T.plastic("MAT_grok_black", "#0E0E10", rough=0.22, coat=1.0)
-    slate = principled("MAT_grok_slate", "#3F4B61", 0.34, coat=0.4, coat_rough=0.1)
-    cream = T.plastic("MAT_grok_cream", "#EFE4D2", rough=0.35, coat=0.2)
-    glow = principled("MAT_grok_glow", "#FFFFFF", 0.3, emission="#FFFFFF", emission_strength=6.0)
-    zc = 0.038
-    T.sphere(f"HERO_{name}_orb", 0.038, (0, 0, zc), black, body, scale=(1, 0.92, 0.98), segs=48)
-    hood = _arc(f"HERO_{name}_hood", 0.041, 0.0105, 40, 215, slate, body, (0, 0.006, zc), taper=0.35)     # crescent over the top-left
-    hood.rotation_euler.y = math.radians(-8)
-    bm = bmesh.new()                                                     # the blade: a flat tapered wedge
-    L_, W_, T_ = 0.075, 0.024, 0.007
-    pts = [(0, -W_ / 2), (L_ * 0.82, -W_ / 2), (L_, W_ * 0.55), (0, W_ / 2)]
-    vs = [[bm.verts.new((x, y, z)) for x, z in pts] for y in (-T_ / 2, T_ / 2)]
+    black = T.plastic("MAT_grok_black", "#0B0B0D", rough=0.16, coat=1.0)
+    white = T.plastic("MAT_grok_white", "#F4F4F2", rough=0.25, coat=0.6)
+    glass = principled("MAT_grok_glass", "#16171B", 0.08, coat=1.0, coat_rough=0.02)
+    glow = principled("MAT_grok_glow", "#FFFFFF", 0.3, emission="#FFFFFF", emission_strength=5.0)
+    S, Dp = 0.084, 0.036
+    zc = 0.004 + S / 2
+    _rounded_box(f"HERO_{name}_tile", (S, Dp, S), 0.022, black, body, (0, 0, zc))
+    face = core.empty(f"RIG_{name}_face", (0, -Dp / 2 - 0.0008, zc), parent=body)
+    R = 0.0215
+    _tapered_arc(f"HERO_{name}_ringA", R, 0.0038, 58, 212, white, face, (0, 0, 0), taper0=0.9, taper1=0.0)      # upper-left half, opening at the top right
+    _tapered_arc(f"HERO_{name}_ringB", R, 0.0038, 232, 392, white, face, (0, 0, 0), taper0=0.0, taper1=0.9)     # lower-right half
+    bm = bmesh.new()                                                     # the slash: a long blade, sharp at both ends, lower left to upper right
+    pts = [(-0.040, 0.0), (-0.004, -0.0042), (0.040, 0.0), (-0.004, 0.0042)]
+    vs = [[bm.verts.new((x, y, z)) for x, z in pts] for y in (-0.0012, 0.0012)]
     bm.faces.new(vs[0][::-1]); bm.faces.new(vs[1])
     for k in range(4):
         bm.faces.new((vs[0][k], vs[0][(k + 1) % 4], vs[1][(k + 1) % 4], vs[1][k]))
-    blade = core._finish(f"HERO_{name}_blade", bm, slate, False, body, (0.016, 0.010, zc + 0.012))
-    blade.rotation_euler.y = math.radians(-42)
-    core.add_bevel(blade, 0.0015, 2)
-    x = core.empty(f"RIG_{name}_x", (-0.030, -0.020, zc + 0.026), parent=body)                       # the sparkle sticker
-    for a in (45, -45):
-        b = core.box(f"HERO_{name}_x", (0.016, 0.004, 0.0045), (0, 0, 0), cream, bevel=0.0019, segments=4, parent=x)
-        b.rotation_euler.y = math.radians(a)
-    x.rotation_euler.x = math.radians(-12)
-    mouth = core.empty(f"RIG_{name}_mouth", (0.002, -0.0345, zc - 0.006), parent=body)              # glowing D-shaped smile
-    bm = bmesh.new()
-    rad_, n_ = 0.0125, 24
-    ring = [bm.verts.new((rad_ * math.cos(math.pi + math.pi * k / n_), 0, rad_ * 0.85 * math.sin(math.pi + math.pi * k / n_))) for k in range(n_ + 1)]
-    bm.faces.new(ring)
-    sm = core._finish(f"HERO_{name}_smile", bm, glow, False, mouth)
-    sm.rotation_euler.x = math.radians(-8)
-    eyes = []
-    for sx, s_ in ((-1, "L"), (1, "R")):                                  # small glowing eyes, squash to blink
-        e = core.empty(f"RIG_{name}_eye_{s_}", (sx * 0.0115, -0.0352, zc + 0.012), parent=body)
-        T.sphere(f"HERO_{name}_eye_{s_}", 0.0034, (0, 0, 0), glow, e, scale=(1, 0.3, 1.45), segs=16)
-        eyes.append(e)
-    for sx, s_ in ((-1, "L"), (1, "R")):                                  # mitts and feet
-        T.sphere(f"HERO_{name}_mitt_{s_}", 0.0115, (sx * 0.043, -0.008, zc - 0.014), black, body, scale=(0.9, 0.9, 1.0))
-        T.sphere(f"HERO_{name}_foot_{s_}", 0.0135, (sx * 0.018, -0.006, 0.0095), black, r, scale=(1.0, 1.2, 0.72))
-    r["kind"], r["body"], r["eyes"], r["mouth"] = "grok", body.name, [e.name for e in eyes], mouth.name
+    slash = core._finish(f"HERO_{name}_slash", bm, white, False, face, (0.002, -0.0010, 0.002))
+    slash.rotation_euler.y = math.radians(-45)
+    eye = core.empty(f"RIG_{name}_eye", (0, -0.006, 0), parent=face)      # the sphere in the middle, one eye inside it
+    T.sphere(f"HERO_{name}_orb", 0.0135, (0, 0, 0), glass, eye, scale=(1, 0.85, 1), segs=40)
+    pupil = core.empty(f"RIG_{name}_pupil", (0, -0.0113, 0.0008), parent=eye)
+    T.sphere(f"HERO_{name}_iris", 0.0045, (0, 0, 0), glow, pupil, scale=(0.8, 0.3, 1.4), segs=24)
+    for sx, s_ in ((-1, "L"), (1, "R")):
+        T.capsule(f"HERO_{name}_foot_{s_}", 0.0075, 0.010, (sx * 0.020, -0.004, 0.0075), black, r, rot=(math.pi / 2, 0, 0))
+        sh = core.empty(f"RIG_{name}_arm_{s_}", (sx * (S / 2 - 0.002), 0, zc - 0.006), parent=body)
+        T.capsule(f"HERO_{name}_arm_{s_}", 0.0048, 0.014, (sx * 0.009, 0, -0.006), black, sh, rot=(0, sx * math.radians(55), 0))
+    r["kind"], r["body"], r["eyes"], r["pupil"] = "grok", body.name, [eye.name], pupil.name
     return r

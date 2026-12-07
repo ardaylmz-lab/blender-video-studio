@@ -12,7 +12,7 @@ Set: a desk at 3 AM (lamp, monitor, mug, sticky notes). Everything rendered in B
 - **CLAUDE**: the Claude Code mascot itself, the orange block. Calm, polite, dry. Voice: Sarah. No separate Claude spark.
 - **BLENDER**: the Blender logo in glossy orange; its circle is one big eyeball with a blue iris. An old craftsman: proud, gruff, secretly sentimental. Voice: George.
 - **CHATGPT**: the OpenAI knot in glossy white, big eyes in the middle, little arms and feet. Smooth and eager, always offering a shortcut. Voice: Chris.
-- **GROK**: after Arda's reference: a chunky glossy black orb with a glowing smile and small glowing eyes, a thick slate crescent over its head, a big flat blade out of its upper right, a cream "x" sparkle, round black mitts and feet. Loud, "edgy", breaks things. Voice: Liam.
+- **GROK**: per Arda (2026-12-07, after his icon reference): a closed, thick, glossy black rounded square with the white Grok mark on its face (open ring, sharp diagonal slash); in the ring's centre a dark glass sphere holding one glowing eye. Little black arms and feet. Loud, "edgy", breaks things. Voice: Liam.
 - **THE CREW**: Claude's sub-agents, four half-size copies of Claude. One word each. Voice: Lily.
 
 ## Script
