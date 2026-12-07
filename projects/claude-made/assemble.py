@@ -17,7 +17,8 @@ CL = range(s7 + T["layers"]["clay"][0], s7 + T["layers"]["clay"][1] + 1)
 WR = range(s7 + T["layers"]["wire"][0], s7 + T["layers"]["wire"][1] + 1)
 POST = sorted(os.listdir(os.path.join(P, "out", "post")))
 CARDS = sorted(os.listdir(os.path.join(P, "endcard", "frames")), key=lambda n: int(n.split(".")[0]))
-TOTAL = N3D + len(POST) + len(CARDS)
+HEAD = 10                                                  # open mid-action: the first piece is already arriving, the note half typed
+TOTAL = N3D - HEAD + len(POST) + len(CARDS)
 SR = 48000
 
 
@@ -40,7 +41,7 @@ n = int(TOTAL / FPS * SR)
 mix = np.zeros((n, 2), np.float32)
 mus = decode(os.path.join(P, "audio", "music_v2.mp3"))[:n]
 t = np.arange(len(mus)) / SR
-sec = lambda f: f / FPS
+sec = lambda f: (f - HEAD) / FPS
 shot = {s["name"]: s["film_start"] for s in T["shots"]}
 ramp = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1)
 env = 0.55 * ramp(t, 0.0, 0.8)
@@ -57,7 +58,7 @@ for e in json.load(open(os.path.join(P, "audio", "events.json"))):
     s = cache.setdefault(e["sfx"], decode(os.path.join(P, "audio", "sfx", e["sfx"] + ".mp3")))
     i = int(sec(e["film_frame"]) * SR)
     k = min(len(s), n - i)
-    if k > 0:
+    if k > 0 and i >= 0:
         mix[i:i + k] += s[:k] * e["gain"]
 wav = os.path.join(P, "audio", "mix.wav")
 raw_wav = wav + ".raw.wav"
@@ -79,6 +80,8 @@ k = 0
 for f, img in enumerate(frames(beauty)):
     if f >= N3D:
         break
+    if f < HEAD:
+        continue
     if f in CL and f - CL.start < len(cl):
         img = cl[f - CL.start]
     elif f in WR and f - WR.start < len(wr):
@@ -88,7 +91,7 @@ for f, img in enumerate(frames(beauty)):
         o = np.asarray(Image.open(ovp).convert("RGBA"), np.float32) / 255
         img = (img.astype(np.float32) * (1 - o[..., 3:]) + o[..., :3] * 255 * o[..., 3:]).astype(np.uint8)
     enc.stdin.write(np.ascontiguousarray(img).tobytes()); k += 1
-assert k == N3D, f"3D frames: got {k}, need {N3D}"
+assert k == N3D - HEAD, f"3D frames: got {k}, need {N3D - HEAD}"
 for name in POST:
     enc.stdin.write(np.asarray(Image.open(os.path.join(P, "out", "post", name)).convert("RGB")).tobytes())
 for name in CARDS:

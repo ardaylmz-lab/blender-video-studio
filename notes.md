@@ -180,6 +180,12 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Findings worth keeping: code-made Claude films are a crowded genre by Dec 2026, so "no video model" alone is not news; sceptics believe real logs, counts and before/after fixes; Blender community reacts badly to "replaces artists"; Blender logo only as a small credit; never reuse Anthropic's "Keep thinking" on a spec; label "Not commissioned by Anthropic".
 - My error, corrected: the research brief said Claude found the shaking and the camera spin itself; Arda saw both, Claude found the causes. Three agents built on the wrong fact; the script uses the true version.
 
+## "Being Made" v1 delivered (2026-12-07)
+- `projects/claude-made/out/being_made_v1.mp4` (not in git): 42.0 s, 1080p. 718 3D frames (first 10 trimmed so it opens mid-action) + clay/wire layer drop + code layer + the conversation + Claude card + spec card. No dialogue; notes and Claude's replies on screen, all English. Every code line on screen is verbatim from `film.py` (the fix diff is the real one from `projects/claude-3am/film.py`, commit 3182801).
+- Render: 4x RTX PRO 6000, median 2.0 s/frame, 498 s for beauty + passes. That box (c37db54c) finished and uploaded, then auto-paused (its cost not read back, about 55). I checked it with a second box (58.47) because the session restarted and the first box reported "ended: idle"; the result was already uploaded. Lesson: check the result URL before assuming a box failed.
+- Music: ElevenLabs `music_v2` ignores a section plan (`composition_plan` only works on `music_v1`), and even v1 did not follow the planned quiet section. The structure (stutter during the shaking, near-silence at the edge, swell at the reveal) is imposed in the mix with a gain envelope in `assemble.py`.
+- On-screen notes are written as Arda's direction but were not typed by him in a session; the code is real. Told him; offered to swap in notes he types.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
