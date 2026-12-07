@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"SS4";src:url("../art/fonts/SourceSerif4-Regular.ttf")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+body{font-family:"Noto Sans","Liberation Sans",sans-serif;color:#ECE8DF}
+.mono{font-family:"JetBrains Mono",monospace}
+/* overlay mode: notes over the 3D picture */
+#ov{position:absolute;left:0;right:0;top:64px;display:flex;justify-content:center}
+.col{width:940px;display:flex;flex-direction:column;gap:20px}
+.note{align-self:flex-end;background:rgba(48,46,43,.92);border-radius:22px;padding:16px 24px;font-size:31px;line-height:1.35;box-shadow:0 6px 30px rgba(0,0,0,.35);white-space:pre}
+.reply{display:flex;gap:16px;align-items:flex-start}
+.reply img{width:30px;height:30px;margin-top:6px;flex:none}
+.rtext{font-family:"SS4",serif;font-size:30px;line-height:1.35;color:#F3EFE6;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.code{margin-top:12px;background:rgba(18,18,17,.9);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 20px;font-size:21px;line-height:1.55;white-space:pre;color:#D9D4C9;box-shadow:0 6px 30px rgba(0,0,0,.35)}
+.k{color:#D97757}.s{color:#A8C98A}.n{color:#9DB7E8}.del{color:#E28B7E}.add{color:#9BCB8B}.c{color:#7E7A72}
+.caret{display:inline-block;width:3px;height:1.1em;background:#ECE8DF;vertical-align:-0.18em;margin-left:2px}
+/* thread mode: the whole conversation, Claude-style */
+#th{position:absolute;inset:0;background:#1A1918}
+.side{position:absolute;left:0;top:0;bottom:0;width:300px;background:#201F1E;border-right:1px solid #2E2D2B;padding:22px 22px}
+.side h2{font-family:"SS4",serif;font-size:27px;font-weight:600;margin-bottom:30px;display:flex;gap:12px;align-items:center}
+.side h2 img{width:26px}
+.nav div{margin:18px 0;font-size:19px;color:#CFCAC0}
+.sec{color:#8F8B82;font-size:16px;margin:36px 0 10px}.it{padding:10px 12px;border-radius:9px;font-size:18px;white-space:nowrap;overflow:hidden;color:#CFCAC0}.it.on{background:#33312F;color:#ECE8DF}
+.top{position:absolute;left:300px;right:0;top:0;height:56px;border-bottom:1px solid #2A2927;display:flex;align-items:center;padding:0 26px;font-size:19px;color:#CFCAC0}
+.scroll{position:absolute;left:300px;right:0;top:57px;bottom:150px;overflow:hidden}
+.inner{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.tcol{width:900px;display:flex;flex-direction:column;gap:26px;padding:40px 0 60px}
+.tcol .note{box-shadow:none;background:#302E2B;font-size:24px;border-radius:18px;padding:12px 20px}
+.tcol .rtext{font-size:24px;text-shadow:none}.tcol .reply img{width:24px;height:24px;margin-top:4px}
+.tcol .code{font-size:17px;box-shadow:none;background:#141413}
+.box{position:absolute;left:calc(300px + (100% - 300px - 900px)/2);width:900px;bottom:42px;height:92px;background:#262524;border:1px solid #3B3936;border-radius:20px;padding:18px 22px;color:#77736B;font-size:20px}
+.dim{position:absolute;inset:0;background:rgba(14,13,12,0)}
+.endline{position:absolute;left:0;right:0;top:470px;text-align:center;font-family:"SS4",serif;font-size:64px;color:#F5F1E8;opacity:0;letter-spacing:-.5px}
+/* code layer: the picture's last layer before the conversation */
+#cd{position:absolute;inset:0;background:#0E0E0D;padding:70px 120px;font-size:25px;line-height:1.5;white-space:pre;color:#CFC9BE;overflow:hidden}
+</style></head><body><div id="ov"></div><div id="th" style="display:none"></div><div id="cd" class="mono" style="display:none"></div>
+<script>
+const SP='<img src="../art/claude_symbol.svg">';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// Every line of code below is copied verbatim from projects/claude-made/film.py, except the two diff lines in R3,
+// which are the real fix from projects/claude-3am/film.py (commit 3182801).
+const EX={
+ N1:{note:"a small orange agent. alone on a desk. 3 AM.",prose:"Building her.",code:['lead = mascot.agent("lead", (0, 0, DZ), "plain")','for i, piece in enumerate(pieces(lead)):','    snap(piece, start=4 + 6 * i)']},
+ N2:{note:"give her somewhere to go. make it warm.",prose:"A desk under her feet, and a lamp.",code:['for k, plank in enumerate(planks):','    plank["arrive"] = first_frame_she_reaches(k)','warm.data.energy = 26.0 * on']},
+ N3:{note:"she's shaking.",prose:"Found it: a random value changed between render machines. Fixed.",code:['-    d["v"] *= 1.0 + 0.012 * math.sin(film * 0.21 + (hash(nm) % 7))','+PH = {"lead": 0, "prof": 3, "cool": 5, "captain": 8}'],diff:true},
+ N4:{note:"she needs a team.",prose:"Three more.",code:['for kind in ("prof", "cool", "captain"):','    team.append(mascot.agent(kind, SPOT[kind], kind))']},
+};
+function hl(line,diff){
+ if(diff) return `<span class="${line[0]=='-'?'del':'add'}">${esc(line)}</span>`;
+ let h=esc(line);
+ h=h.replace(/(&quot;|")([^"]*)(")/g,'<span class="s">"$2"</span>');
+ h=h.replace(/\b(for|in)\b/g,'<span class="k">$1</span>');
+ h=h.replace(/\b(\d+\.?\d*)\b/g,'<span class="n">$1</span>');
+ return h;
+}
+function codeBlock(lines,chars,diff){ // reveal `chars` characters across the lines
+ let left=chars,out=[];
+ for(const l of lines){ if(left<=0)break; const t=l.slice(0,left); left-=l.length+1; out.push(hl(t,diff)); }
+ return out.join('\n');
+}
+function exchange(id,p){ // p: {nc: note chars, pc: prose chars, cc: code chars, caret}
+ const e=EX[id], tot=e.code.join('\n').length;
+ let h=`<div class="note">${esc(e.note.slice(0,p.nc))}${p.caret?'<span class="caret"></span>':''}</div>`;
+ if(p.pc>0) h+=`<div class="reply">${SP}<div><div class="rtext">${esc(e.prose.slice(0,p.pc))}</div>`+(p.cc>0?`<div class="code mono">${codeBlock(e.code,p.cc,e.diff)}</div>`:'')+`</div></div>`;
+ return h;
+}
+window.overlay=(n,f)=>{ // one note from the film's NOTES list at film frame f
+ document.getElementById('th').style.display='none';document.getElementById('cd').style.display='none';
+ const ov=document.getElementById('ov'); ov.style.display='flex';
+ const e=EX[n.id], c=x=>Math.max(0,Math.min(1,x));
+ const nt=c((f-n.type[0])/(n.type[1]-n.type[0])), rt=c((f-n.reply[0])/(n.reply[1]-n.reply[0]));
+ const nc=Math.round(e.note.length*nt), prose=e.prose.length, codeLen=e.code.join('\n').length;
+ const pc=Math.round(prose*c(rt/0.35)), cc=Math.round(codeLen*c((rt-0.3)/0.7));
+ const op=1-c((f-n.out[0])/(n.out[1]-n.out[0]));
+ ov.innerHTML=`<div class="col" style="opacity:${op}">${exchange(n.id,{nc,pc,cc,caret:nt<1&&(f%12<7)})}</div>`;
+};
+window.thread=(scroll,endA,dimA)=>{ // whole conversation; scroll 0 = bottom (latest), 1 = top (first message)
+ document.getElementById('ov').style.display='none';document.getElementById('cd').style.display='none';
+ const th=document.getElementById('th'); th.style.display='block';
+ if(!th.dataset.built){
+  th.innerHTML=`<div class="side"><h2><img src="../art/claude_symbol.svg">Claude</h2><div class="nav"><div>New chat</div><div>Chats</div><div>Projects</div></div>
+  <div class="sec">Recents</div><div class="it on">Being made</div><div class="it">Office map from two videos</div><div class="it">Hotline: the deck</div><div class="it">Iterations film</div></div>
+  <div class="top">Being made</div><div class="scroll"><div class="inner" id="inn"><div class="tcol">${['N1','N2','N3','N4'].map(i=>exchange(i,{nc:999,pc:999,cc:9999})).join('')}</div></div></div>
+  <div class="box">Reply…</div><div class="dim" id="dim"></div><div class="endline" id="end">Every frame rendered from code Claude wrote.</div>`;
+  th.dataset.built=1;
+ }
+ const inn=document.getElementById('inn'), view=document.querySelector('.scroll').clientHeight, h=inn.scrollHeight;
+ const maxOff=Math.max(0,h-view); inn.style.top=(-maxOff*(1-scroll))+'px';
+ document.getElementById('dim').style.background=`rgba(14,13,12,${dimA})`;
+ document.getElementById('end').style.opacity=endA;
+};
+window.code=(k)=>{ // the code layer: real film.py, scrolling past fast
+ document.getElementById('ov').style.display='none';document.getElementById('th').style.display='none';
+ const cd=document.getElementById('cd'); cd.style.display='block';
+ if(!cd.dataset.src){ cd.dataset.src=1; cd.innerHTML=window.SRC.map(l=>hl(l,false)).join('\n'); }
+ cd.scrollTop=k*70;
+};
+</script></body></html>

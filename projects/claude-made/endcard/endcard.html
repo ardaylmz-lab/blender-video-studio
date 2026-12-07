@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"SS4";src:url("../art/fonts/SourceSerif4-Regular.ttf")}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;position:relative;font-family:"Noto Sans","Liberation Sans",sans-serif}
+#a,#b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#a{background:#E6DED0}#a img{width:600px}
+#b{background:#142426;color:#FAF7EE}
+#b .lock{display:flex;flex-direction:column;align-items:center}
+#b .lock p{font-size:24px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-bottom:28px}
+#b .lock img{width:430px}
+#b .nc{font-family:"SS4",serif;font-size:28px;opacity:.85;margin-top:54px}
+#b .cr{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:19px;line-height:1.7;opacity:.6;letter-spacing:.02em}
+</style></head><body>
+<div id="a"><img id="cl" src="../art/claude_logo.svg"></div>
+<div id="b"><div class="lock"><p>A spec ad by</p><img src="../art/valid_logo_cream.png"></div>
+<div class="nc">Not commissioned or endorsed by Anthropic.</div>
+<div class="cr">Directed in plain language by Arda (Valid) · Code, 3D and animation: Claude<br>Music and sound: ElevenLabs (AI audio) · Rendered in Blender · No video or image generation</div></div>
+<script>const f=+(new URLSearchParams(location.search).get('s')||0),A=72,c=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=c(x);return x*x*(3-2*x)};
+const a=document.getElementById('a'),b=document.getElementById('b');
+if(f<A){b.style.display='none';const t=f/(A-1);const im=document.getElementById('cl');im.style.opacity=sm(f/12);im.style.transform=`scale(${0.97+0.05*t})`;}
+else{a.style.display='none';b.style.transform=`scale(${1+0.025*(f-A)/95})`;}
+</script></body></html>

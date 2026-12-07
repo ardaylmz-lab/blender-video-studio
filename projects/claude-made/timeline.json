@@ -1,0 +1,148 @@
+{
+ "fps": 24,
+ "film_frames": 718,
+ "post": {
+  "code": 8,
+  "thread": 124,
+  "claude_card": 72,
+  "spec_card": 96
+ },
+ "layers": {
+  "clay": [
+   52,
+   59
+  ],
+  "wire": [
+   60,
+   69
+  ]
+ },
+ "notes": [
+  {
+   "id": "N1",
+   "note": "a small orange agent. alone on a desk. 3 AM.",
+   "type": [
+    2,
+    26
+   ],
+   "reply": [
+    24,
+    64
+   ],
+   "out": [
+    100,
+    112
+   ]
+  },
+  {
+   "id": "N2",
+   "note": "give her somewhere to go. make it warm.",
+   "type": [
+    132,
+    150
+   ],
+   "reply": [
+    148,
+    178
+   ],
+   "out": [
+    236,
+    248
+   ]
+  },
+  {
+   "id": "N3",
+   "note": "she's shaking.",
+   "type": [
+    264,
+    272
+   ],
+   "reply": [
+    280,
+    302
+   ],
+   "out": [
+    336,
+    348
+   ]
+  },
+  {
+   "id": "N4",
+   "note": "she needs a team.",
+   "type": [
+    474,
+    484
+   ],
+   "reply": [
+    482,
+    516
+   ],
+   "out": [
+    578,
+    590
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "S1",
+   "n": 72,
+   "film_start": 0
+  },
+  {
+   "name": "S2",
+   "n": 60,
+   "film_start": 72
+  },
+  {
+   "name": "S3a",
+   "n": 60,
+   "film_start": 132
+  },
+  {
+   "name": "S3b",
+   "n": 60,
+   "film_start": 192
+  },
+  {
+   "name": "S4a",
+   "n": 52,
+   "film_start": 252
+  },
+  {
+   "name": "S4b",
+   "n": 44,
+   "film_start": 304
+  },
+  {
+   "name": "S5a",
+   "n": 52,
+   "film_start": 348
+  },
+  {
+   "name": "S5b",
+   "n": 72,
+   "film_start": 400
+  },
+  {
+   "name": "S6a",
+   "n": 56,
+   "film_start": 472
+  },
+  {
+   "name": "S6b",
+   "n": 64,
+   "film_start": 528
+  },
+  {
+   "name": "S6c",
+   "n": 56,
+   "film_start": 592
+  },
+  {
+   "name": "S7",
+   "n": 70,
+   "film_start": 648
+  }
+ ]
+}
