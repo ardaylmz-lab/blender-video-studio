@@ -120,37 +120,38 @@ def _tapered_arc(name, R, rr, a0, a1, mat, parent, loc, taper0=0.0, taper1=0.0, 
     return core._finish(name, bm, mat, True, parent, loc)
 
 
+def _spike(name, p0, p1, r0, mat, parent):
+    """A round cone from p0 (radius r0) to a sharp point at p1, in the XZ plane at y=0."""
+    p0, p1 = Vector(p0), Vector(p1)
+    d = p1 - p0
+    o = core.cylinder(name, r0, d.length, tuple((p0 + p1) / 2), mat, segments=24, radius_top=0.0002, parent=parent)
+    o.rotation_euler = Vector((0, 0, 1)).rotation_difference(d).to_euler()
+    return o
+
+
 def grok(name, loc):
-    """Grok as its app icon, per Arda: a closed, thick, glossy black rounded square; on its face the white Grok mark
-    (an open ring with hooked, tapering ends and a sharp diagonal slash); in the ring's centre a sphere holding one eye.
-    Little black feet and arms like the others."""
+    """Grok as its logo in 3D, per Arda: a glossy black sphere in the middle with a white eye inside it; around it only
+    the logo's open ring; and the logo's two sharp points, one up to the right, one down to the left. Little arms and feet."""
     r, body = _rig(name, loc)
-    black = T.plastic("MAT_grok_black", "#0B0B0D", rough=0.16, coat=1.0)
-    white = T.plastic("MAT_grok_white", "#F4F4F2", rough=0.25, coat=0.6)
-    glass = principled("MAT_grok_glass", "#16171B", 0.08, coat=1.0, coat_rough=0.02)
+    black = T.plastic("MAT_grok_black", "#0B0B0D", rough=0.12, coat=1.0)
+    ring_m = T.plastic("MAT_grok_ring", "#2B2E36", rough=0.22, coat=0.8)
     glow = principled("MAT_grok_glow", "#FFFFFF", 0.3, emission="#FFFFFF", emission_strength=5.0)
-    S, Dp = 0.084, 0.036
-    zc = 0.004 + S / 2
-    _rounded_box(f"HERO_{name}_tile", (S, Dp, S), 0.022, black, body, (0, 0, zc))
-    face = core.empty(f"RIG_{name}_face", (0, -Dp / 2 - 0.0008, zc), parent=body)
-    R = 0.0215
-    _tapered_arc(f"HERO_{name}_ringA", R, 0.0038, 58, 212, white, face, (0, 0, 0), taper0=0.9, taper1=0.0)      # upper-left half, opening at the top right
-    _tapered_arc(f"HERO_{name}_ringB", R, 0.0038, 232, 392, white, face, (0, 0, 0), taper0=0.0, taper1=0.9)     # lower-right half
-    bm = bmesh.new()                                                     # the slash: a long blade, sharp at both ends, lower left to upper right
-    pts = [(-0.040, 0.0), (-0.004, -0.0042), (0.040, 0.0), (-0.004, 0.0042)]
-    vs = [[bm.verts.new((x, y, z)) for x, z in pts] for y in (-0.0012, 0.0012)]
-    bm.faces.new(vs[0][::-1]); bm.faces.new(vs[1])
-    for k in range(4):
-        bm.faces.new((vs[0][k], vs[0][(k + 1) % 4], vs[1][(k + 1) % 4], vs[1][k]))
-    slash = core._finish(f"HERO_{name}_slash", bm, white, False, face, (0.002, -0.0010, 0.002))
-    slash.rotation_euler.y = math.radians(-45)
-    eye = core.empty(f"RIG_{name}_eye", (0, -0.006, 0), parent=face)      # the sphere in the middle, one eye inside it
-    T.sphere(f"HERO_{name}_orb", 0.0135, (0, 0, 0), glass, eye, scale=(1, 0.85, 1), segs=40)
-    pupil = core.empty(f"RIG_{name}_pupil", (0, -0.0113, 0.0008), parent=eye)
-    T.sphere(f"HERO_{name}_iris", 0.0045, (0, 0, 0), glow, pupil, scale=(0.8, 0.3, 1.4), segs=24)
+    zc = 0.036
+    logo = core.empty(f"RIG_{name}_logo", (0, 0, zc), parent=body)
+    eye = core.empty(f"RIG_{name}_eye", (0, 0, 0), parent=logo)
+    T.sphere(f"HERO_{name}_orb", 0.024, (0, 0, 0), black, eye, segs=48)
+    pupil = core.empty(f"RIG_{name}_pupil", (0, -0.0225, 0.001), parent=eye)
+    T.sphere(f"HERO_{name}_iris", 0.0062, (0, 0, 0), glow, pupil, scale=(0.75, 0.3, 1.35), segs=24)
+    R = 0.034
+    _tapered_arc(f"HERO_{name}_ringA", R, 0.0052, 62, 205, ring_m, logo, (0, 0, 0), taper0=0.92, taper1=0.15)   # upper-left: opens at the top right
+    _tapered_arc(f"HERO_{name}_ringB", R, 0.0052, 240, 382, ring_m, logo, (0, 0, 0), taper0=0.15, taper1=0.92)  # lower-right
+    a = math.radians(205)                                                     # the tail: off the ring's lower-left end, down to a point
+    _spike(f"HERO_{name}_down", (R * math.cos(a), 0, R * math.sin(a)), (-0.056, 0, -0.030), 0.0052, ring_m, logo)
+    b = math.radians(45)                                                      # the slash: from beside the sphere up past the ring to a point
+    _spike(f"HERO_{name}_up", (0.026 * math.cos(b) - 0.004, 0, 0.026 * math.sin(b) - 0.004), (0.060, 0, 0.060), 0.0050, ring_m, logo)
     for sx, s_ in ((-1, "L"), (1, "R")):
-        T.capsule(f"HERO_{name}_foot_{s_}", 0.0075, 0.010, (sx * 0.020, -0.004, 0.0075), black, r, rot=(math.pi / 2, 0, 0))
-        sh = core.empty(f"RIG_{name}_arm_{s_}", (sx * (S / 2 - 0.002), 0, zc - 0.006), parent=body)
-        T.capsule(f"HERO_{name}_arm_{s_}", 0.0048, 0.014, (sx * 0.009, 0, -0.006), black, sh, rot=(0, sx * math.radians(55), 0))
+        T.capsule(f"HERO_{name}_foot_{s_}", 0.0078, 0.010, (sx * 0.013, -0.004, 0.0078), black, r, rot=(math.pi / 2, 0, 0))
+        sh = core.empty(f"RIG_{name}_arm_{s_}", (sx * 0.036, -0.002, zc - 0.004), parent=body)
+        T.capsule(f"HERO_{name}_arm_{s_}", 0.0045, 0.012, (sx * 0.008, -0.002, -0.005), black, sh, rot=(0, sx * math.radians(55), 0))
     r["kind"], r["body"], r["eyes"], r["pupil"] = "grok", body.name, [eye.name], pupil.name
     return r
