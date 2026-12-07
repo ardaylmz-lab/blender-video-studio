@@ -1,0 +1,239 @@
+{
+ "fps": 24,
+ "scenes": [
+  {
+   "id": "A",
+   "start": 0,
+   "end": 96,
+   "holes": [
+    {
+     "src": "beauty",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "from": 640,
+     "rate": 0.25,
+     "loop": 40,
+     "blur": 14,
+     "dim": 0.55
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "start": 96,
+   "end": 288,
+   "holes": [
+    {
+     "src": "film",
+     "x": 900,
+     "y": 262,
+     "w": 900,
+     "h": 506,
+     "from": 0,
+     "rate": 1,
+     "loop": 192
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "start": 288,
+   "end": 528,
+   "holes": [
+    {
+     "src": "film",
+     "x": 1000,
+     "y": 262,
+     "w": 800,
+     "h": 450,
+     "from": 0,
+     "rate": 1,
+     "loop": 240
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "start": 528,
+   "end": 768,
+   "holes": [
+    {
+     "src": "wire",
+     "x": 120,
+     "y": 330,
+     "w": 540,
+     "h": 304,
+     "from": 0,
+     "rate": 0.2,
+     "loop": 10
+    },
+    {
+     "src": "clay",
+     "x": 690,
+     "y": 330,
+     "w": 540,
+     "h": 304,
+     "from": 0,
+     "rate": 0.2,
+     "loop": 8
+    },
+    {
+     "src": "beauty",
+     "x": 1260,
+     "y": 330,
+     "w": 540,
+     "h": 304,
+     "from": 690,
+     "rate": 0.2,
+     "loop": 10
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "start": 768,
+   "end": 1056,
+   "holes": [
+    {
+     "src": "old",
+     "x": 120,
+     "y": 250,
+     "w": 800,
+     "h": 450,
+     "from": 300,
+     "rate": 1,
+     "loop": 36
+    },
+    {
+     "src": "new",
+     "x": 1000,
+     "y": 250,
+     "w": 800,
+     "h": 450,
+     "from": 344,
+     "rate": 1,
+     "loop": 36
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "start": 1056,
+   "end": 1248,
+   "holes": [
+    {
+     "src": "beauty",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "from": 560,
+     "rate": 0.5,
+     "loop": 60,
+     "blur": 18,
+     "dim": 0.72
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "start": 1248,
+   "end": 1416,
+   "holes": []
+  },
+  {
+   "id": "H",
+   "start": 1416,
+   "end": 1488,
+   "holes": []
+  }
+ ],
+ "jitter": {
+  "old": [
+   1.43,
+   1.61,
+   1.81,
+   5.75,
+   3.14,
+   5.55,
+   3.32,
+   3.4,
+   5.84,
+   6.46,
+   1.6,
+   6.15,
+   1.53,
+   1.81,
+   6.52,
+   1.45,
+   1.79,
+   1.47,
+   4.46,
+   3.14,
+   6.77,
+   7.5,
+   2.09,
+   1.25,
+   7.23,
+   2.0,
+   4.13,
+   3.59,
+   2.15,
+   5.3,
+   3.46,
+   1.07,
+   2.03,
+   3.31,
+   2.5,
+   1.02
+  ],
+  "new": [
+   0.78,
+   0.73,
+   2.96,
+   2.3,
+   1.63,
+   2.27,
+   0.91,
+   1.14,
+   2.55,
+   1.42,
+   1.12,
+   1.13,
+   2.43,
+   2.84,
+   1.56,
+   1.38,
+   1.2,
+   1.01,
+   1.84,
+   1.03,
+   1.04,
+   1.03,
+   1.74,
+   1.44,
+   1.32,
+   1.53,
+   1.35,
+   1.2,
+   1.12,
+   2.16,
+   2.44,
+   2.46,
+   1.74,
+   1.25,
+   0.95,
+   0.75
+  ]
+ },
+ "sources": {
+  "film": "../out/being_made_v1.mp4",
+  "beauty": "/tmp/claude-0/-home-user-blender-video-studio/281a95ab-21bb-5a6d-b3d9-0ccc66d21998/scratchpad/res11/beauty.mp4",
+  "clay": "/tmp/claude-0/-home-user-blender-video-studio/281a95ab-21bb-5a6d-b3d9-0ccc66d21998/scratchpad/res11/clay.mp4",
+  "wire": "/tmp/claude-0/-home-user-blender-video-studio/281a95ab-21bb-5a6d-b3d9-0ccc66d21998/scratchpad/res11/wire.mp4",
+  "old": "/tmp/claude-0/-home-user-blender-video-studio/281a95ab-21bb-5a6d-b3d9-0ccc66d21998/scratchpad/res7/film_3d.mp4",
+  "new": "/tmp/claude-0/-home-user-blender-video-studio/281a95ab-21bb-5a6d-b3d9-0ccc66d21998/scratchpad/res8/film_3d.mp4"
+ }
+}

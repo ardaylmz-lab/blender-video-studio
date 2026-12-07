@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"SS4";src:url("../art/fonts/SourceSerif4-Regular.ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+body{font-family:"Noto Sans","Liberation Sans",sans-serif;color:#ECE8DF}
+#stage{position:absolute;inset:0}
+.bg{position:absolute;inset:0;background:#141413}
+.hole{position:absolute;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.10)}
+.kick{position:absolute;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#D97757}
+.h{position:absolute;font-family:"SS4",serif;font-size:62px;line-height:1.12;letter-spacing:-.5px;color:#F5F1E8}
+.p{position:absolute;font-size:25px;line-height:1.5;color:#BDB7AC}
+.note{display:inline-block;background:#302E2B;border-radius:18px;padding:12px 22px;font-size:27px;margin:0 0 16px;color:#ECE8DF}
+.code{position:absolute;font-family:"JetBrains Mono",monospace;font-size:19px;line-height:1.55;white-space:pre;color:#A9A398;overflow:hidden}
+.code .hl{color:#F5F1E8;background:rgba(217,119,87,.22);display:inline-block;width:100%}
+.lab{position:absolute;font-size:22px;color:#CFC9BE;letter-spacing:.06em}
+.num{position:absolute;font-family:"SS4",serif;font-size:120px;color:#F5F1E8;letter-spacing:-2px}
+.cap{position:absolute;font-size:24px;color:#BDB7AC;line-height:1.4}
+.row{position:absolute;left:300px;right:300px;display:flex;gap:40px;font-size:30px;line-height:1.3;border-top:1px solid #2E2D2B;padding-top:22px}
+.row b{flex:0 0 330px;font-family:"SS4",serif;font-weight:400;color:#D97757}
+.row span{color:#ECE8DF}
+.del{color:#E28B7E}.add{color:#9BCB8B}
+</style></head><body><div id="stage"></div>
+<script>
+const SP=window.SPEC; // set by the renderer
+const c=x=>Math.max(0,Math.min(1,x)), sm=x=>{x=c(x);return x*x*(3-2*x)};
+const IN=(f,t0,d=12)=>sm((f-t0)/d);                    // ease in over d frames from t0
+const st=(o,dy=24)=>`opacity:${o};transform:translateY(${(1-o)*dy}px)`;
+function holes(sc){ // the page is opaque except where video windows go
+  let m='', r='';
+  for(const h of sc.holes){ if(h.w==1920) continue; r+=`<div class="hole" style="left:${h.x}px;top:${h.y}px;width:${h.w}px;height:${h.h}px"></div>`; }
+  // mask: an SVG path covering the page with rectangular holes
+  const rects=sc.holes.filter(h=>h.w<1920).map(h=>`M${h.x},${h.y} h${h.w} v${h.h} h${-h.w} z`).join(' ');
+  if(sc.holes.some(h=>h.w==1920)) return r;
+  m=`<svg width="1920" height="1080" style="position:absolute;inset:0"><path fill="#141413" fill-rule="evenodd" d="M0,0 h1920 v1080 h-1920 z ${rects}"/></svg>`;
+  return m+r;
+}
+window.draw=(f)=>{
+  const sc=SP.scenes.find(s=>f>=s.start&&f<s.end)||SP.scenes[SP.scenes.length-1], l=f-sc.start, n=sc.end-sc.start;
+  const out=1-IN(f,sc.end-10,10);                      // every scene fades its type out at the end
+  let h=holes(sc);
+  if(sc.id=='A'){
+    h+=`<div class="kick" style="left:0;right:0;top:400px;text-align:center;${st(IN(l,6)*out)}">How it was made</div>
+        <div class="h" style="left:0;right:0;top:450px;text-align:center;font-size:84px;${st(IN(l,14)*out)}">“Being Made”</div>
+        <div class="p" style="left:0;right:0;top:580px;text-align:center;${st(IN(l,26)*out)}">A 42-second film, built and rendered from code.</div>`;
+  }
+  if(sc.id=='B'){
+    const notes=["a small orange agent. alone on a desk. 3 AM.","give her somewhere to go. make it warm.","she's shaking.","she needs a team."];
+    h+=`<div class="kick" style="left:120px;top:250px;${st(IN(l,4)*out)}">1 · Direction</div>
+        <div class="h" style="left:120px;top:296px;width:720px;${st(IN(l,10)*out)}">It started as<br>four sentences.</div>
+        <div style="position:absolute;left:120px;top:470px;width:740px">${notes.map((t,i)=>`<div style="${st(IN(l,30+i*30)*out,14)}"><span class="note">${t}</span></div>`).join('')}</div>
+        <div class="p" style="left:120px;top:820px;width:720px;font-size:22px;${st(IN(l,150)*out)}">Plain language. No storyboard, no 3D software opened by a person.</div>`;
+  }
+  if(sc.id=='C'){
+    const L=window.SRC, hi=L.findIndex(x=>x.startsWith('lead = mascot.agent')), top=Math.max(0,hi-12), sc_=sm(l/170);
+    const first=Math.round(top+5*sc_), lines=L.slice(Math.max(0,first),first+28).map((x,i)=>{const k=Math.max(0,first)+i;return k>=hi&&k<=hi+2?`<span class="hl">${x.replace(/&/g,'&amp;').replace(/</g,'&lt;')||' '}</span>`:x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}).join('\n');
+    h+=`<div class="kick" style="left:120px;top:120px;${st(IN(l,4)*out)}">2 · Code</div>
+        <div class="h" style="left:120px;top:166px;width:820px;font-size:54px;${st(IN(l,10)*out)}">Claude wrote the code that builds every shot.</div>
+        <div class="code" style="left:120px;top:330px;width:820px;height:440px;${st(IN(l,20)*out,0)}">${lines}</div>
+        <div class="cap" style="left:120px;top:800px;width:820px;${st(IN(l,60)*out)}"><b style="color:#F5F1E8;font-weight:400">496 lines</b> for this film, on a <b style="color:#F5F1E8;font-weight:400">1,750-line</b> 3D library Claude built and reused across four films.</div>
+        <div class="lab" style="left:1000px;top:730px;${st(IN(l,30)*out)}">The highlighted lines build her, one piece at a time.</div>`;
+  }
+  if(sc.id=='D'){
+    const labs=[["Geometry","bevelled boxes, about 20 per character"],["Light","a lamp, a cool fill, nothing else"],["Final","path-traced in Blender"]];
+    h+=`<div class="kick" style="left:120px;top:150px;${st(IN(l,4)*out)}">3 · Render</div>
+        <div class="h" style="left:120px;top:196px;${st(IN(l,10)*out)}">Every frame is a 3D render.</div>
+        ${labs.map((t,i)=>`<div class="lab" style="left:${120+570*i}px;top:660px;${st(IN(l,24+i*16)*out)}"><span style="color:#F5F1E8">${t[0]}</span><br><span style="font-size:19px;color:#9E988D">${t[1]}</span></div>`).join('')}
+        <div class="p" style="left:120px;top:820px;width:1680px;${st(IN(l,90)*out)}">Rendered in Blender on rented GPUs. No video model and no image generator: every pixel comes from the 3D scene.</div>`;
+  }
+  if(sc.id=='E'){
+    const J=SP.jitter, k=Math.min(J.old.length, Math.floor(l/1.0)%(J.old.length+1)), W=1680, H=130, X=120, Y=760, mx=8;
+    const path=a=>a.slice(0,Math.max(2,Math.min(a.length,Math.floor(l*0.6)))).map((v,i)=>`${i?'L':'M'}${(X+i*W/(a.length-1)).toFixed(1)},${(Y+H-v/mx*H).toFixed(1)}`).join(' ');
+    h+=`<div class="kick" style="left:120px;top:110px;${st(IN(l,4)*out)}">4 · Review</div>
+        <div class="h" style="left:120px;top:150px;font-size:52px;${st(IN(l,10)*out)}">A person saw her shaking. Claude found why.</div>
+        <div class="lab" style="left:120px;top:710px;${st(IN(l,20)*out)}">Before</div><div class="lab" style="left:1000px;top:710px;${st(IN(l,20)*out)}">After</div>
+        <svg width="1920" height="1080" style="position:absolute;inset:0;opacity:${IN(l,40)*out}"><line x1="${X}" y1="${Y+H}" x2="${X+W}" y2="${Y+H}" stroke="#3A3835"/>
+          <path d="${path(J.old)}" fill="none" stroke="#E28B7E" stroke-width="3"/><path d="${path(J.new)}" fill="none" stroke="#9BCB8B" stroke-width="3"/></svg>
+        <div class="cap" style="left:120px;top:905px;width:1680px;font-size:22px;${st(IN(l,60)*out)}">Change between neighbouring frames in the same shot (lower is smoother), measured on the real renders. Cause: four machines rendered the film, and a random value differed on each, so every frame got a slightly different pose.
+        <span class="del" style="font-family:'JetBrains Mono',monospace;font-size:18px"> − hash(nm) % 7</span><span class="add" style="font-family:'JetBrains Mono',monospace;font-size:18px">  + PH = {"lead": 0, "prof": 3, …}</span></div>`;
+  }
+  if(sc.id=='F'){
+    const cnt=(v,t0)=>Math.round(v*sm((l-t0)/30));
+    const items=[[cnt(718,6),"","frames rendered, 1080p"],["2.0","s","median per frame, per GPU"],[cnt(6,30),"min","on four rented GPUs"],["0","","frames from a video or image model"]];
+    h+=`<div class="kick" style="left:120px;top:180px;${st(IN(l,2)*out)}">5 · Numbers</div>`+
+      items.map((t,i)=>`<div class="num" style="left:${120+(i%2)*860}px;top:${250+Math.floor(i/2)*300}px;${st(IN(l,6+i*18)*out)}">${t[0]}<span style="font-size:56px;margin-left:10px">${t[1]}</span></div>
+        <div class="cap" style="left:${124+(i%2)*860}px;top:${400+Math.floor(i/2)*300}px;${st(IN(l,14+i*18)*out)}">${t[2]}</div>`).join('');
+  }
+  if(sc.id=='G'){
+    const rows=[["A person","the brief and the notes, in plain language"],["Claude","story, code, 3D, animation, camera, edit, the review of every render"],["ElevenLabs","music and sound effects (AI audio)"],["Blender","the renderer"]];
+    h+=`<div class="bg"></div><div class="kick" style="left:300px;top:200px;${st(IN(l,2)*out)}">Who did what</div>`+
+      rows.map((r,i)=>`<div class="row" style="top:${280+i*120}px;${st(IN(l,8+i*14)*out)}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+  }
+  if(sc.id=='H'){
+    h+=`<div class="bg" style="background:#E6DED0"></div>
+        <img src="../art/claude_logo.svg" style="position:absolute;left:660px;top:400px;width:600px;opacity:${IN(l,0,10)}">
+        <div style="position:absolute;left:0;right:0;top:620px;text-align:center;color:#3D3A35;font-size:22px;letter-spacing:.06em;opacity:${IN(l,16)}">A spec ad by Valid · Not commissioned or endorsed by Anthropic</div>`;
+  }
+  document.getElementById('stage').innerHTML=h;
+};
+</script></body></html>
