@@ -26,7 +26,8 @@ const [html, spec, src, outd, n] = process.argv.slice(2);
  for(let f=0;f<+n;f++){ await p.evaluate(f=>window.draw(f), f); await p.screenshot({path:`${outd}/${String(f).padStart(4,'0')}.png`, omitBackground:true}); }
  await b.close(); })();
 """)
-subprocess.run(["node", js, os.path.join(D, "proof.html"), os.path.join(D, "spec.json"), os.path.join(P, "film.py"), pages, str(TOTAL)], check=True)
+if len(os.listdir(pages)) < TOTAL:
+    subprocess.run(["node", js, os.path.join(D, "proof.html"), os.path.join(D, "spec.json"), os.path.join(P, "film.py"), pages, str(TOTAL)], check=True)
 print("pages", len(os.listdir(pages)))
 
 # 2. the source frames each window needs
@@ -48,11 +49,11 @@ for src, ks in need.items():
     assert len(arr) == len(ks), (src, len(arr), len(ks))
     for k, a in zip(ks, arr):
         cache[(src, k)] = Image.fromarray(a)
-print("source frames", len(cache))
+print("source frames", len(cache), flush=True)
 
 # 3. composite and encode
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                        "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", os.path.join(work, "silent.mp4")], stdin=subprocess.PIPE)
+                        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", os.path.join(work, "silent.mp4")], stdin=subprocess.PIPE)
 memo = {}
 for f in range(TOTAL):
     sc = next(s for s in spec["scenes"] if s["start"] <= f < s["end"])
@@ -73,6 +74,8 @@ for f in range(TOTAL):
     page = Image.open(os.path.join(pages, f"{f:04d}.png")).convert("RGBA")
     canvas = Image.alpha_composite(canvas.convert("RGBA"), page).convert("RGB")
     enc.stdin.write(canvas.tobytes())
+    if f % 100 == 0:
+        print("frame", f, flush=True)
 enc.stdin.close(); enc.wait()
 
 # 4. sound: a calm bed, whooshes on scene changes
