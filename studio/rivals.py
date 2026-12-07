@@ -143,12 +143,12 @@ def grok(name, loc):
     pupil = core.empty(f"RIG_{name}_pupil", (0, -0.0225, 0.001), parent=eye)
     T.sphere(f"HERO_{name}_iris", 0.0062, (0, 0, 0), glow, pupil, scale=(0.75, 0.3, 1.35), segs=24)
     R = 0.034
-    _tapered_arc(f"HERO_{name}_ringA", R, 0.0052, 62, 205, ring_m, logo, (0, 0, 0), taper0=0.92, taper1=0.15)   # upper-left: opens at the top right
-    _tapered_arc(f"HERO_{name}_ringB", R, 0.0052, 240, 382, ring_m, logo, (0, 0, 0), taper0=0.15, taper1=0.92)  # lower-right
-    a = math.radians(205)                                                     # the tail: off the ring's lower-left end, down to a point
-    _spike(f"HERO_{name}_down", (R * math.cos(a), 0, R * math.sin(a)), (-0.056, 0, -0.030), 0.0052, ring_m, logo)
-    b = math.radians(45)                                                      # the slash: from beside the sphere up past the ring to a point
-    _spike(f"HERO_{name}_up", (0.026 * math.cos(b) - 0.004, 0, 0.026 * math.sin(b) - 0.004), (0.060, 0, 0.060), 0.0050, ring_m, logo)
+    _tapered_arc(f"HERO_{name}_ringA", R, 0.0052, 47, 217, ring_m, logo, (0, 0, 0), taper0=0.45, taper1=0.25)   # upper-left: opens at the top right
+    _tapered_arc(f"HERO_{name}_ringB", R, 0.0052, 227, 397, ring_m, logo, (0, 0, 0), taper0=0.25, taper1=0.45)  # lower-right
+    for ang, tip, nm in ((42, (0.062, 0, 0.060), "up"), (222, (-0.057, 0, -0.041), "down")):   # the two points grow out of the ring, as in the logo
+        a = math.radians(ang)
+        _spike(f"HERO_{name}_{nm}", (R * math.cos(a) * 0.96, 0, R * math.sin(a) * 0.96), tip, 0.0062, ring_m, logo)
+        T.sphere(f"HERO_{name}_{nm}_joint", 0.0060, (R * math.cos(a), 0, R * math.sin(a)), ring_m, logo, segs=24)
     for sx, s_ in ((-1, "L"), (1, "R")):
         T.capsule(f"HERO_{name}_foot_{s_}", 0.0078, 0.010, (sx * 0.013, -0.004, 0.0078), black, r, rot=(math.pi / 2, 0, 0))
         sh = core.empty(f"RIG_{name}_arm_{s_}", (sx * 0.036, -0.002, zc - 0.004), parent=body)
