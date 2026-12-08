@@ -186,6 +186,16 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - Music: ElevenLabs `music_v2` ignores a section plan (`composition_plan` only works on `music_v1`), and even v1 did not follow the planned quiet section. The structure (stutter during the shaking, near-silence at the edge, swell at the reveal) is imposed in the mix with a gain envelope in `assemble.py`.
 - On-screen notes are written as Arda's direction but were not typed by him in a session; the code is real. Told him; offered to swap in notes he types.
 
+## "No Shortcuts" (2026-12-07/08) — projects/no-shortcuts
+- Rejected "Being Made" (boring, no story) -> dialogue comedy after Arda's reference: AI logos as toy characters at the 3 AM desk.
+  Cast: Claude = Claude Code mascot (no extra spark); ChatGPT knot, Blender eye-logo, Grok (black sphere, white eye, full ring broken
+  only by ONE straight slash behind the sphere — took 6 rounds, see art/lineup_v*.png), 4 half-size crew mascots.
+- Voices ElevenLabs eleven_v4 (Sarah/George/Chris/Liam/Lily); sfx via sound-generation; music music_v2 (92 s).
+- film.py builds 26 shots from script.json, 2026 frames 1080x1920; post.py does word-by-word Inter Black captions (speaker colour),
+  the rainbow-subtitles gag (Unifont, per-letter colours; per-letter \frz scattered it — don't), Claude-chat outro, end card, mix (-15 LUFS).
+- GPU: 4x RTX PRO 6000 often fails to start (start_failed after ~15 min, no charge). A box that starts while this session's worker
+  restarts sits idle and bills until auto-pause (35 credits lost once). Render ~5 s/frame/GPU at the look preset.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
