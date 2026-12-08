@@ -26,7 +26,7 @@ COL = {"claude": "#FF8A4C", "blender": "#5AB0FF", "chatgpt": "#7FE3BE", "grok": 
 
 def ass_col(h, a=0):
     h = h.lstrip("#")
-    return f"&H{a:02X}{h[4:6]}{h[2:4]}{h[0:2]}".upper()
+    return f"&H{a:02X}{h[4:6]}{h[2:4]}{h[0:2]}&".upper()
 
 
 def ts(t):
@@ -88,13 +88,14 @@ g0 = l25["film_time"] + w25[-1][2] + 0.25
 w26 = json.load(open(os.path.join(P, "audio", "lines", "L26_mouth.json")))["words"]
 g1 = l26["film_time"] + [w for w in w26 if not w[0].startswith("[")][0][1]
 RAIN = ["#FF3B3B", "#FF9F1C", "#FFE14D", "#4CE06A", "#38B6FF", "#8C5BFF", "#FF5BD1"]
-msg = "~*~ EPIC  SUBTITLES  BY  CHATGPT ~*~"
 parts, k = [], 0
-for ch in msg:
-    if ch == " ":
-        parts.append(" "); continue
-    rot = (-9, 7, -4, 11, -6, 3)[k % 6]; sz = (118, 96, 132, 104, 124, 90)[k % 6]
-    parts.append(f"{{\\c{ass_col(RAIN[k % 7])}\\frz{rot}\\fs{sz}}}{ch}"); k += 1
+for word in ("~EPIC~", "SUBTITLES", "\\N", "by", "ChatGPT!!"):
+    if word == "\\N":
+        parts.append("\\N"); continue
+    for ch in word:
+        sz = (120, 96, 134, 104, 126, 92)[k % 6]
+        parts.append(f"{{\\c{ass_col(RAIN[k % 7])}\\fs{sz}}}{ch}"); k += 1
+    parts.append(" ")
 events = [e for e in events if not (g0 <= e[0] < g1)]
 events.append((g0, g1, "R", "{\\fad(0,0)\\t(0,120,\\fscx108\\fscy108)\\t(120,260,\\fscx100\\fscy100)}" + "".join(parts)))
 for i, e in enumerate(events):                               # a normal caption never shows under the rainbow one
