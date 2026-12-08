@@ -26,16 +26,15 @@ window.draw=(mode,f)=>{
  const R=document.getElementById('r');
  if(mode=='outro'){
   const o=k=>`opacity:${sm((f-k)/10)};transform:translateY(${(1-sm((f-k)/10))*20}px)`;
-  R.innerHTML=`<div class="ui"></div><div class="top"><img src="../../claude-made/art/claude_symbol.svg">No Shortcuts</div>
+  R.innerHTML=`<svg width="1080" height="1920" style="position:absolute;inset:0"><defs><mask id="m"><rect width="1080" height="1920" fill="#fff"/><rect x="48" y="560" width="984" height="984" rx="28" fill="#000"/></mask></defs><rect width="1080" height="1920" fill="#1A1918" mask="url(#m)"/></svg><div class="top"><img src="../../claude-made/art/claude_symbol.svg">No Shortcuts</div>
    <div class="bub" style="${o(0)}">Make the film. No video models. Only Blender.</div>
-   <div class="rep" style="${o(10)}"><img src="../../claude-made/art/claude_symbol.svg"><span>Done. Every frame rendered in Blender.</span></div>
-   <svg width="1080" height="1920" style="position:absolute;inset:0"><path fill="#1A1918" fill-rule="evenodd" d="M0,0 h1080 v1920 h-1080 z M48,560 h984 v984 h-984 z"/></svg>
+   <div class="rep" style="${o(10)}"><img src="../../claude-made/art/claude_symbol.svg"><span>Here it is.</span></div>
    <div class="card" style="background:transparent"></div>
    <div class="cap" style="${o(14)}"><span><b>no_shortcuts.mp4</b> · 1080 × 1920</span><span>rendered, not generated</span></div>
    <div class="box">Reply…</div>
    <div style="position:absolute;inset:0;background:rgba(14,13,12,${0.78*sm((f-44)/14)})"></div>
-   <div class="line" style="top:760px;font-size:68px;line-height:1.15;${o(50)}">Every frame rendered in Blender.</div>
-   <div class="line" style="top:960px;font-size:68px;line-height:1.15;${o(62)}">Every line of code written by Claude.</div>`;
+   <div class="line" style="top:760px;font-size:64px;line-height:1.15;${o(50)}">Every frame<br>rendered in Blender.</div>
+   <div class="line" style="top:1000px;font-size:64px;line-height:1.15;${o(62)}">Every line of code<br>written by Claude.</div>`;
  }
  if(mode=='card'){
   if(f<60){R.innerHTML=`<div class="end a"><img src="../../claude-made/art/claude_logo.svg" style="opacity:${sm(f/12)};transform:scale(${0.97+0.05*f/59})"></div>`;}
