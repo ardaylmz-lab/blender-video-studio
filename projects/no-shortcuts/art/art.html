@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0}body{width:850px;height:520px;overflow:hidden}
+.sign{width:850px;height:520px;background:#F4EFE4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Inter","Noto Sans",sans-serif;font-weight:900;color:#17181A;position:relative}
+.sign h1{font-size:118px;line-height:.95;text-align:center;letter-spacing:-2px}
+.sign .x{position:absolute;inset:26px;border:10px solid #C8341F;border-radius:22px}
+.man{width:500px;height:680px;background:#1E2A3A;color:#F4EFE4;font-family:"Inter",sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:50px 44px;box-sizing:border-box}
+.man h1{font-weight:900;font-size:66px;line-height:1}.man p{font-size:26px;opacity:.75}.man .o{width:120px;height:120px;border-radius:50%;border:22px solid #E87D0D;box-sizing:border-box}
+.note{width:700px;height:700px;background:#F6D84A;display:flex;flex-direction:column;justify-content:center;padding:60px;box-sizing:border-box;font-family:"Liberation Serif",serif;font-style:italic;color:#2A2410}
+.note h1{font-size:140px;font-weight:700;line-height:1}.note p{font-size:64px;margin-top:40px}
+</style></head><body><div id="r"></div><script>
+const s=new URLSearchParams(location.search).get('s'),R=document.getElementById('r');
+if(s=='sign'){document.body.style.cssText='width:850px;height:520px';R.innerHTML='<div class="sign"><div class="x"></div><h1>NO VIDEO<br>MODELS</h1></div>';}
+if(s=='manual'){document.body.style.cssText='width:500px;height:680px';R.innerHTML='<div class="man"><div class="o"></div><div><h1>Blender<br>Manual</h1><p>Every page.</p></div></div>';}
+if(s=='note'){document.body.style.cssText='width:700px;height:700px';R.innerHTML='<div class="note"><h1>warmer.</h1><p>— Arda</p></div>';}
+</script></body></html>

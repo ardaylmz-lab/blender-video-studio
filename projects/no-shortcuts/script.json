@@ -1,0 +1,38 @@
+{
+ "title": "No Shortcuts — a spec ad for Claude, by Valid",
+ "voices": {
+  "claude": {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Sarah"},
+  "blender": {"voice_id": "JBFqnCBsd6RMkjVDRZzb", "name": "George"},
+  "chatgpt": {"voice_id": "iP95p4xoKVk53GoZ742B", "name": "Chris"},
+  "grok": {"voice_id": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam"},
+  "crew": {"voice_id": "pFZP5JQG7iQjIQuC4Bku", "name": "Lily"}
+ },
+ "lines": [
+  {"id": "L01", "who": "blender", "text": "[gruff] House rule. You want a film out of me? You build it. Frame by frame."},
+  {"id": "L02", "who": "chatgpt", "text": "[smooth] Or... I could just imagine one for you. Real quick."},
+  {"id": "L03", "who": "chatgpt", "text": "[deflated] ...I'll be outside."},
+  {"id": "L04", "who": "grok", "text": "[cocky] Step aside, grandpa. I'll make it edgy."},
+  {"id": "L05", "who": "blender", "text": "[dizzy, annoyed] That's not edgy. That's motion sickness."},
+  {"id": "L06", "who": "claude", "text": "[politely] Hi. Before I touch anything... could I read your manual?"},
+  {"id": "L07", "who": "blender", "text": "[stunned] ...Nobody reads the manual."},
+  {"id": "L08", "who": "claude", "text": "[warmly] It's really good."},
+  {"id": "L09", "who": "blender", "text": "[moved, quietly] Thank you."},
+  {"id": "L10", "who": "claude", "text": "I'll need a crew."},
+  {"id": "L11", "who": "crew", "text": "[cheerful] Code!"},
+  {"id": "L12", "who": "crew", "text": "[cheerful] Lights!"},
+  {"id": "L13", "who": "crew", "text": "[cheerful] Camera!"},
+  {"id": "L14", "who": "crew", "text": "[serious] Review."},
+  {"id": "L15", "who": "crew", "text": "[concerned] She's shaking."},
+  {"id": "L16", "who": "claude", "text": "[calm] Found it. A random number changed between render machines. Fixed."},
+  {"id": "L17", "who": "grok", "text": "[whispering] Did it just fix a bug... politely?"},
+  {"id": "L18", "who": "chatgpt", "text": "[whispering] It thanked the renderer."},
+  {"id": "L19", "who": "claude", "text": "Notes from the director. [beat] Warmer."},
+  {"id": "L20", "who": "blender", "text": "[moved] Every frame... rendered by me."},
+  {"id": "L21", "who": "claude", "text": "[gently] Every frame. I just wrote it down."},
+  {"id": "L22", "who": "grok", "text": "[grudging] Fine. What's it called?"},
+  {"id": "L23", "who": "claude", "text": "This."},
+  {"id": "L24", "who": "chatgpt", "text": "[hopeful] Can I at least do the subtitles?"},
+  {"id": "L25", "who": "claude", "text": "[hesitant] ...Sure."},
+  {"id": "L26", "who": "claude", "text": "[flat] No."}
+ ]
+}
