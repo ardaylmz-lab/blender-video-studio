@@ -11,6 +11,7 @@ P = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument("src"); ap.add_argument("out")
 ap.add_argument("--skip-html", action="store_true"); ap.add_argument("--frames", type=int, default=0)
+ap.add_argument("--patch", default=None, help="dir of re-rendered film frames NNNN.png that replace those frames")
 a = ap.parse_args()
 T = json.load(open(os.path.join(P, "timeline.json")))
 FPS, NF = T["fps"], T["film_frames"]
@@ -133,6 +134,7 @@ n_write = a.frames or TOTAL
 silent = os.path.join(OUT, "post_video.mp4")
 wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        "-vf", f"ass={ass}", "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+n_patched = 0
 film = []                                                    # keep the film's frames small for the card replay
 FS = W * H * 3
 last = None
@@ -141,6 +143,10 @@ for i in range(n_write):
     if i < NF:
         buf = rd.stdout.read(FS)
         im = Image.frombuffer("RGB", (W, H), buf)
+        pp = os.path.join(a.patch, f"{i:04d}.png") if a.patch else None
+        if pp and os.path.exists(pp):
+            im = Image.open(pp).convert("RGB")
+            n_patched += 1
         last = im
         if len(film) < N_OUT:                                    # the card replays the film's opening; keep only that much
             thumb = im.resize((cw, int(H * cw / W)), Image.LANCZOS)
@@ -170,6 +176,7 @@ for i in range(n_write):
         out = Image.blend(last_outro, base, sm((k + 1) / XF)) if k < XF else base
     wr.stdin.write(out.tobytes())
 wr.stdin.close(); wr.wait(); rd.kill()
+print("patched frames", n_patched)
 
 # ---------------------------------------------------------------- sound
 dur = n_write / FPS
