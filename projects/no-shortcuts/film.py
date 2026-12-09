@@ -367,8 +367,8 @@ def cam_state(sh, lf, n):
     if sh in ("S15a", "S15b", "S15c", "S15d"):
         k = "abcd".index(sh[-1])
         if k == 0:     # the crew typing on the keys
-            p = h(CREW_KEYS[1], 0.01)
-            return L(p + Vector((-0.10, -0.15, 0.04)), p + Vector((-0.06, -0.14, 0.035))), p + Vector((0.03, 0, 0)), 32, 4.0, p, 0
+            p = h(CREW_KEYS[1], 0.01)      # in front of the keyboard, clear of Claude's body (the old spot was inside it)
+            return L(p + Vector((0.07, -0.12, 0.03)), p + Vector((0.05, -0.10, 0.026))), p + Vector((-0.02, 0, 0)), 32, 4.0, p, 0
         if k == 1:     # the screen: the film being built
             sc = Vector((0, SY, ZC))
             return L(sc + Vector((0.10, -0.42, -0.02)), sc + Vector((0.05, -0.36, -0.01))), sc, 40, 5.6, sc, 0
