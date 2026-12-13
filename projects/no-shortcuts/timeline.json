@@ -1,6 +1,6 @@
 {
  "fps": 24,
- "film_frames": 2026,
+ "film_frames": 1560,
  "res": [
   1080,
   1920
@@ -8,367 +8,392 @@
  "shots": [
   {
    "name": "S01",
-   "n": 155,
+   "n": 109,
    "film_start": 0
   },
   {
    "name": "S02",
-   "n": 118,
-   "film_start": 155
+   "n": 47,
+   "film_start": 109
   },
   {
    "name": "S03",
-   "n": 28,
-   "film_start": 273
+   "n": 47,
+   "film_start": 156
   },
   {
    "name": "S04",
-   "n": 63,
-   "film_start": 301
+   "n": 41,
+   "film_start": 203
   },
   {
    "name": "S05",
-   "n": 95,
-   "film_start": 364
+   "n": 26,
+   "film_start": 244
   },
   {
    "name": "S06",
-   "n": 34,
-   "film_start": 459
+   "n": 69,
+   "film_start": 270
   },
   {
    "name": "S07",
-   "n": 97,
-   "film_start": 493
+   "n": 91,
+   "film_start": 339
   },
   {
    "name": "S08",
-   "n": 122,
-   "film_start": 590
+   "n": 30,
+   "film_start": 430
   },
   {
    "name": "S09",
-   "n": 24,
-   "film_start": 712
+   "n": 91,
+   "film_start": 460
   },
   {
    "name": "S10",
-   "n": 62,
-   "film_start": 736
+   "n": 47,
+   "film_start": 551
   },
   {
    "name": "S11",
-   "n": 56,
-   "film_start": 798
+   "n": 41,
+   "film_start": 598
   },
   {
    "name": "S12",
-   "n": 59,
-   "film_start": 854
+   "n": 28,
+   "film_start": 639
   },
   {
    "name": "S13",
-   "n": 57,
-   "film_start": 913
+   "n": 45,
+   "film_start": 667
   },
   {
    "name": "S14",
-   "n": 121,
-   "film_start": 970
+   "n": 64,
+   "film_start": 712
   },
   {
-   "name": "S15a",
-   "n": 22,
-   "film_start": 1091
-  },
-  {
-   "name": "S15b",
-   "n": 22,
-   "film_start": 1113
-  },
-  {
-   "name": "S15c",
-   "n": 22,
-   "film_start": 1135
-  },
-  {
-   "name": "S15d",
-   "n": 22,
-   "film_start": 1157
+   "name": "S15",
+   "n": 39,
+   "film_start": 776
   },
   {
    "name": "S16",
-   "n": 51,
-   "film_start": 1179
+   "n": 30,
+   "film_start": 815
   },
   {
    "name": "S17",
-   "n": 126,
-   "film_start": 1230
+   "n": 106,
+   "film_start": 845
   },
   {
-   "name": "S18",
-   "n": 125,
-   "film_start": 1356
+   "name": "S18a",
+   "n": 22,
+   "film_start": 951
+  },
+  {
+   "name": "S18b",
+   "n": 22,
+   "film_start": 973
+  },
+  {
+   "name": "S18c",
+   "n": 22,
+   "film_start": 995
+  },
+  {
+   "name": "S18d",
+   "n": 22,
+   "film_start": 1017
   },
   {
    "name": "S19",
-   "n": 100,
-   "film_start": 1481
+   "n": 47,
+   "film_start": 1039
   },
   {
    "name": "S20",
-   "n": 90,
-   "film_start": 1581
+   "n": 76,
+   "film_start": 1086
   },
   {
    "name": "S21",
-   "n": 74,
-   "film_start": 1671
+   "n": 101,
+   "film_start": 1162
   },
   {
    "name": "S22",
-   "n": 62,
-   "film_start": 1745
+   "n": 60,
+   "film_start": 1263
   },
   {
    "name": "S23",
-   "n": 67,
-   "film_start": 1807
+   "n": 70,
+   "film_start": 1323
   },
   {
    "name": "S24",
-   "n": 40,
-   "film_start": 1874
+   "n": 26,
+   "film_start": 1393
   },
   {
    "name": "S25",
-   "n": 70,
-   "film_start": 1914
+   "n": 56,
+   "film_start": 1419
   },
   {
    "name": "S26",
-   "n": 42,
-   "film_start": 1984
+   "n": 39,
+   "film_start": 1475
+  },
+  {
+   "name": "S27",
+   "n": 46,
+   "film_start": 1514
   }
  ],
  "lines": [
   {
    "id": "L01",
    "who": "blender",
-   "film_time": 0.5833333333333334
+   "film_time": 0.5
   },
   {
    "id": "L02",
    "who": "chatgpt",
-   "film_time": 6.958333333333333
+   "film_time": 4.958333333333333
   },
   {
    "id": "L03",
-   "who": "chatgpt",
-   "film_time": 12.625
+   "who": "blender",
+   "film_time": 6.583333333333333
   },
   {
    "id": "L04",
-   "who": "grok",
-   "film_time": 15.75
+   "who": "chatgpt",
+   "film_time": 8.541666666666666
   },
   {
    "id": "L05",
-   "who": "blender",
-   "film_time": 20.791666666666668
+   "who": "chatgpt",
+   "film_time": 11.416666666666666
   },
   {
    "id": "L06",
-   "who": "claude",
-   "film_time": 25.083333333333332
+   "who": "grok",
+   "film_time": 14.625
   },
   {
    "id": "L07",
    "who": "blender",
-   "film_time": 30.75
+   "film_time": 19.333333333333332
   },
   {
    "id": "L08",
    "who": "claude",
-   "film_time": 33.333333333333336
+   "film_time": 23.291666666666668
   },
   {
    "id": "L09",
    "who": "blender",
-   "film_time": 35.833333333333336
+   "film_time": 25.0
   },
   {
    "id": "L10",
    "who": "claude",
-   "film_time": 38.125
+   "film_time": 27.875
   },
   {
    "id": "L11",
-   "who": "crew",
-   "film_time": 40.5
+   "who": "chatgpt",
+   "film_time": 29.75
   },
   {
    "id": "L12",
-   "who": "crew",
-   "film_time": 41.666666666666664
+   "who": "blender",
+   "film_time": 32.5
   },
   {
    "id": "L13",
    "who": "crew",
-   "film_time": 42.916666666666664
+   "film_time": 35.291666666666664
   },
   {
    "id": "L14",
    "who": "crew",
-   "film_time": 44.0
+   "film_time": 36.375
   },
   {
    "id": "L15",
    "who": "crew",
-   "film_time": 49.375
+   "film_time": 37.5
   },
   {
    "id": "L16",
-   "who": "claude",
-   "film_time": 51.333333333333336
+   "who": "crew",
+   "film_time": 38.416666666666664
   },
   {
    "id": "L17",
-   "who": "grok",
-   "film_time": 56.583333333333336
+   "who": "crew",
+   "film_time": 43.541666666666664
   },
   {
    "id": "L18",
-   "who": "chatgpt",
-   "film_time": 59.583333333333336
+   "who": "claude",
+   "film_time": 45.333333333333336
   },
   {
    "id": "L19",
-   "who": "claude",
-   "film_time": 62.291666666666664
+   "who": "grok",
+   "film_time": 48.5
   },
   {
    "id": "L20",
-   "who": "blender",
-   "film_time": 66.29166666666667
+   "who": "chatgpt",
+   "film_time": 50.416666666666664
   },
   {
    "id": "L21",
+   "who": "blender",
+   "film_time": 52.708333333333336
+  },
+  {
+   "id": "L22",
    "who": "claude",
-   "film_time": 69.70833333333333
+   "film_time": 55.208333333333336
+  },
+  {
+   "id": "L23",
+   "who": "chatgpt",
+   "film_time": 59.291666666666664
   },
   {
    "id": "L24",
-   "who": "chatgpt",
-   "film_time": 72.875
+   "who": "claude",
+   "film_time": 61.541666666666664
   },
   {
    "id": "L25",
    "who": "claude",
-   "film_time": 75.375
-  },
-  {
-   "id": "L26",
-   "who": "claude",
-   "film_time": 78.16666666666667
-  },
-  {
-   "id": "L22",
-   "who": "grok",
-   "film_time": 79.83333333333333
-  },
-  {
-   "id": "L23",
-   "who": "claude",
-   "film_time": 82.75
+   "film_time": 63.166666666666664
   }
  ],
  "sfx": [
   {
-   "film_frame": 8,
+   "film_frame": 9,
    "sfx": "slam",
    "gain": 0.6
   },
   {
-   "film_frame": 155,
+   "film_frame": 109,
    "sfx": "slide",
+   "gain": 0.45
+  },
+  {
+   "film_frame": 250,
+   "sfx": "land",
+   "gain": 0.5
+  },
+  {
+   "film_frame": 255,
+   "sfx": "tap",
+   "gain": 0.45
+  },
+  {
+   "film_frame": 259,
+   "sfx": "land",
+   "gain": 0.45
+  },
+  {
+   "film_frame": 263,
+   "sfx": "tap",
    "gain": 0.4
   },
   {
-   "film_frame": 279,
-   "sfx": "tap",
-   "gain": 0.5
-  },
-  {
-   "film_frame": 287,
-   "sfx": "tap",
-   "gain": 0.5
-  },
-  {
-   "film_frame": 348,
+   "film_frame": 323,
    "sfx": "slide",
    "gain": 0.35
   },
   {
-   "film_frame": 374,
+   "film_frame": 349,
    "sfx": "land",
    "gain": 0.55
   },
   {
-   "film_frame": 461,
+   "film_frame": 432,
    "sfx": "whip",
    "gain": 0.6
   },
   {
-   "film_frame": 594,
-   "sfx": "peek",
+   "film_frame": 765,
+   "sfx": "land",
+   "gain": 0.6
+  },
+  {
+   "film_frame": 769,
+   "sfx": "tap",
+   "gain": 0.5
+  },
+  {
+   "film_frame": 819,
+   "sfx": "pop",
+   "gain": 0.5
+  },
+  {
+   "film_frame": 824,
+   "sfx": "pop",
+   "gain": 0.45
+  },
+  {
+   "film_frame": 829,
+   "sfx": "pop",
+   "gain": 0.45
+  },
+  {
+   "film_frame": 834,
+   "sfx": "pop",
+   "gain": 0.45
+  },
+  {
+   "film_frame": 951,
+   "sfx": "typing",
+   "gain": 0.35
+  },
+  {
+   "film_frame": 963,
+   "sfx": "pop",
    "gain": 0.3
   },
   {
-   "film_frame": 948,
+   "film_frame": 979,
    "sfx": "pop",
-   "gain": 0.5
+   "gain": 0.3
   },
   {
-   "film_frame": 952,
-   "sfx": "pop",
-   "gain": 0.45
-  },
-  {
-   "film_frame": 956,
-   "sfx": "pop",
-   "gain": 0.45
-  },
-  {
-   "film_frame": 960,
-   "sfx": "pop",
-   "gain": 0.45
-  },
-  {
-   "film_frame": 1091,
+   "film_frame": 995,
    "sfx": "typing",
-   "gain": 0.35
+   "gain": 0.3
   },
   {
-   "film_frame": 1135,
-   "sfx": "typing",
-   "gain": 0.35
+   "film_frame": 999,
+   "sfx": "pop",
+   "gain": 0.3
   },
   {
-   "film_frame": 1340,
+   "film_frame": 1011,
+   "sfx": "pop",
+   "gain": 0.3
+  },
+  {
+   "film_frame": 1146,
    "sfx": "fixed",
    "gain": 0.4
-  },
-  {
-   "film_frame": 1485,
-   "sfx": "slap",
-   "gain": 0.5
-  },
-  {
-   "film_frame": 2006,
-   "sfx": "whoosh",
-   "gain": 0.45
   }
  ]
 }

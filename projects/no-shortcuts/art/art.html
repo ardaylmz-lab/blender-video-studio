@@ -5,11 +5,17 @@
 .sign .x{position:absolute;inset:26px;border:10px solid #C8341F;border-radius:22px}
 .man{width:500px;height:680px;background:#1E2A3A;color:#F4EFE4;font-family:"Inter",sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:50px 44px;box-sizing:border-box}
 .man h1{font-weight:900;font-size:66px;line-height:1}.man p{font-size:26px;opacity:.75}.man .o{width:120px;height:120px;border-radius:50%;border:22px solid #E87D0D;box-sizing:border-box}
-.note{width:700px;height:700px;background:#F6D84A;display:flex;flex-direction:column;justify-content:center;padding:60px;box-sizing:border-box;font-family:"Liberation Serif",serif;font-style:italic;color:#2A2410}
-.note h1{font-size:140px;font-weight:700;line-height:1}.note p{font-size:64px;margin-top:40px}
+.brief{width:500px;height:680px;background:#F7F4EC;color:#1B1C1E;font-family:"Inter",sans-serif;padding:46px 44px;box-sizing:border-box}
+.brief h1{font-weight:900;font-size:58px;letter-spacing:-1px;border-bottom:6px solid #1B1C1E;padding-bottom:14px;margin-bottom:26px}
+.brief p{font-size:25px;line-height:1.35;margin:0 0 16px 0;position:relative;padding-left:34px}
+.brief p:before{content:"";position:absolute;left:0;top:10px;width:16px;height:16px;border:3px solid #1B1C1E;border-radius:3px}
+.brief p.k:before{background:#D97757;border-color:#D97757}
+.brief mark{background:#F4D35E}
+.chk{width:256px;height:256px;border-radius:50%;background:#3FA65A;display:flex;align-items:center;justify-content:center}
 </style></head><body><div id="r"></div><script>
 const s=new URLSearchParams(location.search).get('s'),R=document.getElementById('r');
 if(s=='sign'){document.body.style.cssText='width:850px;height:520px';R.innerHTML='<div class="sign"><div class="x"></div><h1>NO VIDEO<br>MODELS</h1></div>';}
 if(s=='manual'){document.body.style.cssText='width:500px;height:680px';R.innerHTML='<div class="man"><div class="o"></div><div><h1>Blender<br>Manual</h1><p>Every page.</p></div></div>';}
-if(s=='note'){document.body.style.cssText='width:700px;height:700px';R.innerHTML='<div class="note"><h1>warmer.</h1><p>— Arda</p></div>';}
+if(s=='brief'){document.body.style.cssText='width:500px;height:680px';R.innerHTML='<div class="brief"><h1>BRIEF</h1><p class="k">A short film.</p><p class="k"><mark>No video models.</mark></p><p class="k">Every frame rendered in Blender.</p><p class="k">Vertical, 9:16.</p><p class="k">Make them laugh.</p></div>';}
+if(s=='check'){document.body.style.cssText='width:256px;height:256px;background:transparent';R.innerHTML='<div class="chk"><svg width="150" height="150" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';}
 </script></body></html>

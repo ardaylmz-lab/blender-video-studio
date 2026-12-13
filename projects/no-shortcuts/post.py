@@ -52,12 +52,31 @@ def chunks(words, n=3):
     return out
 
 
+def spoken(words):
+    """Only the words that are said. Voice directions like [gruff] or (quietly) never reach the screen, even when the
+    alignment splits them over several words ("[eye", "glistens]")."""
+    out, depth = [], 0
+    for w in words:
+        t = w[0]
+        keep = ""
+        for ch in t:
+            if ch in "[(":
+                depth += 1
+            elif ch in "])":
+                depth = max(0, depth - 1)
+            elif depth == 0:
+                keep += ch
+        keep = keep.strip()
+        if keep and re.search(r"[A-Za-z0-9]", keep):
+            out.append([keep, w[1], w[2]])
+    return out
+
+
 lines = {l["id"]: l for l in T["lines"]}
 events = []                                                  # (start, end, text)
 cues = []
 for l in T["lines"]:
-    words = [w for w in json.load(open(os.path.join(P, "audio", "lines", l["id"] + "_mouth.json")))["words"] if not w[0].startswith("[")]
-    words = [[re.sub(r"\[[^\]]*\]", "", w[0]).strip(), w[1], w[2]] for w in words]
+    words = spoken(json.load(open(os.path.join(P, "audio", "lines", l["id"] + "_mouth.json")))["words"])
     words = [w for w in words if w[0]]
     gs = chunks(words)
     for k, g in enumerate(gs):
@@ -82,15 +101,14 @@ for c in cues:                                               # one event per wor
                 txt.append(word)
         events.append((st, en, "S", " ".join(txt)))
 
-# The gag: after "...Sure." (L25) ChatGPT's caption appears in a ridiculous rainbow font; Claude's "No." (L26) snaps it back.
-l25, l26 = lines["L25"], lines["L26"]
-w25 = json.load(open(os.path.join(P, "audio", "lines", "L25_mouth.json")))["words"]
-g0 = l25["film_time"] + w25[-1][2] + 0.25
-w26 = json.load(open(os.path.join(P, "audio", "lines", "L26_mouth.json")))["words"]
-g1 = l26["film_time"] + [w for w in w26 if not w[0].startswith("[")][0][1]
+# The gag: ChatGPT asked to do the subtitles; Claude starts "...Sur—" (L24) and before the word ends ChatGPT's caption is
+# already up in a ridiculous rainbow font, misspelled. Claude's "No." (L25) snaps the captions back to normal.
+l24, l25 = lines["L24"], lines["L25"]
+g0 = l24["film_time"] + 0.04
+g1 = l25["film_time"] + spoken(json.load(open(os.path.join(P, "audio", "lines", "L25_mouth.json")))["words"])[0][1]
 RAIN = ["#FF3B3B", "#FF9F1C", "#FFE14D", "#4CE06A", "#38B6FF", "#8C5BFF", "#FF5BD1"]
 parts, k = [], 0
-for word in ("~EPIC~", "SUBTITLES", "\\N", "by", "ChatGPT!!"):
+for word in ("~EPIC~", "\\N", "SUBTITELS!!"):
     if word == "\\N":
         parts.append("\\N"); continue
     for ch in word:
