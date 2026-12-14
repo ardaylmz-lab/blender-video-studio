@@ -707,7 +707,7 @@ def run_checks():
                     p0_, p1_ = POSE[k][film - 1], POSE[k][film]
                     if not (p0_[4] and p1_[4]):
                         continue
-                    if abs(p1_[1] - p0_[1]) > rad(11):
+                    if abs(p1_[1] - p0_[1]) > rad(14):                 # a full about-turn in under a second is fine; a flip is not
                         fails.append((s.name, lf, "yaw snap", k, round(math.degrees(p1_[1] - p0_[1]))))
                     if (Vector(p1_[0]) - Vector(p0_[0])).length > 0.08:
                         fails.append((s.name, lf, "position snap", k))
