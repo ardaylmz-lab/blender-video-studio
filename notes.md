@@ -196,6 +196,18 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - GPU: 4x RTX PRO 6000 often fails to start (start_failed after ~15 min, no charge). A box that starts while this session's worker
   restarts sits idle and bills until auto-pause (35 credits lost once). Render ~5 s/frame/GPU at the look preset.
 
+## "No Shortcuts" v2 cutdown (2026-12-13/14)
+- Arda on v1: cramped ("looks shot wide and cropped to vertical"), voice tags like (quietly) in captions, characters passing
+  through things, his name must not appear anywhere. ChatGPT = Codex type: runs ahead without a brief, fast and wrong;
+  Claude = step by step. He then supplied the cutdown script himself (in script.json; Notion page "No Shortcuts").
+- film.py: cameras are fitted to the subject (fr(): subject width / fill of the frame's short side), --aspect v|h renders
+  9:16 and 16:9 each framed for itself. --check fails the run on: camera or character inside anything, characters
+  overlapping, subject out of frame or too tight, subject occluded, another character as a foreground blob.
+- post.py: spoken() drops anything in [] or () even when split across words; --aspect h uses outro_h.html.
+- Delivered out/no_shortcuts_v2_vertical.mp4 and _horizontal.mp4 (75.4 s, -15.1 LUFS). Both 1560 frames, ~3 s/frame/GPU.
+- GPU: presigned upload URLs made the day before came back 400 ExpiredToken despite "24 h"; mint them right before the job.
+  A session restart while a box is starting loses nothing if the job is one self-contained script fetched by URL.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
