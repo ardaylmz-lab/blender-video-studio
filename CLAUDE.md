@@ -2,6 +2,7 @@
 
 Turns a plain-language brief into a finished 3D animated video rendered entirely from code (Blender 5.2 LTS, headless).
 Owner: Arda (Valid). Full seed brief: `docs/HANDOFF.md`. Decisions and Arda's likes/rejections: `notes.md` (keep it current).
+**New session: read `docs/PLAYBOOK.md` first** (how a film is made end to end, quality gates, GPU boxes, brand rules).
 
 ## Hard constraints
 - No AI video generation of any kind (no diffusion video, video-to-video, image-to-video). Every pixel comes from a renderer driven by code. Do not propose it.
@@ -27,6 +28,12 @@ Videos must always feel alive and continuous. No long static scenes.
 
 ## Valid videos
 Before writing any Valid video, read `docs/valid-video-logic.md`: the argument Valid makes and how it is told (diagnose, never sell; deadpan; logo says the rest). It is reasoning to apply, not a format to repeat.
+
+## Smooth motion and framing (Arda, 2026-12-13/14)
+- Nothing may look like a glitch: no snaps, no characters flicking between two looks, nothing passing through anything.
+  `film.py --check` must print `CHECKS OK` for every aspect ratio before a GPU render.
+- Frame each aspect ratio for itself (9:16 and 16:9 are both delivered); never crop one from the other. Leave air around characters.
+- Captions show spoken words only, never voice directions. Arda's name never appears on screen.
 
 ## Brand marks (Arda, 2026-12-02: "a logo must never look like this")
 - A logo is never upscaled, never cut out of a small raster, never shown soft. Use vector, or a raster at least 2x its on-screen size.
