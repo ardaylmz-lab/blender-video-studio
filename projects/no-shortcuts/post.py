@@ -12,13 +12,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("src"); ap.add_argument("out")
 ap.add_argument("--skip-html", action="store_true"); ap.add_argument("--frames", type=int, default=0)
 ap.add_argument("--patch", default=None, help="dir of re-rendered film frames NNNN.png that replace those frames")
+ap.add_argument("--aspect", default="v", choices=["v", "h"])
 a = ap.parse_args()
-T = json.load(open(os.path.join(P, "timeline.json")))
+HS = "_h" if a.aspect == "h" else ""
+T = json.load(open(os.path.join(P, f"timeline{HS}.json")))
 FPS, NF = T["fps"], T["film_frames"]
 W, H = T["res"]
 N_OUT, N_CARD, SHRINK, XF = 110, 140, 16, 6
 TOTAL = NF + N_OUT + N_CARD
-CARD = (48, 560, 984, 984)                                   # the hole in outro.html where the film plays
+CARD = (48, 560, 984, 984) if a.aspect == "v" else (440, 250, 1040, 585)   # the hole in outro(_h).html where the film plays
 OUT = os.path.join(P, "out")
 
 # ---------------------------------------------------------------- captions
@@ -112,7 +114,7 @@ for word in ("~EPIC~", "\\N", "SUBTITELS!!"):
     if word == "\\N":
         parts.append("\\N"); continue
     for ch in word:
-        sz = (120, 96, 134, 104, 126, 92)[k % 6]
+        sz = [int(x * (1.0 if a.aspect == "v" else 0.8)) for x in (120, 96, 134, 104, 126, 92)][k % 6]
         parts.append(f"{{\\c{ass_col(RAIN[k % 7])}\\fs{sz}}}{ch}"); k += 1
     parts.append(" ")
 events = [e for e in events if not (g0 <= e[0] < g1)]
@@ -121,13 +123,14 @@ for i, e in enumerate(events):                               # a normal caption 
     if e[2] == "S" and e[0] < g0 < e[1]:
         events[i] = (e[0], g0, e[2], e[3])
 
-ass = os.path.join(OUT, "captions.ass")
+ass = os.path.join(OUT, f"captions{HS}.ass")
+STY = {"v": ("82", "90,90,560", "40,40,540"), "h": ("64", "200,200,96", "60,60,90")}[a.aspect]
 os.makedirs(OUT, exist_ok=True)
 with open(ass, "w") as f:
     f.write(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nScaledBorderAndShadow: yes\nWrapStyle: 0\n\n[V4+ Styles]\n"
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            "Style: S,Inter Black,82,&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,0,0,1,6,3,2,90,90,560,1\n"
-            "Style: R,Unifont,110,&H00FFFFFF,&H00FFFFFF,&H00301050,&H90000000,0,0,0,0,100,100,2,0,1,7,4,2,40,40,540,1\n\n"
+            f"Style: S,Inter Black,{STY[0]},&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,0,0,1,6,3,2,{STY[1]},1\n"
+            f"Style: R,Unifont,110,&H00FFFFFF,&H00FFFFFF,&H00301050,&H90000000,0,0,0,0,100,100,2,0,1,7,4,2,{STY[2]},1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     for st, en, sty, tx in sorted(events):
         f.write(f"Dialogue: 0,{ts(st)},{ts(en)},{sty},,0,0,0,,{tx}\n")
@@ -135,7 +138,7 @@ print("caption events", len(events), "gag", round(g0, 2), round(g1, 2))
 
 # ---------------------------------------------------------------- 2D outro and card
 if not a.skip_html:
-    subprocess.run(["node", os.path.join(P, "screens", "render_outro.js"), str(N_OUT), str(N_CARD)], check=True)
+    subprocess.run(["node", os.path.join(P, "screens", "render_outro.js"), str(N_OUT), str(N_CARD), a.aspect], check=True)
 
 
 def sm(x):
@@ -149,7 +152,7 @@ def rgba(path):
 # ---------------------------------------------------------------- picture
 rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", a.src, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 n_write = a.frames or TOTAL
-silent = os.path.join(OUT, "post_video.mp4")
+silent = os.path.join(OUT, f"post_video{HS}.mp4")
 wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        "-vf", f"ass={ass}", "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
 n_patched = 0
@@ -172,7 +175,7 @@ for i in range(n_write):
         out = im
     elif i < NF + N_OUT:
         k = i - NF
-        ui = rgba(os.path.join(OUT, "outro", f"{k:04d}.png"))
+        ui = rgba(os.path.join(OUT, "outro" + HS, f"{k:04d}.png"))
         canvas = Image.new("RGB", (W, H), (26, 25, 24))
         if k < SHRINK:                                           # the last frame shrinks into the chat's video card
             s = sm(k / SHRINK)
@@ -189,7 +192,7 @@ for i in range(n_write):
             last_outro = out
     else:
         k = i - NF - N_OUT
-        cd = rgba(os.path.join(OUT, "card", f"{k:04d}.png"))
+        cd = rgba(os.path.join(OUT, "card" + HS, f"{k:04d}.png"))
         base = Image.new("RGB", (W, H), (0, 0, 0)); base.paste(cd, (0, 0), cd)
         out = Image.blend(last_outro, base, sm((k + 1) / XF)) if k < XF else base
     wr.stdin.write(out.tobytes())
@@ -220,7 +223,7 @@ flt.append(f"[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d
            f"volume='0.30+0.25*between(t,{NF / FPS - 0.3},{dur})':eval=frame,afade=t=out:st={dur - 3.2}:d=3.0,apad=whole_dur={dur}[mu]")
 flt.append("[mu][vo2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
 flt.append(f"[vo1][fx][mud]amix=inputs=3:normalize=0,atrim=0:{dur},loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
-mix = os.path.join(OUT, "post_mix.wav")
+mix = os.path.join(OUT, f"post_mix{HS}.wav")
 subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(flt), "-map", "[aout]", "-ar", "48000", mix], check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                 "-shortest", "-movflags", "+faststart", a.out], check=True)

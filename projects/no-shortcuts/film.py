@@ -22,7 +22,9 @@ ap.add_argument("--preset", default="tiny"); ap.add_argument("--device", default
 ap.add_argument("--probe", type=int, default=0); ap.add_argument("--shots", default=None); ap.add_argument("--mod", nargs=2, type=int, default=None)
 ap.add_argument("--frames", default=None); ap.add_argument("--dump", default=None); ap.add_argument("--force", action="store_true")
 ap.add_argument("--keep-seq", action="store_true"); ap.add_argument("--check", action="store_true")
+ap.add_argument("--aspect", default="v", choices=["v", "h"], help="v: 1080x1920 (9:16), h: 1920x1080 (16:9), each framed for itself")
 a = ap.parse_args(argv)
+RES = (1080, 1920) if a.aspect == "v" else (1920, 1080)
 t0 = time.time()
 FPS, rad, PI = 24, math.radians, math.pi
 SCRIPT = json.load(open(os.path.join(HERE, "script.json")))
@@ -94,7 +96,7 @@ SFX = [(F0["S01"] + 9, "slam", 0.6), (F0["S02"], "slide", 0.45), (COLLAPSE + 4, 
 CHECK_AT = [F0["S18a"] + 12, F0["S18b"] + 6, F0["S18c"] + 4, F0["S18c"] + 16]   # each crew member's step gets its tick
 SFX += [(f, "pop", 0.3) for f in CHECK_AT]
 if a.dump:
-    json.dump({"fps": FPS, "film_frames": TL.film_frames, "res": [1080, 1920],
+    json.dump({"fps": FPS, "film_frames": TL.film_frames, "res": list(RES),
                "shots": [{"name": s.name, "n": s.n, "film_start": s.film_start} for s in TL.shots],
                "lines": [{"id": k, "who": WHO[k], "film_time": v / FPS} for k, v in sorted(LSTART.items(), key=lambda kv: kv[1])],
                "sfx": [{"film_frame": f, "sfx": n, "gain": g} for f, n, g in sorted(SFX)]}, open(a.dump, "w"), indent=1)
@@ -412,6 +414,8 @@ TANH = 10.125                                                # half-width of the
 
 def fr(subj, w, az, el, fill, lens=35.0, rise=0.10):
     d = (w / fill) / (2 * TANH / lens)
+    if a.aspect == "h":       # 16:9: the same distance makes the frame's HEIGHT what the 9:16 frame's width was; a touch closer
+        d *= 0.88; rise *= 0.22
     vis_h = d * 2 * 18.0 / lens
     a_, e_ = rad(az), rad(el)
     pos = subj + Vector((math.sin(a_) * math.cos(e_), -math.cos(a_) * math.cos(e_), math.sin(e_))) * d
@@ -449,7 +453,7 @@ def cam_spec(sh, lf, n):
     elif sh == "S15": s = (B, 0.10, (0, 6), 11, (0.48, 0.55), 40, B, ["blender"])
     elif sh == "S16": s = (Vector((-0.25, -0.12, DZ + 0.05)), 0.30, (30, 36), 18, (0.66, 0.70), 35, C_(CRATE, 0.03), [])
     elif sh == "S17":
-        s = (Vector((0, -0.01, DZ + 0.03)), 0.24, (68, 74), 28, (0.62, 0.66), 40, C_(CREW_KEYS[2], 0.01), ["crew0", "crew1", "crew2", "crew3"])
+        s = (Vector((0, -0.01, DZ + 0.03)), 0.24, (68, 74) if a.aspect == "v" else (82, 88), 28, (0.62, 0.66), 40, C_(CREW_KEYS[2], 0.01), ["crew0", "crew1", "crew2", "crew3"])
     elif sh == "S18a": s = (Vector((0, -0.01, DZ + 0.03)), 0.30, (-20, -13), 14, (0.72, 0.76), 35, C_(CREW_KEYS[1], 0.01), [])
     elif sh == "S18b": s = (Vector((0, SY, ZC - 0.06)), 0.58, (0, 3), 2, (0.80, 0.84), 35, Vector((0, SY, ZC)), [])
     elif sh == "S18c": s = (B, 0.10, (-14, -6), 12, (0.48, 0.52), 35, B, ["blender"])
@@ -471,9 +475,12 @@ def cam_spec(sh, lf, n):
 
 
 # ---------------------------------------------------------------- keying
-scene = render.setup(a.preset, res=(1080, 1920), exposure=1.0, look="AgX - Punchy", motion_blur=True, device=a.device)
+scene = render.setup(a.preset, res=RES, exposure=1.0, look="AgX - Punchy", motion_blur=True, device=a.device)
 cam = cameras.camera("CAM_ns", (0, -1, 1), (0, 0, 0.8), 40, 2.8, (0, 0, 0.8))
-cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 36.0
+if a.aspect == "v":
+    cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 36.0
+else:
+    cam.data.sensor_fit = "HORIZONTAL"; cam.data.sensor_width = 36.0
 focus = bpy.data.objects[cam["focus_empty"]]
 scene.camera = cam
 anim.begin(1, TL.scene_end + PAD, FPS)
