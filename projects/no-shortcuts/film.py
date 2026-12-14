@@ -214,7 +214,7 @@ CRATE = crate.location.copy()
 TB = [(0.042, 0.038, 0.034), (0.036, 0.034, 0.030), (0.040, 0.036, 0.028), (0.032, 0.030, 0.032), (0.034, 0.032, 0.026), (0.028, 0.026, 0.024)]
 TB_DX = [0.0, 0.006, -0.004, 0.008, 0.002, 0.009]
 TB_RZ = [0, 8, -6, 12, -4, 15]
-TB_REST = [((0.36, -0.36), 30, 0), ((0.42, -0.30), -20, 90), ((0.46, -0.40), 55, 0), ((0.33, -0.44), -40, 90), ((0.50, -0.34), 10, 0), None]
+TB_REST = [((0.36, -0.37), 30, 0), ((0.43, -0.35), -20, 90), ((0.47, -0.42), 55, 0), ((0.33, -0.45), -40, 90), ((0.51, -0.37), 10, 0), ((0.40, -0.47), -25, 0)]
 TB_DELAY = [10, 8, 6, 4, 2, 0]
 TBOX = [core.box(f"PRP_tbox{i}", s, (0, 0, 0), box_m, bevel=0.0015, segments=2) for i, s in enumerate(TB)]
 TAPE = M.principled("MAT_tape", "#C9A46E", 0.5, coat=0.4)
@@ -303,6 +303,25 @@ def claude_loc(sh, cl, i):
     return SPOT["claude_bug"].copy()
 
 
+POP0 = F0["S16"] + 4                                          # the first crew member pops out of the crate
+
+
+def gpt_react(film):
+    """ChatGPT at the doorway when the crew pops out -> (dy, dz, lean, eye scale). Startled: a hop and a step back, eyes wide;
+    then curiosity wins: he leans in and creeps closer to watch. Everything eased, nothing snaps."""
+    k = film - POP0
+    if k < 0 or film >= F0["S18a"]:
+        return 0.0, 0.0, 0.0, 1.0
+    rec = E.smooth(k / 5) * (1 - E.smooth((k - 22) / 30))
+    cur = E.smooth((k - 40) / 25) * (1 - E.smooth((film - (F0["S18a"] - 14)) / 12))
+    dz = 0.014 * math.sin(PI * E.clamp01(k / 8))
+    for i_ in (1, 2, 3):                                         # a smaller flinch at each of the next three
+        kk = film - (POP0 + 5 * i_)
+        if 0 <= kk < 6:
+            dz += 0.004 * math.sin(PI * kk / 6)
+    return 0.03 * rec - 0.02 * cur, dz, -rad(12) * rec + rad(9) * cur, 1.0 + 0.30 * rec + 0.12 * cur
+
+
 def pose(who, sh, cl, n, film):
     """-> loc, yaw, squash v, lean, visible"""
     i = IDX[sh]
@@ -320,8 +339,10 @@ def pose(who, sh, cl, n, film):
     tgt = None
     if spk and spk != who and spk in here:
         tgt = here[spk]
-    if spk == "crew":
-        tgt = Vector((0, -0.01, DZ))
+    if sh == "S16":
+        tgt = CRATE.lerp(Vector((0, -0.01, DZ)), E.smooth((cl - 8) / 20))   # eyes on the crate, then follow the crew to the keys
+    if sh == "S17" or spk == "crew":
+        tgt = Vector((0, -0.01, DZ))                             # one steady look at the crew: no turning to and fro per line
     if who == "claude" and i < IDX["S10"]:
         tgt = BRIEF_AT                                           # Claude is reading the brief the whole time
     if IDX["S18a"] <= i <= IDX["S20"] and who != "chatgpt":
@@ -355,6 +376,9 @@ def pose(who, sh, cl, n, film):
     if who == "chatgpt" and COLLAPSE <= film < COLLAPSE + 20:
         k = film - COLLAPSE - 10
         v *= 1.0 - (0.22 * math.exp(-k / 4) * math.cos(k * 0.8) if k >= 0 else 0)   # squashed by the falling boxes
+    if who == "chatgpt":                                         # the crew pops out: he jumps back, then creeps in to watch
+        dy, dz, dl, _ = gpt_react(film)
+        loc = loc + Vector((0.004 * math.sin(film * 0.12) * (dl > 0), dy, dz)); lean += dl
     if who == "chatgpt" and CRASH <= film < CRASH + 14:
         v *= 1.0 - 0.15 * math.exp(-(film - CRASH) / 3)
     if who in ("claude", "blender") and sh in ("S12", "S24"):  # the nod
@@ -388,19 +412,25 @@ def tower(film):
         st_rot = (0, sway, rad(TB_RZ[k]))
         if film < COLLAPSE:
             out.append((st, st_rot)); continue
-        if k == len(TB) - 1:                                     # the top box lands on ChatGPT's head and stays there
-            tgt = g + Vector((0.004, 0, KNOT_TOP + TB[k][2] / 2 + 0.0015)); trot = (0, 0, rad(-14)); h = 0.035
-        else:
-            (x, y), rz, roll = TB_REST[k]
-            hh = TB[k][1] if roll else TB[k][2]
-            tgt = Vector((x, y, DZ + hh / 2)); trot = (rad(roll), 0, rad(rz)); h = 0.03
-        if film >= COLLAPSE + TB_DELAY[k] + 12 and k == len(TB) - 1:
-            out.append((tgt, trot)); continue
-        u = E.clamp01((film - COLLAPSE - TB_DELAY[k]) / 12)
+        (x, y), rz, roll = TB_REST[k]
+        hh = TB[k][1] if roll else TB[k][2]
+        tgt = Vector((x, y, DZ + hh / 2)); trot = (rad(roll), 0, rad(rz))
         p0 = base + Vector((TB_DX[k], 0, TB_Z[k]))
-        p = arc(p0, tgt, E.ease_in(u, 1.6), h)
+        t = film - COLLAPSE - TB_DELAY[k]
+        if k == len(TB) - 1:                                     # the top box bonks ChatGPT on the head, then tumbles off to the desk
+            head = g + Vector((0.004, 0, KNOT_TOP + TB[k][2] / 2 + 0.002))
+            if t < 10:
+                u = E.clamp01(t / 10); p = arc(p0, head, E.ease_in(u, 1.6), 0.03); r_ = (0, 0, rad(TB_RZ[k]))
+            else:
+                u = E.clamp01((t - 10) / 14); p = arc(head, tgt, u, 0.05)
+                r_ = (trot[0], rad(180) * E.smooth(u), rad(TB_RZ[k]) * (1 - u) + trot[2] * u)
+                if u >= 1:
+                    k_ = t - 24; p = tgt + Vector((0, 0, 0.004 * abs(math.sin(k_ * 0.9)) * math.exp(-k_ / 4))); r_ = (trot[0], rad(180), trot[2])
+            out.append((p, r_)); continue
+        u = E.clamp01(t / 12)
+        p = arc(p0, tgt, E.ease_in(u, 1.6), 0.03)
         if u >= 1:
-            k_ = film - COLLAPSE - TB_DELAY[k] - 12
+            k_ = t - 12
             p = tgt + Vector((0, 0, 0.004 * abs(math.sin(k_ * 0.9)) * math.exp(-k_ / 4)))
         out.append((p, tuple(rad(TB_RZ[k]) * (1 - u) * (j == 2) + trot[j] * u for j in range(3))))
     return out
@@ -443,7 +473,7 @@ def cam_spec(sh, lf, n):
         m = (K + B) / 2
         s = (m, 0.24, (0, 4), 8, (0.66, 0.72), 30, m, [])
         u = E.clamp01(lf / 16)
-        roll = 360 * E.smooth(u) + 6 * math.sin(lf * 1.3) * math.exp(-max(0, lf - 16) / 6) * (lf > 16)
+        roll = 360 * E.smooth(u) + 5 * math.sin(PI * max(0, lf - 16) / 9) * math.exp(-max(0, lf - 16) / 9)
     elif sh == "S09": s = (B, 0.10, (-12, -7), 11, (0.48, 0.54), 40, B, ["blender"])
     elif sh == "S10": s = ((Cl + C_(BRIEF_AT, 0.01)) / 2, 0.12, (-26, -18), 14, (0.48, 0.54), 35, Cl, ["claude"])
     elif sh == "S11": s = (B, 0.10, (20, 13), 11, (0.46, 0.53), 40, B, ["blender"])
@@ -459,8 +489,8 @@ def cam_spec(sh, lf, n):
     elif sh == "S18c": s = (B, 0.10, (-14, -6), 12, (0.48, 0.52), 35, B, ["blender"])
     elif sh == "S18d": s = ((Dg + Dk) / 2, 0.24, (-24, -17), 5, (0.62, 0.66), 35, (Dg + Dk) / 2, ["chatgpt", "grok"])
     elif sh == "S19": s = (C_(CREW_KEYS[3], 0.02), 0.06, (20, 14), 10, (0.34, 0.38), 40, C_(CREW_KEYS[3], 0.02), ["crew3"])
-    elif sh == "S20": s = (Cb, 0.09, (-15, -9), 11, (0.48, 0.54), 40, Cb, ["claude"])
-    elif sh == "S21": s = ((Dg + Dk) / 2, 0.24, (-15, -9), 6, (0.64, 0.68), 35, (Dg + Dk) / 2, ["chatgpt", "grok"])
+    elif sh == "S20": s = (Cb, 0.09, (-15, -9), 11, (0.45, 0.50), 40, Cb, ["claude"])
+    elif sh == "S21": s = ((Dg + Dk) / 2, 0.24, (-30, -24), 6, (0.64, 0.68), 35, (Dg + Dk) / 2, ["chatgpt", "grok"])
     elif sh == "S22": s = (B, 0.10, (15, 9), 11, (0.48, 0.54), 40, B, ["blender"])
     elif sh == "S23": s = (Cb, 0.09, (-15, -10), 11, (0.48, 0.54), 40, Cb, ["claude"])
     elif sh == "S24": s = ((Cb + B) / 2, 0.34, (-38, -30), 12, (0.68, 0.72), 35, (Cb + B) / 2, ["claude", "blender"])
@@ -485,6 +515,25 @@ focus = bpy.data.objects[cam["focus_empty"]]
 scene.camera = cam
 anim.begin(1, TL.scene_end + PAD, FPS)
 cd = cam.data
+POSE = {who: [None] * TL.film_frames for who in CAST}
+for s in TL.shots:
+    for lf in range(s.n):
+        for who in CAST:
+            POSE[who][s.film_start + lf] = list(pose(who, s.name, lf, s.n, s.film_start + lf))
+GW = [math.exp(-0.5 * (d / 7.0) ** 2) for d in range(-18, 19)]
+for who in CAST:
+    ys = [p[1] for p in POSE[who]]
+    for f in range(1, len(ys)):                                  # unwrap, then a gaussian: a full about-turn takes most of a second
+        while ys[f] - ys[f - 1] > PI:
+            ys[f] -= 2 * PI
+        while ys[f] - ys[f - 1] < -PI:
+            ys[f] += 2 * PI
+    for f in range(len(ys)):
+        acc = wsum = 0.0
+        for d, w_ in zip(range(-18, 19), GW):
+            g_ = min(max(f + d, 0), len(ys) - 1)
+            acc += ys[g_] * w_; wsum += w_
+        POSE[who][f][1] = acc / wsum
 SUBJ = {}
 for s in TL.shots:
     prev = None
@@ -493,14 +542,15 @@ for s in TL.shots:
         film = s.film_start + cl
         spk, op, line = speaking(film)
         for who, rig in CAST.items():
-            loc, yaw, v, lean, vis = pose(who, s.name, cl, s.n, film)
+            loc, yaw, v, lean, vis = POSE[who][film]
             sc = 1.0 if vis else 0.0
             anim.key(rig, sf, loc=loc, rot=(0, 0, yaw), scale=(sc, sc, sc))
             k = 1 / v ** 0.5
             anim.key(BODY[who], sf, rot=(lean, 0, 0), scale=(k, k, v))
-            blink = film % (67 + 7 * (PH[who] % 5)) in (0, 1)
+            bz = {0: 0.5, 1: 0.12, 2: 0.12, 3: 0.5}.get(film % (67 + 7 * (PH[who] % 5)), 1.0)   # a blink closes and opens, it does not flash
+            ew = gpt_react(film)[3] if who == "chatgpt" else 1.0
             for e_ in EYES[who]:
-                anim.key(e_, sf, scale=(1, 1, 0.12 if blink else 1.0))
+                anim.key(e_, sf, scale=(ew, ew, ew * bz))
             for o_, l0 in zip(LOOK[who], LOOK0[who]):
                 gx = 0.0015 * math.sin(film * 0.05 + PH[who])
                 gz = -0.003 if (who == "claude" and IDX[s.name] < IDX["S10"]) else 0.0    # reading: eyes down
@@ -607,7 +657,7 @@ def run_checks():
     solids = [o for o in bpy.data.objects if o.type == "MESH" and o.name not in owned and not o.name.startswith(("PRP_tick", "PRP_screen", "LGT", "RIG"))]
     fails = []
     for s in TL.shots:
-        for lf in sorted({0, s.n // 2, s.n - 1} | set(range(0, s.n, 4))):
+        for lf in range(s.n):
             sf = s.scene_start + lf
             scene.frame_set(sf)
             film = s.film_start + lf
@@ -633,7 +683,7 @@ def run_checks():
                         continue
                     if k.startswith("crew") and o.name.startswith(("PRP_key", "PRP_kb", "PRP_crate")):
                         continue
-                    if k == "chatgpt" and o.name in tower_names:
+                    if k == "chatgpt" and o.name in tower_names and film < COLLAPSE + 40:
                         continue
                     ob = aabb([o])
                     if ob and ob[1].z - ob[0].z > 1e-4 and overlap(b, ob, 0.002):
@@ -652,6 +702,17 @@ def run_checks():
                     fails.append((s.name, lf, "out of frame", k, round(min(xs), 2), round(max(xs), 2), round(min(ys), 2), round(max(ys), 2)))
                 if max(xs) - min(xs) > 0.75:
                     fails.append((s.name, lf, "too tight", k, round(max(xs) - min(xs), 2)))
+            if lf >= 1:                                          # smoothness: inside a shot nobody turns, jumps or tips in one frame
+                for k in CAST:
+                    p0_, p1_ = POSE[k][film - 1], POSE[k][film]
+                    if not (p0_[4] and p1_[4]):
+                        continue
+                    if abs(p1_[1] - p0_[1]) > rad(11):
+                        fails.append((s.name, lf, "yaw snap", k, round(math.degrees(p1_[1] - p0_[1]))))
+                    if (Vector(p1_[0]) - Vector(p0_[0])).length > 0.08:
+                        fails.append((s.name, lf, "position snap", k))
+                    if abs(p1_[3] - p0_[3]) > rad(7):
+                        fails.append((s.name, lf, "lean snap", k))
             dg = bpy.context.evaluated_depsgraph_get()
             subj = [k for k in SUBJ.get(s.name, []) if k in boxes and lf >= SUBJ_FROM.get(s.name, 0)]
             for k in subj:                                       # nothing stands between the camera and the subject
