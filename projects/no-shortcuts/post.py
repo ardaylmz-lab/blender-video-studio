@@ -74,6 +74,7 @@ def spoken(words):
     return out
 
 
+SHOT_ENDS = [(sh["film_start"] + sh["n"]) / FPS for sh in T["shots"]]
 lines = {l["id"]: l for l in T["lines"]}
 events = []                                                  # (start, end, text)
 cues = []
@@ -83,6 +84,8 @@ for l in T["lines"]:
     gs = chunks(words)
     for k, g in enumerate(gs):
         g_end = l["film_time"] + (gs[k + 1][0][1] if k + 1 < len(gs) else g[-1][2] + 0.35)
+        cut = min(e_ for e_ in SHOT_ENDS if e_ > l["film_time"] + g[0][1] + 1e-6)
+        g_end = min(g_end, cut)                              # a caption never hangs over the cut into the next shot
         cues.append({"who": l["who"], "id": l["id"], "g": g, "t0": l["film_time"], "end": g_end})
 cues.sort(key=lambda c: c["t0"] + c["g"][0][1])
 for c0, c1 in zip(cues, cues[1:]):
