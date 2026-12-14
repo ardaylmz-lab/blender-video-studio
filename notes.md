@@ -208,6 +208,17 @@ Plan if approved: rebuild as a code-built set (never footage or photo-wrapping).
 - GPU: presigned upload URLs made the day before came back 400 ExpiredToken despite "24 h"; mint them right before the job.
   A session restart while a box is starting loses nothing if the job is one self-contained script fetched by URL.
 
+## "No Shortcuts" v3 (2026-12-14)
+- Arda on v2: why is there a box on ChatGPT's head (my gag: the top tower box stayed there; it read as a mistake); during
+  the roll call the other characters kept turning left and right "like a problem"; wants ChatGPT startled by the crew, then
+  watching curiously; nothing glitch-like anywhere, everything smooth and fun.
+- Cause of the turning: facing snapped to each speaker and back to camera between lines. Fix: poses precomputed per film
+  frame, yaw low-passed (gaussian, sigma 7 frames); one steady look target during S16/S17; `gpt_react()`; 4-frame blinks;
+  the camera spin settles slowly instead of shaking; captions end at the cut. `--check` now also audits motion snaps.
+- Delivered out/no_shortcuts_v3_vertical.mp4 and _horizontal.mp4. Box: 407 credits (62 min; the full-frame check costs
+  ~5 min per aspect on the box, and the box idled ~10 min after finishing while the session restarted).
+- Handoff for a new session: docs/PLAYBOOK.md, .claude/skills/make-film, scripts/box/run_two_aspects_job.sh.
+
 ## Open
 - Treatment and shot list drafted in `projects/valid-iterations/brief.md`: needs Arda's approval.
 - No git remote yet: this container is ephemeral, the repo needs a GitHub home.
